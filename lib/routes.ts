@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  ALLOW_INDEXING,
   SITE_NAME,
   SITE_URL,
   defaultLocale,
@@ -64,7 +65,7 @@ export function pageMetadata({
       alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
     },
     twitter: { card: "summary_large_image", title, description },
-    robots: indexable ? undefined : { index: false, follow: true },
+    robots: indexable && ALLOW_INDEXING ? undefined : { index: false, follow: ALLOW_INDEXING },
   };
 }
 

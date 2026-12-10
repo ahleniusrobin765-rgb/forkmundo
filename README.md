@@ -37,6 +37,7 @@ npm run build      # production build (also type-checks)
 | Name | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Absolute site URL for canonical/hreflang/sitemap. Default `https://forkmundo.com` |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | Set to `true` only on the production domain. Without it every page is `noindex` and robots.txt blocks crawlers |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Set to `forkmundo.com` to load cookie-free Plausible analytics |
 
 ## Adding a recipe
@@ -54,6 +55,7 @@ npm run build      # production build (also type-checks)
 1. Push this folder to a new private GitHub repo.
 2. vercel.com/new → import the repo → deploy (no settings needed).
 3. Project → Settings → Domains → add `forkmundo.com` and `www.forkmundo.com` (redirect www → apex), then set the DNS records Vercel shows at your registrar.
-4. Google Search Console → add a Domain property for `forkmundo.com` → submit `https://forkmundo.com/sitemap.xml`.
+4. When forkmundo.com is live: set `NEXT_PUBLIC_ALLOW_INDEXING=true` for Production and redeploy.
+5. Google Search Console → add a Domain property for `forkmundo.com` → submit `https://forkmundo.com/sitemap.xml`.
 
 Note: Vercel's Hobby plan is for non-commercial use. Move to Pro before adding ads or other income.

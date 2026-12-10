@@ -1,5 +1,10 @@
 export const SITE_NAME = "Forkmundo";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://forkmundo.com").replace(/\/$/, "");
+/**
+ * Search engines are kept out until this is "true" (set it in Vercel once forkmundo.com is live),
+ * so test deployments such as forkmundo.vercel.app never get indexed.
+ */
+export const ALLOW_INDEXING = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
 
 export const locales = ["en", "es", "fr", "de"] as const;
 export type Locale = (typeof locales)[number];
