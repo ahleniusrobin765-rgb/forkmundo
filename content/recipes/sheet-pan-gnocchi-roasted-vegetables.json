@@ -1,0 +1,106 @@
+{
+  "id": "sheet-pan-gnocchi-roasted-vegetables",
+  "published": "2026-12-10",
+  "category": "vegetarian",
+  "diets": ["vegetarian"],
+  "prepMinutes": 10,
+  "cookMinutes": 30,
+  "servings": 4,
+  "hue": 340,
+  "nutrition": { "kcal": 520, "protein": 16, "carbs": 78, "fat": 16 },
+  "ingredients": [
+    { "qty": 800, "unit": "g", "en": "shelf-stable potato gnocchi", "es": "ñoquis de patata envasados (no refrigerados)", "fr": "gnocchis de pommes de terre sous vide (rayon épicerie)", "de": "Kartoffel-Gnocchi, vakuumverpackt (ungekühlt)" },
+    { "qty": 1, "unit": "pc", "en": "red onion, cut into wedges", "es": "cebolla morada, en gajos", "fr": "oignon rouge, en quartiers", "de": "rote Zwiebel, in Spalten" },
+    { "qty": 1, "unit": "pc", "en": "courgette (zucchini), in chunks", "es": "calabacín, en trozos", "fr": "courgette, en morceaux", "de": "Zucchini, in Stücken" },
+    { "qty": 1, "unit": "pc", "en": "red bell pepper, in chunks", "es": "pimiento rojo, en trozos", "fr": "poivron rouge, en morceaux", "de": "rote Paprika, in Stücken" },
+    { "qty": 4, "unit": "clove", "en": "garlic, unpeeled", "es": "ajo, sin pelar", "fr": "ail, non épluchées", "de": "Knoblauch, ungeschält" },
+    { "qty": 3, "unit": "tbsp", "en": "olive oil", "es": "aceite de oliva", "fr": "huile d’olive", "de": "Olivenöl" },
+    { "qty": 1, "unit": "tsp", "en": "dried oregano or Italian herbs", "es": "orégano seco o hierbas italianas", "fr": "origan séché ou herbes italiennes", "de": "getrockneter Oregano oder italienische Kräuter" },
+    { "qty": 250, "unit": "g", "en": "cherry tomatoes", "es": "tomates cherry", "fr": "tomates cerises", "de": "Kirschtomaten" },
+    { "qty": 125, "unit": "g", "en": "mozzarella (1 ball), torn", "es": "mozzarella (1 bola), desmenuzada", "fr": "mozzarella (1 boule), déchirée", "de": "Mozzarella (1 Kugel), zerzupft" },
+    { "qty": null, "unit": null, "en": "a handful of fresh basil leaves", "es": "un puñado de hojas de albahaca fresca", "fr": "une poignée de feuilles de basilic frais", "de": "eine Handvoll frische Basilikumblätter" },
+    { "qty": null, "unit": null, "en": "salt and black pepper", "es": "sal y pimienta negra", "fr": "sel et poivre noir", "de": "Salz und schwarzer Pfeffer" }
+  ],
+  "locales": {
+    "en": {
+      "slug": "sheet-pan-gnocchi-with-roasted-vegetables",
+      "title": "Sheet-Pan Gnocchi with Roasted Vegetables",
+      "description": "Crispy oven-roasted gnocchi with peppers, courgette, cherry tomatoes and melted mozzarella. No boiling, one tray, 40 minutes.",
+      "intro": "Gnocchi roasted straight from the pack turn crisp outside and fluffy inside. The vegetables caramelise beside them, and a final layer of mozzarella pulls it all together.",
+      "cuisine": "Italian-inspired",
+      "keywords": ["sheet pan gnocchi", "roasted gnocchi", "vegetarian dinner", "easy one pan dinner"],
+      "steps": [
+        "Heat the oven to {{t:220}}.",
+        "On a large baking tray, toss the gnocchi (straight from the pack, no boiling), onion, courgette, pepper and garlic with the oil, oregano, salt and pepper. Spread everything out in a single layer, using two trays if needed.",
+        "Roast for 15 minutes. Add the tomatoes, toss, and roast for another 10–12 minutes, until the gnocchi are golden and crisp at the edges and the tomatoes have burst.",
+        "Tear the mozzarella over the top and return to the oven for 3 minutes, until melted.",
+        "Squeeze the soft garlic out of its skins over the tray, scatter with basil and serve."
+      ],
+      "tips": [
+        "Shelf-stable gnocchi crisp up best. Fresh chilled gnocchi also work: pat them dry first.",
+        "Add a drained can of chickpeas with the tomatoes for extra protein.",
+        "Swap the mozzarella for a few spoonfuls of pesto stirred through at the end."
+      ]
+    },
+    "es": {
+      "slug": "noquis-al-horno-con-verduras-asadas",
+      "title": "Ñoquis al horno con verduras asadas",
+      "description": "Ñoquis crujientes al horno con pimiento, calabacín, tomates cherry y mozzarella fundida. Sin hervir, en una bandeja y en 40 minutos.",
+      "intro": "Los ñoquis asados directamente del paquete quedan crujientes por fuera y tiernos por dentro. Las verduras se caramelizan a su lado y la mozzarella fundida lo une todo.",
+      "cuisine": "De inspiración italiana",
+      "keywords": ["ñoquis al horno", "ñoquis con verduras", "cena vegetariana", "cena en bandeja"],
+      "steps": [
+        "Precalienta el horno a {{t:220}}.",
+        "En una bandeja grande, mezcla los ñoquis (directamente del paquete, sin hervir), la cebolla, el calabacín, el pimiento y el ajo con el aceite, el orégano, sal y pimienta. Extiéndelo todo en una sola capa; usa dos bandejas si hace falta.",
+        "Asa 15 minutos. Añade los tomates, mezcla y asa 10–12 minutos más, hasta que los ñoquis estén dorados y crujientes por los bordes y los tomates hayan reventado.",
+        "Reparte la mozzarella desmenuzada por encima y vuelve a meter la bandeja 3 minutos, hasta que se funda.",
+        "Exprime el ajo asado fuera de su piel sobre la bandeja, esparce la albahaca y sirve."
+      ],
+      "tips": [
+        "Los ñoquis envasados de despensa son los que mejor se tuestan. Los frescos refrigerados también sirven: sécalos bien antes.",
+        "Añade una lata de garbanzos escurridos junto con los tomates para sumar proteína.",
+        "Cambia la mozzarella por unas cucharadas de pesto mezcladas al final."
+      ]
+    },
+    "fr": {
+      "slug": "gnocchis-rotis-aux-legumes",
+      "title": "Gnocchis rôtis aux légumes sur une plaque",
+      "description": "Des gnocchis croustillants rôtis au four avec poivron, courgette, tomates cerises et mozzarella fondante. Sans cuisson à l’eau, une plaque, 40 minutes.",
+      "intro": "Rôtis directement à la sortie du paquet, les gnocchis deviennent croustillants dehors et moelleux dedans. Les légumes caramélisent à côté, et la mozzarella fondue lie le tout.",
+      "cuisine": "D’inspiration italienne",
+      "keywords": ["gnocchis au four", "gnocchis rôtis", "dîner végétarien", "plat sur une plaque"],
+      "steps": [
+        "Préchauffez le four à {{t:220}}.",
+        "Sur une grande plaque, mélangez les gnocchis (directement du paquet, sans les cuire à l’eau), l’oignon, la courgette, le poivron et l’ail avec l’huile, l’origan, du sel et du poivre. Étalez le tout en une seule couche, sur deux plaques si nécessaire.",
+        "Enfournez 15 minutes. Ajoutez les tomates, mélangez et poursuivez 10 à 12 minutes, jusqu’à ce que les gnocchis soient dorés et croustillants sur les bords et que les tomates éclatent.",
+        "Déchirez la mozzarella par-dessus et remettez au four 3 minutes, jusqu’à ce qu’elle fonde.",
+        "Pressez l’ail confit hors de sa peau sur la plaque, parsemez de basilic et servez."
+      ],
+      "tips": [
+        "Les gnocchis sous vide du rayon épicerie sont ceux qui croustillent le mieux. Les gnocchis frais conviennent aussi : séchez-les bien avant.",
+        "Ajoutez une boîte de pois chiches égouttés avec les tomates pour plus de protéines.",
+        "Remplacez la mozzarella par quelques cuillerées de pesto mélangées à la fin."
+      ]
+    },
+    "de": {
+      "slug": "gnocchi-vom-blech-mit-ofengemuese",
+      "title": "Gnocchi vom Blech mit Ofengemüse",
+      "description": "Knusprige Ofen-Gnocchi mit Paprika, Zucchini, Kirschtomaten und geschmolzenem Mozzarella. Ohne Vorkochen, ein Blech, 40 Minuten.",
+      "intro": "Direkt aus der Packung geröstet, werden Gnocchi außen knusprig und innen fluffig. Das Gemüse karamellisiert daneben, und zum Schluss hält geschmolzener Mozzarella alles zusammen.",
+      "cuisine": "Italienisch inspiriert",
+      "keywords": ["Gnocchi vom Blech", "Ofen-Gnocchi", "vegetarisches Abendessen", "Blechgericht"],
+      "steps": [
+        "Den Backofen auf {{t:220}} (Ober-/Unterhitze) vorheizen.",
+        "Auf einem großen Backblech Gnocchi (direkt aus der Packung, nicht vorkochen), Zwiebel, Zucchini, Paprika und Knoblauch mit Öl, Oregano, Salz und Pfeffer mischen. Alles in einer Lage verteilen, bei Bedarf auf zwei Blechen.",
+        "15 Minuten rösten. Die Tomaten zugeben, durchmischen und weitere 10–12 Minuten rösten, bis die Gnocchi goldbraun und an den Rändern knusprig sind und die Tomaten aufplatzen.",
+        "Den Mozzarella darüberzupfen und 3 Minuten weiterbacken, bis er geschmolzen ist.",
+        "Den weichen Knoblauch aus der Schale über das Blech drücken, mit Basilikum bestreuen und servieren."
+      ],
+      "tips": [
+        "Vakuumverpackte Gnocchi werden am knusprigsten. Frische Gnocchi aus dem Kühlregal gehen auch: vorher gut trocken tupfen.",
+        "Für mehr Eiweiß eine Dose abgetropfte Kichererbsen mit den Tomaten zugeben.",
+        "Statt Mozzarella am Ende ein paar Löffel Pesto unterheben."
+      ]
+    }
+  }
+}

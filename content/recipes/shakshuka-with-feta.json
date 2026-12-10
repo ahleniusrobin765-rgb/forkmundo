@@ -1,0 +1,113 @@
+{
+  "id": "shakshuka-with-feta",
+  "published": "2026-12-10",
+  "category": "breakfast",
+  "diets": ["vegetarian", "glutenFree"],
+  "prepMinutes": 10,
+  "cookMinutes": 25,
+  "servings": 2,
+  "hue": 6,
+  "nutrition": { "kcal": 390, "protein": 20, "carbs": 22, "fat": 25 },
+  "ingredients": [
+    { "qty": 2, "unit": "tbsp", "en": "olive oil", "es": "aceite de oliva", "fr": "huile d’olive", "de": "Olivenöl" },
+    { "qty": 1, "unit": "pc", "en": "onion, thinly sliced", "es": "cebolla, en juliana fina", "fr": "oignon, finement émincé", "de": "Zwiebel, in dünnen Streifen" },
+    { "qty": 1, "unit": "pc", "en": "red bell pepper, thinly sliced", "es": "pimiento rojo, en tiras finas", "fr": "poivron rouge, en fines lanières", "de": "rote Paprika, in dünnen Streifen" },
+    { "qty": 2, "unit": "clove", "en": "garlic, thinly sliced", "es": "ajo, en láminas", "fr": "ail, émincées", "de": "Knoblauch, in dünnen Scheiben" },
+    { "qty": 1, "unit": "tsp", "en": "ground cumin", "es": "comino molido", "fr": "cumin moulu", "de": "gemahlener Kreuzkümmel" },
+    { "qty": 1, "unit": "tsp", "en": "sweet paprika", "es": "pimentón dulce", "fr": "paprika doux", "de": "edelsüßes Paprikapulver" },
+    { "qty": 0.25, "unit": "tsp", "en": "chilli flakes", "es": "copos de guindilla", "fr": "piment en flocons", "de": "Chiliflocken" },
+    { "qty": 400, "unit": "g", "en": "chopped tomatoes (1 can)", "es": "tomate triturado (1 lata)", "fr": "tomates concassées (1 boîte)", "de": "gehackte Tomaten (1 Dose)" },
+    { "qty": 1, "unit": "pinch", "en": "sugar", "es": "azúcar", "fr": "sucre", "de": "Zucker" },
+    { "qty": 4, "unit": "pc", "en": "eggs", "es": "huevos", "fr": "œufs", "de": "Eier" },
+    { "qty": 50, "unit": "g", "en": "feta, crumbled", "es": "queso feta, desmenuzado", "fr": "feta, émiettée", "de": "Feta, zerbröselt" },
+    { "qty": null, "unit": null, "en": "fresh parsley or coriander", "es": "perejil o cilantro fresco", "fr": "persil ou coriandre fraîche", "de": "frische Petersilie oder Koriander" },
+    { "qty": null, "unit": null, "en": "salt and black pepper", "es": "sal y pimienta negra", "fr": "sel et poivre noir", "de": "Salz und schwarzer Pfeffer" },
+    { "qty": null, "unit": null, "en": "crusty bread, to serve (skip for gluten-free)", "es": "pan crujiente, para servir (omítelo si es sin gluten)", "fr": "pain croustillant, pour servir (à éviter pour une version sans gluten)", "de": "knuspriges Brot zum Servieren (für glutenfrei weglassen)" }
+  ],
+  "locales": {
+    "en": {
+      "slug": "shakshuka-with-feta",
+      "title": "Shakshuka with Feta",
+      "description": "Eggs gently cooked in a spiced tomato and pepper sauce, finished with feta. An easy one-pan shakshuka for brunch or a quick dinner.",
+      "intro": "A pan of sweet peppers and tomatoes, warm with cumin and paprika, with eggs poached right in the sauce. Put it in the middle of the table with bread and let everyone dig in.",
+      "cuisine": "North African and Middle Eastern",
+      "keywords": ["shakshuka", "eggs in tomato sauce", "vegetarian brunch", "one pan eggs"],
+      "steps": [
+        "Heat the oil in a {{cm:26}} frying pan that has a lid, over medium heat. Add the onion, pepper and a pinch of salt and cook for 8–10 minutes, stirring now and then, until soft and sweet.",
+        "Add the garlic, cumin, paprika and chilli flakes and stir for 1 minute.",
+        "Add the tomatoes and sugar, season with salt and pepper and simmer uncovered for 8–10 minutes. The sauce is ready when a spoon dragged through it leaves a clear trail.",
+        "Make 4 hollows in the sauce with the back of a spoon and crack an egg into each. Season the eggs lightly.",
+        "Turn the heat to low, cover and cook for 5–8 minutes, until the whites are set but the yolks are still runny. Check often after 5 minutes: the whites should no longer wobble.",
+        "Scatter over the feta and herbs and serve straight from the pan, with bread for dipping."
+      ],
+      "tips": [
+        "Prefer firm yolks? Cook for 2–3 minutes longer.",
+        "Stir a handful of spinach into the sauce just before adding the eggs.",
+        "Make the sauce up to 3 days ahead and keep it in the fridge. Reheat it in the pan, then add the eggs."
+      ]
+    },
+    "es": {
+      "slug": "shakshuka-con-feta",
+      "title": "Shakshuka con feta",
+      "description": "Huevos cocinados lentamente en una salsa especiada de tomate y pimiento, con feta por encima. Una shakshuka fácil en una sartén para el brunch o una cena rápida.",
+      "intro": "Una sartén de pimientos y tomate, perfumada con comino y pimentón, con los huevos cuajados en la propia salsa. Ponla en el centro de la mesa con pan y que cada uno moje.",
+      "cuisine": "Norteafricana y de Oriente Medio",
+      "keywords": ["shakshuka", "huevos en salsa de tomate", "brunch vegetariano", "huevos a la sartén"],
+      "steps": [
+        "Calienta el aceite en una sartén de {{cm:26}} con tapa a fuego medio. Añade la cebolla, el pimiento y una pizca de sal y cocina 8–10 minutos, removiendo de vez en cuando, hasta que estén blandos y dulces.",
+        "Añade el ajo, el comino, el pimentón y la guindilla y remueve 1 minuto.",
+        "Incorpora el tomate y el azúcar, salpimienta y cuece sin tapar 8–10 minutos. La salsa está lista cuando, al pasar una cuchara, deja un surco limpio.",
+        "Haz 4 huecos en la salsa con el dorso de una cuchara y casca un huevo en cada uno. Sazona ligeramente los huevos.",
+        "Baja el fuego al mínimo, tapa y cocina 5–8 minutos, hasta que las claras estén cuajadas y las yemas sigan líquidas. Vigila a partir del minuto 5: las claras ya no deben temblar.",
+        "Reparte el feta y las hierbas por encima y sirve en la misma sartén, con pan para mojar."
+      ],
+      "tips": [
+        "¿Prefieres las yemas duras? Cocina 2–3 minutos más.",
+        "Añade un puñado de espinacas a la salsa justo antes de poner los huevos.",
+        "Puedes preparar la salsa hasta con 3 días de antelación y guardarla en la nevera. Caliéntala en la sartén y añade los huevos."
+      ]
+    },
+    "fr": {
+      "slug": "chakchouka-a-la-feta",
+      "title": "Chakchouka à la feta",
+      "description": "Des œufs cuits doucement dans une sauce épicée aux tomates et poivrons, avec de la feta. Une chakchouka facile en une poêle pour le brunch ou un dîner rapide.",
+      "intro": "Une poêlée de poivrons et de tomates parfumée au cumin et au paprika, avec des œufs pochés directement dans la sauce. Posez-la au milieu de la table avec du pain et laissez chacun se servir.",
+      "cuisine": "Maghrébine et moyen-orientale",
+      "keywords": ["chakchouka", "shakshuka", "œufs à la tomate", "brunch végétarien"],
+      "steps": [
+        "Faites chauffer l’huile à feu moyen dans une poêle de {{cm:26}} avec couvercle. Ajoutez l’oignon, le poivron et une pincée de sel et faites cuire 8 à 10 minutes en remuant de temps en temps, jusqu’à ce qu’ils soient tendres et doux.",
+        "Ajoutez l’ail, le cumin, le paprika et le piment et remuez 1 minute.",
+        "Ajoutez les tomates et le sucre, salez, poivrez et laissez mijoter 8 à 10 minutes sans couvrir. La sauce est prête quand une cuillère passée au fond laisse un sillon net.",
+        "Creusez 4 puits dans la sauce avec le dos d’une cuillère et cassez un œuf dans chacun. Salez légèrement les œufs.",
+        "Baissez à feu doux, couvrez et faites cuire 5 à 8 minutes, jusqu’à ce que les blancs soient pris et les jaunes encore coulants. Surveillez à partir de 5 minutes : les blancs ne doivent plus trembler.",
+        "Parsemez de feta et d’herbes et servez dans la poêle, avec du pain pour saucer."
+      ],
+      "tips": [
+        "Vous préférez les jaunes cuits ? Prolongez la cuisson de 2 à 3 minutes.",
+        "Ajoutez une poignée d’épinards dans la sauce juste avant les œufs.",
+        "Préparez la sauce jusqu’à 3 jours à l’avance et gardez-la au réfrigérateur. Réchauffez-la dans la poêle, puis ajoutez les œufs."
+      ]
+    },
+    "de": {
+      "slug": "shakshuka-mit-feta",
+      "title": "Shakshuka mit Feta",
+      "description": "Eier, sanft in einer würzigen Tomaten-Paprika-Soße gegart und mit Feta bestreut. Einfache Shakshuka aus einer Pfanne für Brunch oder ein schnelles Abendessen.",
+      "intro": "Eine Pfanne voll süßer Paprika und Tomaten, gewürzt mit Kreuzkümmel und Paprika, in der die Eier direkt in der Soße stocken. In die Tischmitte stellen, Brot dazu, fertig.",
+      "cuisine": "Nordafrikanisch und orientalisch",
+      "keywords": ["Shakshuka", "Eier in Tomatensoße", "vegetarischer Brunch", "Pfannengericht mit Ei"],
+      "steps": [
+        "Das Öl in einer Pfanne ({{cm:26}}) mit Deckel bei mittlerer Hitze erhitzen. Zwiebel, Paprika und eine Prise Salz zugeben und 8–10 Minuten unter gelegentlichem Rühren weich und süß garen.",
+        "Knoblauch, Kreuzkümmel, Paprikapulver und Chiliflocken zugeben und 1 Minute rühren.",
+        "Tomaten und Zucker zugeben, salzen, pfeffern und offen 8–10 Minuten köcheln lassen. Die Soße ist fertig, wenn ein durchgezogener Löffel eine deutliche Spur hinterlässt.",
+        "Mit einem Löffelrücken 4 Mulden in die Soße drücken und in jede ein Ei schlagen. Die Eier leicht salzen.",
+        "Die Hitze auf niedrig stellen, den Deckel auflegen und 5–8 Minuten garen, bis das Eiweiß gestockt und das Eigelb noch flüssig ist. Ab Minute 5 öfter nachsehen: Das Eiweiß soll nicht mehr wackeln.",
+        "Feta und Kräuter darüberstreuen und direkt aus der Pfanne mit Brot zum Dippen servieren."
+      ],
+      "tips": [
+        "Lieber festes Eigelb? 2–3 Minuten länger garen.",
+        "Kurz vor den Eiern eine Handvoll Spinat in die Soße rühren.",
+        "Die Soße lässt sich bis zu 3 Tage vorher kochen und im Kühlschrank aufbewahren. In der Pfanne erwärmen, dann die Eier zugeben."
+      ]
+    }
+  }
+}

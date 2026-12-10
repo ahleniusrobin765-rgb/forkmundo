@@ -1,0 +1,211 @@
+{
+  "id": "chocolate-chip-banana-bread",
+  "published": "2026-12-10",
+  "category": "baking",
+  "diets": [
+    "vegetarian"
+  ],
+  "prepMinutes": 15,
+  "cookMinutes": 55,
+  "restMinutes": 40,
+  "servings": 10,
+  "hue": 28,
+  "nutrition": {
+    "kcal": 290,
+    "protein": 5,
+    "carbs": 40,
+    "fat": 13
+  },
+  "ingredients": [
+    {
+      "qty": 3,
+      "unit": "pc",
+      "en": "very ripe bananas (about 350 g peeled)",
+      "es": "plátanos muy maduros (unos 350 g pelados)",
+      "fr": "bananes très mûres (environ 350 g épluchées)",
+      "de": "sehr reife Bananen (etwa 350 g geschält)"
+    },
+    {
+      "qty": 100,
+      "unit": "g",
+      "en": "butter, melted, plus extra for the tin",
+      "es": "mantequilla derretida, y un poco más para el molde",
+      "fr": "beurre fondu, plus un peu pour le moule",
+      "de": "Butter, geschmolzen, plus etwas für die Form"
+    },
+    {
+      "qty": 120,
+      "unit": "g",
+      "en": "light brown sugar",
+      "es": "azúcar moreno",
+      "fr": "sucre roux (cassonade)",
+      "de": "brauner Zucker"
+    },
+    {
+      "qty": 2,
+      "unit": "pc",
+      "en": "eggs",
+      "es": "huevos",
+      "fr": "œufs",
+      "de": "Eier"
+    },
+    {
+      "qty": 1,
+      "unit": "tsp",
+      "en": "vanilla extract",
+      "es": "extracto de vainilla",
+      "fr": "extrait de vanille",
+      "de": "Vanilleextrakt"
+    },
+    {
+      "qty": 220,
+      "unit": "g",
+      "en": "plain (all-purpose) flour",
+      "es": "harina de trigo común",
+      "fr": "farine de blé (T55)",
+      "de": "Weizenmehl (Type 405)"
+    },
+    {
+      "qty": 1,
+      "unit": "tsp",
+      "en": "bicarbonate of soda (baking soda)",
+      "es": "bicarbonato sódico",
+      "fr": "bicarbonate de soude",
+      "de": "Natron"
+    },
+    {
+      "qty": 1,
+      "unit": "tsp",
+      "en": "ground cinnamon",
+      "es": "canela molida",
+      "fr": "cannelle moulue",
+      "de": "gemahlener Zimt"
+    },
+    {
+      "qty": 0.5,
+      "unit": "tsp",
+      "en": "salt",
+      "es": "sal",
+      "fr": "sel",
+      "de": "Salz"
+    },
+    {
+      "qty": 100,
+      "unit": "g",
+      "en": "dark chocolate chips or chopped dark chocolate",
+      "es": "pepitas de chocolate negro o chocolate negro picado",
+      "fr": "pépites de chocolat noir ou chocolat noir haché",
+      "de": "Zartbitter-Schokotropfen oder gehackte Zartbitterschokolade"
+    }
+  ],
+  "locales": {
+    "en": {
+      "slug": "chocolate-chip-banana-bread",
+      "title": "Chocolate Chip Banana Bread",
+      "description": "Moist, one-bowl banana bread with melted butter, cinnamon and dark chocolate chips. The best way to use up very ripe bananas.",
+      "intro": "This loaf is soft, rich and easy enough to make without a mixer. The riper your bananas, the sweeter and more fragrant the bread, so wait until the skins are well speckled.",
+      "cuisine": "American",
+      "keywords": [
+        "banana bread",
+        "chocolate chip banana bread",
+        "easy baking",
+        "ripe bananas"
+      ],
+      "steps": [
+        "Heat the oven to {{t:175}}. Butter a {{cm:23x13}} loaf tin and line it with baking paper.",
+        "Mash the bananas in a large bowl with a fork until mostly smooth. A few small lumps are fine.",
+        "Whisk in the melted butter, sugar, eggs and vanilla until combined.",
+        "In another bowl, mix the flour, bicarbonate of soda, cinnamon and salt. Add it to the banana mixture and fold with a spatula just until no dry flour is visible. Don't overmix: a slightly lumpy batter makes a tender loaf.",
+        "Fold in most of the chocolate. Scrape the batter into the tin, smooth the top and scatter over the rest of the chocolate.",
+        "Bake for 50–60 minutes, until risen and deep golden and a skewer pushed into the centre comes out clean (a little melted chocolate is fine). If the top browns too quickly after 40 minutes, cover it loosely with foil.",
+        "Leave to cool in the tin for 10 minutes, then lift out onto a rack. Let it cool for at least 30 minutes before slicing."
+      ],
+      "tips": [
+        "Freeze overripe bananas in their skins. Thaw, then squeeze them straight into the bowl.",
+        "Swap the chocolate for the same weight of chopped walnuts or pecans.",
+        "Keep the loaf wrapped at room temperature for up to 3 days, or freeze it in slices."
+      ]
+    },
+    "es": {
+      "slug": "pan-de-platano-con-pepitas-de-chocolate",
+      "title": "Pan de plátano con pepitas de chocolate",
+      "description": "Pan de plátano jugoso hecho en un solo bol, con mantequilla derretida, canela y pepitas de chocolate negro. La mejor forma de aprovechar los plátanos muy maduros.",
+      "intro": "Es tierno, sabroso y tan fácil que no necesitas batidora. Cuanto más maduros estén los plátanos, más dulce y aromático saldrá, así que espera a que la piel tenga muchas motas.",
+      "cuisine": "Estadounidense",
+      "keywords": [
+        "pan de plátano",
+        "banana bread",
+        "bizcocho de plátano con chocolate",
+        "repostería fácil"
+      ],
+      "steps": [
+        "Precalienta el horno a {{t:175}}. Engrasa un molde rectangular de {{cm:23x13}} con mantequilla y fórralo con papel de horno.",
+        "Aplasta los plátanos con un tenedor en un bol grande hasta que estén casi lisos. Algún grumo pequeño no importa.",
+        "Añade la mantequilla derretida, el azúcar, los huevos y la vainilla y bate hasta integrar.",
+        "En otro bol, mezcla la harina, el bicarbonato, la canela y la sal. Añádelo a la mezcla de plátano y mezcla con una espátula con movimientos envolventes, solo hasta que no se vea harina seca. No mezcles de más: una masa algo grumosa da un pan más tierno.",
+        "Incorpora casi todo el chocolate. Vierte la masa en el molde, alisa la superficie y reparte el resto del chocolate por encima.",
+        "Hornea 50–60 minutos, hasta que haya subido, esté bien dorado y al pinchar el centro con una brocheta salga limpia (un poco de chocolate fundido está bien). Si a partir de los 40 minutos se dora demasiado, cúbrelo sin apretar con papel de aluminio.",
+        "Déjalo enfriar 10 minutos en el molde y luego desmóldalo sobre una rejilla. Espera al menos 30 minutos antes de cortarlo."
+      ],
+      "tips": [
+        "Congela los plátanos demasiado maduros con piel. Descongélalos y exprímelos directamente en el bol.",
+        "Cambia el chocolate por el mismo peso de nueces o pacanas picadas.",
+        "Se conserva envuelto a temperatura ambiente hasta 3 días, o congelado en rebanadas."
+      ]
+    },
+    "fr": {
+      "slug": "banana-bread-aux-pepites-de-chocolat",
+      "title": "Banana bread aux pépites de chocolat",
+      "description": "Un banana bread moelleux en un seul saladier, au beurre fondu, à la cannelle et aux pépites de chocolat. Parfait pour les bananes très mûres.",
+      "intro": "Ce cake est moelleux, gourmand et assez simple pour se passer de batteur. Plus les bananes sont mûres, plus il est sucré et parfumé : attendez que la peau soit bien tachetée.",
+      "cuisine": "Américaine",
+      "keywords": [
+        "banana bread",
+        "cake à la banane",
+        "banana bread chocolat",
+        "pâtisserie facile"
+      ],
+      "steps": [
+        "Préchauffez le four à {{t:175}}. Beurrez un moule à cake de {{cm:23x13}} et chemisez-le de papier cuisson.",
+        "Écrasez les bananes à la fourchette dans un grand saladier jusqu’à obtenir une purée presque lisse. Quelques petits morceaux ne posent aucun problème.",
+        "Ajoutez le beurre fondu, le sucre, les œufs et la vanille et fouettez pour bien mélanger.",
+        "Dans un autre bol, mélangez la farine, le bicarbonate, la cannelle et le sel. Ajoutez-les au mélange à la banane et incorporez à la spatule, juste jusqu’à ce qu’il n’y ait plus de farine visible. Ne mélangez pas trop : une pâte un peu grumeleuse donne un cake plus tendre.",
+        "Incorporez la plus grande partie du chocolat. Versez la pâte dans le moule, lissez et parsemez du reste de chocolat.",
+        "Enfournez 50 à 60 minutes, jusqu’à ce que le cake soit bien levé et doré et qu’une pique plantée au centre ressorte propre (un peu de chocolat fondu n’est pas grave). S’il colore trop vite après 40 minutes, couvrez-le sans serrer d’une feuille d’aluminium.",
+        "Laissez refroidir 10 minutes dans le moule, puis démoulez sur une grille. Attendez au moins 30 minutes avant de le trancher."
+      ],
+      "tips": [
+        "Congelez les bananes trop mûres avec leur peau. Une fois décongelées, pressez-les directement dans le saladier.",
+        "Remplacez le chocolat par le même poids de noix ou de noix de pécan concassées.",
+        "Il se garde emballé 3 jours à température ambiante, ou au congélateur en tranches."
+      ]
+    },
+    "de": {
+      "slug": "bananenbrot-mit-schokostueckchen",
+      "title": "Bananenbrot mit Schokostückchen",
+      "description": "Saftiges Bananenbrot aus einer Schüssel, mit geschmolzener Butter, Zimt und Zartbitter-Schokotropfen. Die beste Verwendung für sehr reife Bananen.",
+      "intro": "Dieses Bananenbrot ist weich, aromatisch und so einfach, dass du keinen Mixer brauchst. Je reifer die Bananen, desto süßer und duftender wird es, also warten, bis die Schale schön braun gesprenkelt ist.",
+      "cuisine": "Amerikanisch",
+      "keywords": [
+        "Bananenbrot",
+        "Banana Bread",
+        "Bananenbrot mit Schokolade",
+        "einfach backen"
+      ],
+      "steps": [
+        "Den Backofen auf {{t:175}} (Ober-/Unterhitze) vorheizen. Eine Kastenform ({{cm:23x13}}) einfetten und mit Backpapier auslegen.",
+        "Die Bananen in einer großen Schüssel mit einer Gabel fast glatt zerdrücken. Ein paar kleine Stückchen sind in Ordnung.",
+        "Geschmolzene Butter, Zucker, Eier und Vanille unterrühren, bis alles verbunden ist.",
+        "In einer zweiten Schüssel Mehl, Natron, Zimt und Salz mischen. Zur Bananenmasse geben und mit einem Teigschaber nur so lange unterheben, bis kein trockenes Mehl mehr zu sehen ist. Nicht zu lange rühren: Ein leicht klumpiger Teig ergibt ein zartes Brot.",
+        "Den Großteil der Schokolade unterheben. Den Teig in die Form füllen, glatt streichen und die restliche Schokolade darüberstreuen.",
+        "50–60 Minuten backen, bis das Brot aufgegangen und goldbraun ist und an einem in die Mitte gesteckten Holzspieß kein Teig mehr klebt (etwas geschmolzene Schokolade ist in Ordnung). Wird die Oberfläche nach 40 Minuten zu dunkel, locker mit Alufolie abdecken.",
+        "10 Minuten in der Form abkühlen lassen, dann herausheben und auf einem Gitter mindestens 30 Minuten auskühlen lassen, bevor du es anschneidest."
+      ],
+      "tips": [
+        "Überreife Bananen mit Schale einfrieren. Nach dem Auftauen direkt in die Schüssel drücken.",
+        "Statt Schokolade die gleiche Menge gehackte Walnüsse oder Pekannüsse nehmen.",
+        "Eingewickelt hält es sich bei Raumtemperatur bis zu 3 Tage, in Scheiben auch gut im Gefrierfach."
+      ]
+    }
+  }
+}

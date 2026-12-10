@@ -1,0 +1,207 @@
+{
+  "id": "crispy-smashed-potatoes-herb-yogurt",
+  "published": "2026-12-10",
+  "category": "sides",
+  "diets": [
+    "vegetarian",
+    "glutenFree"
+  ],
+  "prepMinutes": 10,
+  "cookMinutes": 55,
+  "servings": 4,
+  "hue": 50,
+  "nutrition": {
+    "kcal": 310,
+    "protein": 8,
+    "carbs": 40,
+    "fat": 14
+  },
+  "ingredients": [
+    {
+      "qty": 1000,
+      "unit": "g",
+      "en": "small waxy or new potatoes",
+      "es": "patatas nuevas pequeñas",
+      "fr": "petites pommes de terre nouvelles ou à chair ferme",
+      "de": "kleine festkochende Drillinge"
+    },
+    {
+      "qty": 4,
+      "unit": "tbsp",
+      "en": "olive oil",
+      "es": "aceite de oliva",
+      "fr": "huile d’olive",
+      "de": "Olivenöl"
+    },
+    {
+      "qty": 1,
+      "unit": "tsp",
+      "en": "flaky sea salt",
+      "es": "escamas de sal marina",
+      "fr": "fleur de sel",
+      "de": "Meersalzflocken"
+    },
+    {
+      "qty": null,
+      "unit": null,
+      "en": "black pepper",
+      "es": "pimienta negra",
+      "fr": "poivre noir",
+      "de": "schwarzer Pfeffer"
+    },
+    {
+      "group": {
+        "en": "Herb yogurt",
+        "es": "Yogur de hierbas",
+        "fr": "Yaourt aux herbes",
+        "de": "Kräuterjoghurt"
+      }
+    },
+    {
+      "qty": 200,
+      "unit": "g",
+      "en": "Greek yogurt",
+      "es": "yogur griego",
+      "fr": "yaourt à la grecque",
+      "de": "griechischer Joghurt"
+    },
+    {
+      "qty": 1,
+      "unit": "clove",
+      "en": "garlic, finely grated",
+      "es": "ajo, rallado fino",
+      "fr": "ail, finement râpée",
+      "de": "Knoblauch, fein gerieben"
+    },
+    {
+      "qty": 2,
+      "unit": "tbsp",
+      "en": "chopped fresh herbs, such as dill, chives and parsley",
+      "es": "hierbas frescas picadas, como eneldo, cebollino y perejil",
+      "fr": "herbes fraîches ciselées (aneth, ciboulette, persil)",
+      "de": "gehackte frische Kräuter, z. B. Dill, Schnittlauch und Petersilie"
+    },
+    {
+      "qty": 1,
+      "unit": "tbsp",
+      "en": "lemon juice",
+      "es": "zumo de limón",
+      "fr": "jus de citron",
+      "de": "Zitronensaft"
+    },
+    {
+      "qty": 1,
+      "unit": "pinch",
+      "en": "salt",
+      "es": "sal",
+      "fr": "sel",
+      "de": "Salz"
+    }
+  ],
+  "locales": {
+    "en": {
+      "slug": "crispy-smashed-potatoes-with-herb-yogurt",
+      "title": "Crispy Smashed Potatoes with Herb Yogurt",
+      "description": "Boiled, smashed and roasted potatoes with shatteringly crisp edges and a garlicky herb yogurt dip. The side dish everyone fights over.",
+      "intro": "Boiling the potatoes first makes them fluffy inside. Smashing them creates rough edges that turn golden and crunchy in a hot oven. Serve them with anything, or on their own with the dip.",
+      "cuisine": "International",
+      "keywords": [
+        "smashed potatoes",
+        "crispy potatoes",
+        "potato side dish",
+        "roast potatoes"
+      ],
+      "steps": [
+        "Put the potatoes in a pot, cover with cold salted water and bring to the boil. Simmer for 15–20 minutes, until a knife slides in easily. Drain and leave to steam dry for 5 minutes.",
+        "Heat the oven to {{t:230}}. Pour 2 tbsp of the oil onto a large baking tray.",
+        "Spread the potatoes out on the tray. Press each one with the bottom of a glass until about 1.5 cm (½ in) thick, so the edges split.",
+        "Drizzle with the rest of the oil and season with the salt and pepper. Roast for 30–35 minutes without turning, until deep golden and crisp at the edges.",
+        "Meanwhile, stir together the yogurt, garlic, herbs, lemon juice and a pinch of salt.",
+        "Serve the potatoes hot, with the herb yogurt for dipping or spooned over."
+      ],
+      "tips": [
+        "Boil the potatoes up to 2 days ahead and keep them in the fridge. Cold potatoes smash more neatly.",
+        "Scatter grated parmesan over the potatoes for the last 5 minutes.",
+        "For a vegan version, use a plant-based yogurt."
+      ]
+    },
+    "es": {
+      "slug": "patatas-aplastadas-crujientes-con-yogur-de-hierbas",
+      "title": "Patatas aplastadas crujientes con yogur de hierbas",
+      "description": "Patatas cocidas, aplastadas y asadas, con bordes muy crujientes y un yogur de hierbas y ajo para mojar. La guarnición que todos se disputan.",
+      "intro": "Cocer las patatas primero las deja tiernas por dentro. Al aplastarlas, sus bordes irregulares se doran y quedan crujientes en el horno bien caliente. Sírvelas con cualquier plato o solas con la salsa.",
+      "cuisine": "Internacional",
+      "keywords": [
+        "patatas aplastadas",
+        "patatas crujientes al horno",
+        "guarnición de patatas",
+        "patatas asadas"
+      ],
+      "steps": [
+        "Pon las patatas en una olla, cúbrelas con agua fría con sal y llévalas a ebullición. Cuécelas 15–20 minutos, hasta que un cuchillo entre con facilidad. Escúrrelas y déjalas secar al vapor 5 minutos.",
+        "Precalienta el horno a {{t:230}}. Vierte 2 cucharadas del aceite en una bandeja grande.",
+        "Reparte las patatas por la bandeja. Aplasta cada una con la base de un vaso hasta que tenga 1,5 cm de grosor y los bordes se abran.",
+        "Riega con el resto del aceite y sazona con la sal y la pimienta. Asa 30–35 minutos sin darles la vuelta, hasta que estén muy doradas y crujientes por los bordes.",
+        "Mientras tanto, mezcla el yogur con el ajo, las hierbas, el zumo de limón y una pizca de sal.",
+        "Sirve las patatas calientes, con el yogur de hierbas para mojar o por encima."
+      ],
+      "tips": [
+        "Puedes cocer las patatas hasta 2 días antes y guardarlas en la nevera. Frías se aplastan mejor.",
+        "Espolvorea parmesano rallado en los últimos 5 minutos.",
+        "Para una versión vegana, usa yogur vegetal."
+      ]
+    },
+    "fr": {
+      "slug": "pommes-de-terre-ecrasees-croustillantes-yaourt-herbes",
+      "title": "Pommes de terre écrasées croustillantes, yaourt aux herbes",
+      "description": "Pommes de terre cuites, écrasées puis rôties, aux bords ultra croustillants, avec un yaourt à l’ail et aux herbes. L’accompagnement star.",
+      "intro": "La cuisson à l’eau rend les pommes de terre fondantes à cœur. En les écrasant, on crée des bords irréguliers qui dorent et croustillent dans un four bien chaud. À servir avec tout, ou seules avec la sauce.",
+      "cuisine": "Internationale",
+      "keywords": [
+        "pommes de terre écrasées",
+        "smashed potatoes",
+        "pommes de terre croustillantes",
+        "accompagnement pommes de terre"
+      ],
+      "steps": [
+        "Mettez les pommes de terre dans une casserole, couvrez d’eau froide salée et portez à ébullition. Laissez cuire 15 à 20 minutes, jusqu’à ce que la lame d’un couteau s’y enfonce facilement. Égouttez et laissez sécher 5 minutes.",
+        "Préchauffez le four à {{t:230}}. Versez 2 cuillères à soupe d’huile sur une grande plaque.",
+        "Répartissez les pommes de terre sur la plaque. Écrasez chacune avec le fond d’un verre jusqu’à environ 1,5 cm d’épaisseur, pour que les bords se fendent.",
+        "Arrosez du reste d’huile, salez et poivrez. Enfournez 30 à 35 minutes sans les retourner, jusqu’à ce qu’elles soient bien dorées et croustillantes sur les bords.",
+        "Pendant ce temps, mélangez le yaourt avec l’ail, les herbes, le jus de citron et une pincée de sel.",
+        "Servez les pommes de terre bien chaudes, avec le yaourt aux herbes à côté ou par-dessus."
+      ],
+      "tips": [
+        "Faites cuire les pommes de terre jusqu’à 2 jours à l’avance et gardez-les au réfrigérateur. Froides, elles s’écrasent plus proprement.",
+        "Parsemez de parmesan râpé pendant les 5 dernières minutes.",
+        "Pour une version végane, utilisez un yaourt végétal."
+      ]
+    },
+    "de": {
+      "slug": "knusprige-quetschkartoffeln-mit-kraeuterjoghurt",
+      "title": "Knusprige Quetschkartoffeln mit Kräuterjoghurt",
+      "description": "Gekochte, zerdrückte und im Ofen geröstete Kartoffeln mit superknusprigen Rändern und einem Knoblauch-Kräuter-Joghurt-Dip. Die Beilage, um die sich alle streiten.",
+      "intro": "Durch das Vorkochen werden die Kartoffeln innen fluffig. Beim Zerdrücken entstehen raue Ränder, die im heißen Ofen goldbraun und knusprig werden. Passt zu allem oder pur mit dem Dip.",
+      "cuisine": "International",
+      "keywords": [
+        "Quetschkartoffeln",
+        "Smashed Potatoes",
+        "knusprige Ofenkartoffeln",
+        "Kartoffel Beilage"
+      ],
+      "steps": [
+        "Die Kartoffeln in einen Topf geben, mit kaltem Salzwasser bedecken und aufkochen. 15–20 Minuten köcheln lassen, bis ein Messer leicht hineingleitet. Abgießen und 5 Minuten ausdampfen lassen.",
+        "Den Backofen auf {{t:230}} (Ober-/Unterhitze) vorheizen. 2 EL Öl auf ein großes Backblech geben.",
+        "Die Kartoffeln auf dem Blech verteilen. Jede mit dem Boden eines Glases auf etwa 1,5 cm flach drücken, sodass die Ränder aufreißen.",
+        "Mit dem restlichen Öl beträufeln, salzen und pfeffern. 30–35 Minuten rösten, ohne zu wenden, bis sie tief goldbraun und an den Rändern knusprig sind.",
+        "Inzwischen Joghurt, Knoblauch, Kräuter, Zitronensaft und eine Prise Salz verrühren.",
+        "Die Kartoffeln heiß servieren, mit dem Kräuterjoghurt zum Dippen oder darübergegeben."
+      ],
+      "tips": [
+        "Die Kartoffeln bis zu 2 Tage vorher kochen und im Kühlschrank aufbewahren. Kalt lassen sie sich sauberer zerdrücken.",
+        "In den letzten 5 Minuten geriebenen Parmesan darüberstreuen.",
+        "Für eine vegane Variante Pflanzenjoghurt verwenden."
+      ]
+    }
+  }
+}

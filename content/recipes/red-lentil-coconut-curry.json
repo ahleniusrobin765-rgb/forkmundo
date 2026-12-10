@@ -1,0 +1,113 @@
+{
+  "id": "red-lentil-coconut-curry",
+  "published": "2026-12-10",
+  "category": "vegetarian",
+  "diets": ["vegetarian", "vegan", "glutenFree"],
+  "prepMinutes": 10,
+  "cookMinutes": 30,
+  "servings": 4,
+  "hue": 42,
+  "nutrition": { "kcal": 470, "protein": 18, "carbs": 46, "fat": 24 },
+  "ingredients": [
+    { "qty": 1, "unit": "tbsp", "en": "coconut or vegetable oil", "es": "aceite de coco o vegetal", "fr": "huile de coco ou végétale", "de": "Kokos- oder Pflanzenöl" },
+    { "qty": 1, "unit": "pc", "en": "onion, finely chopped", "es": "cebolla, picada fina", "fr": "oignon, finement haché", "de": "Zwiebel, fein gehackt" },
+    { "qty": 3, "unit": "clove", "en": "garlic, grated", "es": "ajo, rallado", "fr": "ail, râpées", "de": "Knoblauch, gerieben" },
+    { "qty": 20, "unit": "g", "en": "fresh ginger, grated", "es": "jengibre fresco, rallado", "fr": "gingembre frais, râpé", "de": "frischer Ingwer, gerieben" },
+    { "qty": 2, "unit": "tbsp", "en": "mild curry powder", "es": "curry en polvo suave", "fr": "curry doux en poudre", "de": "mildes Currypulver" },
+    { "qty": 1, "unit": "tsp", "en": "ground cumin", "es": "comino molido", "fr": "cumin moulu", "de": "gemahlener Kreuzkümmel" },
+    { "qty": 250, "unit": "g", "en": "red lentils, rinsed", "es": "lentejas rojas, enjuagadas", "fr": "lentilles corail, rincées", "de": "rote Linsen, abgespült" },
+    { "qty": 400, "unit": "ml", "en": "coconut milk (1 can)", "es": "leche de coco (1 lata)", "fr": "lait de coco (1 boîte)", "de": "Kokosmilch (1 Dose)" },
+    { "qty": 400, "unit": "g", "en": "chopped tomatoes (1 can)", "es": "tomate triturado (1 lata)", "fr": "tomates concassées (1 boîte)", "de": "gehackte Tomaten (1 Dose)" },
+    { "qty": 500, "unit": "ml", "en": "vegetable stock", "es": "caldo de verduras", "fr": "bouillon de légumes", "de": "Gemüsebrühe" },
+    { "qty": 100, "unit": "g", "en": "baby spinach", "es": "espinacas baby", "fr": "pousses d’épinards", "de": "Babyspinat" },
+    { "qty": 1, "unit": "pc", "en": "lime, juiced", "es": "lima, el zumo", "fr": "citron vert, pressé", "de": "Limette, ausgepresst" },
+    { "qty": null, "unit": null, "en": "salt", "es": "sal", "fr": "sel", "de": "Salz" },
+    { "qty": null, "unit": null, "en": "cooked rice or naan and fresh coriander, to serve", "es": "arroz cocido o pan naan y cilantro fresco, para servir", "fr": "riz cuit ou pain naan et coriandre fraîche, pour servir", "de": "gekochter Reis oder Naan und frischer Koriander zum Servieren" }
+  ],
+  "locales": {
+    "en": {
+      "slug": "red-lentil-coconut-curry",
+      "title": "Red Lentil Coconut Curry",
+      "description": "A creamy vegan red lentil curry with coconut milk, ginger and spinach. One pot, pantry ingredients, ready in 40 minutes.",
+      "intro": "Red lentils melt into a thick, golden sauce while they simmer in coconut milk and spices. It is cheap, filling and even better the next day.",
+      "cuisine": "Indian-inspired",
+      "keywords": ["lentil curry", "vegan curry", "red lentil dal", "one pot dinner"],
+      "steps": [
+        "Heat the oil in a large pot over medium heat. Add the onion and a pinch of salt and cook for 6–8 minutes, stirring now and then, until soft and golden.",
+        "Add the garlic, ginger, curry powder and cumin. Stir for 1 minute until fragrant. Add a splash of water if the spices start to stick.",
+        "Add the lentils, coconut milk, tomatoes and stock. Bring to the boil, then lower the heat and simmer for 18–20 minutes. Stir often so the lentils don't catch on the bottom. They are done when they are completely soft and the curry is thick.",
+        "Stir in the spinach and cook for about 1 minute, until wilted.",
+        "Add the lime juice and season with salt. Serve with rice or warm naan and plenty of coriander."
+      ],
+      "tips": [
+        "The curry thickens as it stands. Loosen it with a little hot water when you reheat it.",
+        "It freezes well for up to 3 months.",
+        "Like it hotter? Add a sliced green chilli with the garlic.",
+        "For extra richness, stir in a tablespoon of peanut butter at the end."
+      ]
+    },
+    "es": {
+      "slug": "curry-de-lentejas-rojas-con-coco",
+      "title": "Curry de lentejas rojas con coco",
+      "description": "Curry vegano y cremoso de lentejas rojas con leche de coco, jengibre y espinacas. En una sola olla, con ingredientes de despensa y listo en 40 minutos.",
+      "intro": "Las lentejas rojas se deshacen en una salsa espesa y dorada mientras se cuecen en leche de coco y especias. Es barato, saciante y aún mejor al día siguiente.",
+      "cuisine": "De inspiración india",
+      "keywords": ["curry de lentejas", "curry vegano", "dal de lentejas rojas", "receta en una olla"],
+      "steps": [
+        "Calienta el aceite en una olla grande a fuego medio. Añade la cebolla con una pizca de sal y cocina 6–8 minutos, removiendo de vez en cuando, hasta que esté blanda y dorada.",
+        "Añade el ajo, el jengibre, el curry y el comino. Remueve 1 minuto hasta que desprendan aroma. Si las especias se pegan, añade un chorrito de agua.",
+        "Incorpora las lentejas, la leche de coco, el tomate y el caldo. Lleva a ebullición, baja el fuego y cuece 18–20 minutos. Remueve a menudo para que las lentejas no se peguen al fondo. Están listas cuando están totalmente blandas y el curry ha espesado.",
+        "Añade las espinacas y cocina 1 minuto, hasta que se ablanden.",
+        "Agrega el zumo de lima y sazona con sal. Sirve con arroz o pan naan caliente y mucho cilantro."
+      ],
+      "tips": [
+        "El curry espesa al reposar. Al recalentarlo, aligéralo con un poco de agua caliente.",
+        "Se congela bien hasta 3 meses.",
+        "¿Te gusta más picante? Añade una guindilla verde en rodajas junto con el ajo.",
+        "Para un toque más untuoso, incorpora una cucharada de crema de cacahuete al final."
+      ]
+    },
+    "fr": {
+      "slug": "curry-de-lentilles-corail-au-lait-de-coco",
+      "title": "Curry de lentilles corail au lait de coco",
+      "description": "Un curry végan et crémeux de lentilles corail au lait de coco, gingembre et épinards. Une seule casserole, des ingrédients du placard, prêt en 40 minutes.",
+      "intro": "Les lentilles corail fondent en une sauce épaisse et dorée en mijotant dans le lait de coco et les épices. C’est économique, rassasiant et encore meilleur le lendemain.",
+      "cuisine": "D’inspiration indienne",
+      "keywords": ["curry de lentilles", "curry végan", "dal de lentilles corail", "plat en une casserole"],
+      "steps": [
+        "Faites chauffer l’huile dans une grande casserole à feu moyen. Ajoutez l’oignon et une pincée de sel et faites cuire 6 à 8 minutes en remuant de temps en temps, jusqu’à ce qu’il soit tendre et doré.",
+        "Ajoutez l’ail, le gingembre, le curry et le cumin. Remuez 1 minute jusqu’à ce que ça sente bon. Ajoutez un peu d’eau si les épices attachent.",
+        "Ajoutez les lentilles, le lait de coco, les tomates et le bouillon. Portez à ébullition, puis baissez le feu et laissez mijoter 18 à 20 minutes. Remuez souvent pour que les lentilles n’attachent pas. Elles sont prêtes quand elles sont totalement fondantes et que le curry a épaissi.",
+        "Incorporez les épinards et laissez cuire environ 1 minute, jusqu’à ce qu’ils tombent.",
+        "Ajoutez le jus de citron vert et salez. Servez avec du riz ou un naan chaud et beaucoup de coriandre."
+      ],
+      "tips": [
+        "Le curry épaissit en refroidissant. Détendez-le avec un peu d’eau chaude en le réchauffant.",
+        "Il se congèle très bien jusqu’à 3 mois.",
+        "Vous l’aimez plus relevé ? Ajoutez un piment vert émincé avec l’ail.",
+        "Pour plus de gourmandise, ajoutez une cuillère à soupe de beurre de cacahuète à la fin."
+      ]
+    },
+    "de": {
+      "slug": "rote-linsen-curry-mit-kokosmilch",
+      "title": "Rote-Linsen-Curry mit Kokosmilch",
+      "description": "Cremiges veganes Curry aus roten Linsen mit Kokosmilch, Ingwer und Spinat. Ein Topf, Vorratszutaten, in 40 Minuten fertig.",
+      "intro": "Rote Linsen zerfallen beim Köcheln in Kokosmilch und Gewürzen zu einer dicken, goldenen Soße. Günstig, sättigend und am nächsten Tag noch besser.",
+      "cuisine": "Indisch inspiriert",
+      "keywords": ["Linsencurry", "veganes Curry", "rote Linsen Dal", "Eintopf Rezept"],
+      "steps": [
+        "Das Öl in einem großen Topf bei mittlerer Hitze erhitzen. Zwiebel und eine Prise Salz zugeben und 6–8 Minuten unter gelegentlichem Rühren weich und goldgelb braten.",
+        "Knoblauch, Ingwer, Currypulver und Kreuzkümmel zugeben und 1 Minute rühren, bis es duftet. Setzen die Gewürze an, einen Schuss Wasser zugeben.",
+        "Linsen, Kokosmilch, Tomaten und Brühe zugeben. Aufkochen, dann die Hitze reduzieren und 18–20 Minuten köcheln lassen. Oft umrühren, damit die Linsen nicht am Boden ansetzen. Sie sind fertig, wenn sie ganz weich sind und das Curry sämig ist.",
+        "Den Spinat unterrühren und etwa 1 Minute garen, bis er zusammenfällt.",
+        "Mit Limettensaft und Salz abschmecken. Mit Reis oder warmem Naan und reichlich Koriander servieren."
+      ],
+      "tips": [
+        "Das Curry dickt beim Stehen nach. Beim Aufwärmen mit etwas heißem Wasser verdünnen.",
+        "Es lässt sich bis zu 3 Monate einfrieren.",
+        "Lieber schärfer? Eine grüne Chili in Ringen mit dem Knoblauch zugeben.",
+        "Für mehr Cremigkeit am Ende einen Esslöffel Erdnussbutter unterrühren."
+      ]
+    }
+  }
+}

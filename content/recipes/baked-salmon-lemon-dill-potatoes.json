@@ -1,0 +1,104 @@
+{
+  "id": "baked-salmon-lemon-dill-potatoes",
+  "published": "2026-12-10",
+  "category": "fish",
+  "diets": ["glutenFree"],
+  "prepMinutes": 10,
+  "cookMinutes": 35,
+  "servings": 4,
+  "hue": 196,
+  "nutrition": { "kcal": 540, "protein": 36, "carbs": 36, "fat": 28 },
+  "ingredients": [
+    { "qty": 800, "unit": "g", "en": "small waxy potatoes, halved", "es": "patatas pequeñas de carne firme, partidas por la mitad", "fr": "petites pommes de terre à chair ferme, coupées en deux", "de": "kleine festkochende Kartoffeln, halbiert" },
+    { "qty": 2, "unit": "tbsp", "en": "olive oil", "es": "aceite de oliva", "fr": "huile d’olive", "de": "Olivenöl" },
+    { "qty": 4, "unit": "pc", "en": "salmon fillets, about 150 g each", "es": "lomos de salmón, de unos 150 g cada uno", "fr": "pavés de saumon d’environ 150 g chacun", "de": "Lachsfilets à etwa 150 g" },
+    { "qty": 200, "unit": "g", "en": "green beans, trimmed", "es": "judías verdes, sin las puntas", "fr": "haricots verts, équeutés", "de": "grüne Bohnen, geputzt" },
+    { "qty": 30, "unit": "g", "en": "butter, melted", "es": "mantequilla, derretida", "fr": "beurre fondu", "de": "Butter, geschmolzen" },
+    { "qty": 2, "unit": "clove", "en": "garlic, finely grated", "es": "ajo, rallado fino", "fr": "ail, finement râpées", "de": "Knoblauch, fein gerieben" },
+    { "qty": 15, "unit": "g", "en": "fresh dill, chopped", "es": "eneldo fresco, picado", "fr": "aneth frais, ciselé", "de": "frischer Dill, gehackt" },
+    { "qty": 1, "unit": "pc", "en": "lemon: half juiced, half thinly sliced", "es": "limón: la mitad en zumo y la otra mitad en rodajas finas", "fr": "citron : une moitié pressée, l’autre en fines rondelles", "de": "Zitrone: eine Hälfte ausgepresst, eine Hälfte in dünnen Scheiben" },
+    { "qty": null, "unit": null, "en": "salt and black pepper", "es": "sal y pimienta negra", "fr": "sel et poivre noir", "de": "Salz und schwarzer Pfeffer" }
+  ],
+  "locales": {
+    "en": {
+      "slug": "baked-salmon-with-lemon-dill-potatoes",
+      "title": "Baked Salmon with Lemon-Dill Potatoes",
+      "description": "Oven-baked salmon with garlic-dill butter, crispy roast potatoes and green beans, all on one tray. A healthy, easy dinner in 45 minutes.",
+      "intro": "The potatoes get a head start, then the salmon and beans join them on the same tray with a quick lemon, garlic and dill butter. One tray, very little washing up.",
+      "cuisine": "Nordic-inspired",
+      "keywords": ["baked salmon", "salmon and potatoes", "sheet pan salmon", "healthy dinner"],
+      "steps": [
+        "Heat the oven to {{t:200}}. Toss the potatoes with the oil, salt and pepper on a large baking tray and turn them cut side down. Roast for 20 minutes.",
+        "Meanwhile, mix the melted butter with the garlic, half the dill, the lemon juice and a pinch of salt and pepper.",
+        "Take out the tray and push the potatoes to the sides. Put the green beans along the edges and the salmon in the middle. Spoon the dill butter over the salmon and lay the lemon slices on top.",
+        "Roast for 12–15 minutes, until the salmon flakes easily and is just opaque in the centre (about 50°C / 122°F on a thermometer).",
+        "Scatter over the rest of the dill and serve straight away."
+      ],
+      "tips": [
+        "Thick fillets need a few minutes more, thin tail pieces a few minutes less.",
+        "Trout works the same way. Cod or other white fish needs only 10–12 minutes.",
+        "Not a fan of dill? Use parsley and a tablespoon of chopped capers instead."
+      ]
+    },
+    "es": {
+      "slug": "salmon-al-horno-con-patatas-al-limon-y-eneldo",
+      "title": "Salmón al horno con patatas al limón y eneldo",
+      "description": "Salmón al horno con mantequilla de ajo y eneldo, patatas asadas crujientes y judías verdes en una sola bandeja. Una cena sana y fácil en 45 minutos.",
+      "intro": "Las patatas empiezan antes y luego el salmón y las judías se unen a ellas en la misma bandeja con una mantequilla rápida de limón, ajo y eneldo. Una bandeja y casi nada que fregar.",
+      "cuisine": "De inspiración nórdica",
+      "keywords": ["salmón al horno", "salmón con patatas", "salmón en bandeja", "cena saludable"],
+      "steps": [
+        "Precalienta el horno a {{t:200}}. Mezcla las patatas con el aceite, sal y pimienta en una bandeja grande y colócalas con el corte hacia abajo. Ásalas 20 minutos.",
+        "Mientras tanto, mezcla la mantequilla derretida con el ajo, la mitad del eneldo, el zumo de limón y una pizca de sal y pimienta.",
+        "Saca la bandeja y aparta las patatas hacia los lados. Pon las judías en los bordes y el salmón en el centro. Reparte la mantequilla de eneldo sobre el salmón y coloca encima las rodajas de limón.",
+        "Hornea 12–15 minutos, hasta que el salmón se separe en lascas con facilidad y esté apenas opaco en el centro (unos 50 °C con termómetro).",
+        "Esparce el resto del eneldo y sirve enseguida."
+      ],
+      "tips": [
+        "Los lomos gruesos necesitan unos minutos más; las piezas finas de la cola, unos minutos menos.",
+        "La trucha funciona igual. El bacalao u otro pescado blanco solo necesita 10–12 minutos.",
+        "¿No te gusta el eneldo? Usa perejil y una cucharada de alcaparras picadas."
+      ]
+    },
+    "fr": {
+      "slug": "saumon-au-four-pommes-de-terre-citron-aneth",
+      "title": "Saumon au four, pommes de terre au citron et à l’aneth",
+      "description": "Saumon au four au beurre d’ail et d’aneth, pommes de terre rôties croustillantes et haricots verts, le tout sur une seule plaque. Un dîner sain et facile en 45 minutes.",
+      "intro": "Les pommes de terre prennent de l’avance, puis le saumon et les haricots les rejoignent sur la même plaque avec un beurre express au citron, à l’ail et à l’aneth. Une plaque, presque pas de vaisselle.",
+      "cuisine": "D’inspiration nordique",
+      "keywords": ["saumon au four", "saumon pommes de terre", "saumon sur plaque", "dîner sain"],
+      "steps": [
+        "Préchauffez le four à {{t:200}}. Mélangez les pommes de terre avec l’huile, du sel et du poivre sur une grande plaque et retournez-les côté coupé en dessous. Enfournez 20 minutes.",
+        "Pendant ce temps, mélangez le beurre fondu avec l’ail, la moitié de l’aneth, le jus de citron, du sel et du poivre.",
+        "Sortez la plaque et poussez les pommes de terre sur les côtés. Placez les haricots sur les bords et le saumon au centre. Nappez le saumon de beurre à l’aneth et posez les rondelles de citron dessus.",
+        "Enfournez 12 à 15 minutes, jusqu’à ce que le saumon s’effeuille facilement et soit à peine opaque à cœur (environ 50 °C avec un thermomètre).",
+        "Parsemez du reste d’aneth et servez aussitôt."
+      ],
+      "tips": [
+        "Les pavés épais demandent quelques minutes de plus, les morceaux fins de la queue quelques minutes de moins.",
+        "La truite se prépare de la même façon. Le cabillaud ou un autre poisson blanc ne demande que 10 à 12 minutes.",
+        "Vous n’aimez pas l’aneth ? Remplacez-le par du persil et une cuillère à soupe de câpres hachées."
+      ]
+    },
+    "de": {
+      "slug": "ofenlachs-mit-zitronen-dill-kartoffeln",
+      "title": "Ofenlachs mit Zitronen-Dill-Kartoffeln",
+      "description": "Lachs aus dem Ofen mit Knoblauch-Dill-Butter, knusprigen Ofenkartoffeln und grünen Bohnen, alles auf einem Blech. Ein gesundes, einfaches Abendessen in 45 Minuten.",
+      "intro": "Die Kartoffeln bekommen einen Vorsprung, dann kommen Lachs und Bohnen mit einer schnellen Zitronen-Knoblauch-Dill-Butter auf dasselbe Blech. Ein Blech, kaum Abwasch.",
+      "cuisine": "Nordisch inspiriert",
+      "keywords": ["Lachs aus dem Ofen", "Lachs mit Kartoffeln", "Ofenlachs", "gesundes Abendessen"],
+      "steps": [
+        "Den Backofen auf {{t:200}} (Ober-/Unterhitze) vorheizen. Die Kartoffeln auf einem großen Blech mit Öl, Salz und Pfeffer mischen und mit der Schnittfläche nach unten legen. 20 Minuten rösten.",
+        "Inzwischen die geschmolzene Butter mit Knoblauch, der Hälfte des Dills, dem Zitronensaft sowie etwas Salz und Pfeffer verrühren.",
+        "Das Blech herausnehmen und die Kartoffeln an die Seiten schieben. Die Bohnen an den Rand und den Lachs in die Mitte legen. Die Dillbutter über den Lachs geben und die Zitronenscheiben darauflegen.",
+        "12–15 Minuten garen, bis sich der Lachs leicht zerteilen lässt und in der Mitte gerade nicht mehr glasig ist (etwa 50 °C Kerntemperatur).",
+        "Mit dem restlichen Dill bestreuen und sofort servieren."
+      ],
+      "tips": [
+        "Dicke Filets brauchen ein paar Minuten länger, dünne Schwanzstücke ein paar Minuten weniger.",
+        "Forelle funktioniert genauso. Kabeljau oder anderer Weißfisch braucht nur 10–12 Minuten.",
+        "Kein Dill-Fan? Stattdessen Petersilie und einen Esslöffel gehackte Kapern nehmen."
+      ]
+    }
+  }
+}

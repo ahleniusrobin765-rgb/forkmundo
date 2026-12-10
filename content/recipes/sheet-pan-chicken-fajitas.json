@@ -1,0 +1,119 @@
+{
+  "id": "sheet-pan-chicken-fajitas",
+  "published": "2026-12-10",
+  "category": "chicken",
+  "prepMinutes": 15,
+  "cookMinutes": 25,
+  "servings": 4,
+  "hue": 32,
+  "nutrition": { "kcal": 560, "protein": 42, "carbs": 45, "fat": 23 },
+  "ingredients": [
+    { "qty": 600, "unit": "g", "en": "boneless chicken thighs or breasts, cut into strips", "es": "contramuslos o pechugas de pollo deshuesados, en tiras", "fr": "hauts de cuisse ou blancs de poulet désossés, en lanières", "de": "Hähnchenoberschenkel oder -brust ohne Knochen, in Streifen" },
+    { "qty": 3, "unit": "pc", "en": "bell peppers in mixed colours, sliced", "es": "pimientos de colores, en tiras", "fr": "poivrons de couleurs variées, en lanières", "de": "bunte Paprikaschoten, in Streifen" },
+    { "qty": 1, "unit": "pc", "en": "red onion, sliced", "es": "cebolla morada, en juliana", "fr": "oignon rouge, émincé", "de": "rote Zwiebel, in Streifen" },
+    { "qty": 3, "unit": "tbsp", "en": "olive oil", "es": "aceite de oliva", "fr": "huile d’olive", "de": "Olivenöl" },
+    { "group": { "en": "Spice mix", "es": "Mezcla de especias", "fr": "Mélange d’épices", "de": "Gewürzmischung" } },
+    { "qty": 2, "unit": "tsp", "en": "smoked paprika", "es": "pimentón ahumado", "fr": "paprika fumé", "de": "geräuchertes Paprikapulver" },
+    { "qty": 1.5, "unit": "tsp", "en": "ground cumin", "es": "comino molido", "fr": "cumin moulu", "de": "gemahlener Kreuzkümmel" },
+    { "qty": 1, "unit": "tsp", "en": "garlic powder", "es": "ajo en polvo", "fr": "ail en poudre", "de": "Knoblauchpulver" },
+    { "qty": 1, "unit": "tsp", "en": "dried oregano", "es": "orégano seco", "fr": "origan séché", "de": "getrockneter Oregano" },
+    { "qty": 0.5, "unit": "tsp", "en": "chilli powder, mild or hot", "es": "chile en polvo, suave o picante", "fr": "piment en poudre, doux ou fort", "de": "Chilipulver, mild oder scharf" },
+    { "qty": 1, "unit": "tsp", "en": "salt", "es": "sal", "fr": "sel", "de": "Salz" },
+    { "group": { "en": "To serve", "es": "Para servir", "fr": "Pour servir", "de": "Zum Servieren" } },
+    { "qty": 8, "unit": "pc", "en": "small flour or corn tortillas", "es": "tortillas pequeñas de trigo o de maíz", "fr": "petites tortillas de blé ou de maïs", "de": "kleine Weizen- oder Maistortillas" },
+    { "qty": 1, "unit": "pc", "en": "lime, cut into wedges", "es": "lima, en gajos", "fr": "citron vert, en quartiers", "de": "Limette, in Spalten" },
+    { "qty": 150, "unit": "g", "en": "sour cream or Greek yogurt", "es": "nata agria o yogur griego", "fr": "crème aigre ou yaourt à la grecque", "de": "Schmand oder griechischer Joghurt" },
+    { "qty": 1, "unit": "pc", "en": "ripe avocado, sliced", "es": "aguacate maduro, en láminas", "fr": "avocat mûr, en tranches", "de": "reife Avocado, in Scheiben" },
+    { "qty": null, "unit": null, "en": "fresh coriander (cilantro)", "es": "cilantro fresco", "fr": "coriandre fraîche", "de": "frischer Koriander" }
+  ],
+  "locales": {
+    "en": {
+      "slug": "sheet-pan-chicken-fajitas",
+      "title": "Sheet-Pan Chicken Fajitas",
+      "description": "Smoky sheet-pan chicken fajitas with peppers and onion, roasted on one tray in 25 minutes. Easy, hands-off and great for a crowd.",
+      "intro": "All the flavour of sizzling fajitas, with none of the stovetop splatter. Everything roasts on one tray while you warm the tortillas and set the table.",
+      "cuisine": "Tex-Mex",
+      "keywords": ["chicken fajitas", "sheet pan dinner", "oven fajitas", "easy family dinner"],
+      "steps": [
+        "Heat the oven to {{t:220}}. Line a large baking tray with baking paper.",
+        "Mix all the spices and the salt in a large bowl. Add the oil and stir to a loose paste.",
+        "Add the chicken, peppers and onion and toss with your hands until everything is evenly coated.",
+        "Spread it all out in a single layer on the tray. If it is crowded, use two trays: packed vegetables steam instead of roasting.",
+        "Roast for 20–25 minutes, turning everything once halfway, until the chicken is no longer pink in the middle and the peppers are charred at the edges.",
+        "For the last 5 minutes, wrap the tortillas in foil and warm them in the oven.",
+        "Squeeze a lime wedge over the tray and serve straight from it, with the tortillas, sour cream, avocado and coriander."
+      ],
+      "tips": [
+        "Chicken thighs stay juicier than breast and are hard to overcook.",
+        "Vegetarian version: replace the chicken with 2 drained cans of black beans and a sliced courgette. Add the beans for the last 10 minutes only.",
+        "Leftovers make a great rice bowl the next day with a spoonful of salsa."
+      ]
+    },
+    "es": {
+      "slug": "fajitas-de-pollo-al-horno",
+      "title": "Fajitas de pollo al horno en bandeja",
+      "description": "Fajitas de pollo ahumadas con pimientos y cebolla, asadas en una sola bandeja en 25 minutos. Fáciles, sin estar pendiente y perfectas para compartir.",
+      "intro": "Todo el sabor de unas fajitas a la plancha, sin salpicaduras en la cocina. Todo se asa en una bandeja mientras calientas las tortillas y pones la mesa.",
+      "cuisine": "Tex-mex",
+      "keywords": ["fajitas de pollo", "fajitas al horno", "cena en bandeja", "cena fácil en familia"],
+      "steps": [
+        "Precalienta el horno a {{t:220}}. Forra una bandeja grande con papel de horno.",
+        "Mezcla todas las especias y la sal en un bol grande. Añade el aceite y remueve hasta formar una pasta suelta.",
+        "Añade el pollo, los pimientos y la cebolla y mezcla con las manos hasta que todo quede bien impregnado.",
+        "Extiéndelo en una sola capa sobre la bandeja. Si no cabe holgado, usa dos bandejas: las verduras amontonadas se cuecen al vapor en lugar de asarse.",
+        "Asa 20–25 minutos, dándole la vuelta a todo una vez a mitad de tiempo, hasta que el pollo ya no esté rosado por dentro y los pimientos estén tostados en los bordes.",
+        "En los últimos 5 minutos, envuelve las tortillas en papel de aluminio y caliéntalas en el horno.",
+        "Exprime un gajo de lima sobre la bandeja y sirve directamente de ella, con las tortillas, la nata agria, el aguacate y el cilantro."
+      ],
+      "tips": [
+        "Los contramuslos quedan más jugosos que la pechuga y es difícil que se resequen.",
+        "Versión vegetariana: cambia el pollo por 2 latas de alubias negras escurridas y un calabacín en tiras. Añade las alubias solo en los últimos 10 minutos.",
+        "Lo que sobre queda genial al día siguiente en un bol con arroz y una cucharada de salsa."
+      ]
+    },
+    "fr": {
+      "slug": "fajitas-de-poulet-a-la-plaque",
+      "title": "Fajitas de poulet à la plaque",
+      "description": "Des fajitas de poulet fumées aux poivrons et à l’oignon, rôties sur une seule plaque en 25 minutes. Faciles, sans surveillance et parfaites pour recevoir.",
+      "intro": "Toute la saveur des fajitas grésillantes, sans les éclaboussures. Tout rôtit sur une plaque pendant que vous réchauffez les tortillas et mettez la table.",
+      "cuisine": "Tex-mex",
+      "keywords": ["fajitas de poulet", "fajitas au four", "dîner sur une plaque", "repas facile en famille"],
+      "steps": [
+        "Préchauffez le four à {{t:220}}. Tapissez une grande plaque de papier cuisson.",
+        "Mélangez toutes les épices et le sel dans un grand saladier. Ajoutez l’huile et remuez pour obtenir une pâte fluide.",
+        "Ajoutez le poulet, les poivrons et l’oignon et mélangez avec les mains jusqu’à ce que tout soit bien enrobé.",
+        "Étalez le tout en une seule couche sur la plaque. Si c’est trop serré, utilisez deux plaques : des légumes entassés cuisent à la vapeur au lieu de rôtir.",
+        "Enfournez 20 à 25 minutes en remuant une fois à mi-cuisson, jusqu’à ce que le poulet ne soit plus rosé à cœur et que les poivrons soient grillés sur les bords.",
+        "Pendant les 5 dernières minutes, enveloppez les tortillas dans du papier aluminium et réchauffez-les au four.",
+        "Pressez un quartier de citron vert sur la plaque et servez directement, avec les tortillas, la crème, l’avocat et la coriandre."
+      ],
+      "tips": [
+        "Les hauts de cuisse restent plus moelleux que le blanc et supportent mieux une cuisson un peu longue.",
+        "Version végétarienne : remplacez le poulet par 2 boîtes de haricots noirs égouttés et une courgette en lanières. Ajoutez les haricots seulement pour les 10 dernières minutes.",
+        "Les restes font un excellent bol de riz le lendemain, avec une cuillerée de salsa."
+      ]
+    },
+    "de": {
+      "slug": "haehnchen-fajitas-vom-blech",
+      "title": "Hähnchen-Fajitas vom Blech",
+      "description": "Rauchige Hähnchen-Fajitas mit Paprika und Zwiebel, in 25 Minuten auf einem Blech geröstet. Einfach, ohne Rühren und ideal für Gäste.",
+      "intro": "Der volle Geschmack von brutzelnden Fajitas, ohne Fettspritzer am Herd. Alles röstet auf einem Blech, während du die Tortillas wärmst und den Tisch deckst.",
+      "cuisine": "Tex-Mex",
+      "keywords": ["Hähnchen Fajitas", "Fajitas aus dem Ofen", "Blechgericht", "einfaches Familienessen"],
+      "steps": [
+        "Den Backofen auf {{t:220}} (Ober-/Unterhitze) vorheizen. Ein großes Backblech mit Backpapier auslegen.",
+        "Alle Gewürze und das Salz in einer großen Schüssel mischen. Das Öl zugeben und zu einer flüssigen Paste verrühren.",
+        "Hähnchen, Paprika und Zwiebel zugeben und mit den Händen mischen, bis alles gleichmäßig überzogen ist.",
+        "Alles in einer Lage auf dem Blech verteilen. Ist es zu voll, zwei Bleche nehmen: Dicht gepacktes Gemüse dämpft, statt zu rösten.",
+        "20–25 Minuten rösten, nach der Hälfte der Zeit einmal wenden, bis das Hähnchen innen nicht mehr rosa ist und die Paprika an den Rändern Röstspuren hat.",
+        "In den letzten 5 Minuten die Tortillas in Alufolie wickeln und im Ofen erwärmen.",
+        "Eine Limettenspalte über dem Blech auspressen und direkt servieren, mit Tortillas, Schmand, Avocado und Koriander."
+      ],
+      "tips": [
+        "Hähnchenoberschenkel bleiben saftiger als Brust und werden kaum trocken.",
+        "Vegetarische Variante: Das Hähnchen durch 2 Dosen abgetropfte schwarze Bohnen und eine Zucchini in Streifen ersetzen. Die Bohnen erst für die letzten 10 Minuten zugeben.",
+        "Reste schmecken am nächsten Tag super als Reisbowl mit einem Löffel Salsa."
+      ]
+    }
+  }
+}

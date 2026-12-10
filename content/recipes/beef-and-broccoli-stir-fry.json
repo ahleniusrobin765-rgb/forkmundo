@@ -1,0 +1,123 @@
+{
+  "id": "beef-and-broccoli-stir-fry",
+  "published": "2026-12-10",
+  "category": "meat",
+  "quick": true,
+  "prepMinutes": 20,
+  "cookMinutes": 10,
+  "servings": 4,
+  "hue": 112,
+  "nutrition": { "kcal": 330, "protein": 32, "carbs": 16, "fat": 15 },
+  "ingredients": [
+    { "group": { "en": "For the beef", "es": "Para la ternera", "fr": "Pour le bœuf", "de": "Für das Rindfleisch" } },
+    { "qty": 500, "unit": "g", "en": "beef steak (flank, sirloin or rump), thinly sliced against the grain", "es": "filete de ternera (falda, solomillo bajo o cadera), en tiras finas a contraveta", "fr": "steak de bœuf (bavette, faux-filet ou rumsteck), en fines lamelles dans le sens contraire des fibres", "de": "Rindersteak (Flanke, Lende oder Hüfte), quer zur Faser in dünne Streifen geschnitten" },
+    { "qty": 1, "unit": "tbsp", "en": "cornflour (cornstarch)", "es": "maicena", "fr": "fécule de maïs", "de": "Speisestärke" },
+    { "qty": 1, "unit": "tbsp", "en": "soy sauce", "es": "salsa de soja", "fr": "sauce soja", "de": "Sojasoße" },
+    { "group": { "en": "For the sauce", "es": "Para la salsa", "fr": "Pour la sauce", "de": "Für die Soße" } },
+    { "qty": 4, "unit": "tbsp", "en": "soy sauce", "es": "salsa de soja", "fr": "sauce soja", "de": "Sojasoße" },
+    { "qty": 2, "unit": "tbsp", "en": "oyster sauce", "es": "salsa de ostras", "fr": "sauce d’huître", "de": "Austernsoße" },
+    { "qty": 1, "unit": "tbsp", "en": "brown sugar", "es": "azúcar moreno", "fr": "sucre roux", "de": "brauner Zucker" },
+    { "qty": 1, "unit": "tbsp", "en": "rice vinegar", "es": "vinagre de arroz", "fr": "vinaigre de riz", "de": "Reisessig" },
+    { "qty": 1, "unit": "tsp", "en": "toasted sesame oil", "es": "aceite de sésamo tostado", "fr": "huile de sésame grillé", "de": "geröstetes Sesamöl" },
+    { "qty": 1, "unit": "tsp", "en": "cornflour (cornstarch)", "es": "maicena", "fr": "fécule de maïs", "de": "Speisestärke" },
+    { "qty": 120, "unit": "ml", "en": "water", "es": "agua", "fr": "eau", "de": "Wasser" },
+    { "group": { "en": "Stir-fry", "es": "Salteado", "fr": "Sauté", "de": "Zum Braten" } },
+    { "qty": 2, "unit": "tbsp", "en": "neutral oil, such as sunflower", "es": "aceite neutro, como el de girasol", "fr": "huile neutre, par exemple de tournesol", "de": "neutrales Öl, z. B. Sonnenblumenöl" },
+    { "qty": 400, "unit": "g", "en": "broccoli, cut into small florets", "es": "brócoli, en ramilletes pequeños", "fr": "brocoli, en petits bouquets", "de": "Brokkoli, in kleinen Röschen" },
+    { "qty": 3, "unit": "clove", "en": "garlic, finely chopped", "es": "ajo, picado fino", "fr": "ail, hachées finement", "de": "Knoblauch, fein gehackt" },
+    { "qty": 15, "unit": "g", "en": "fresh ginger, finely chopped", "es": "jengibre fresco, picado fino", "fr": "gingembre frais, haché finement", "de": "frischer Ingwer, fein gehackt" },
+    { "qty": 2, "unit": "pc", "en": "spring onions, sliced", "es": "cebolletas, en rodajas", "fr": "oignons nouveaux, émincés", "de": "Frühlingszwiebeln, in Ringen" },
+    { "qty": 1, "unit": "tsp", "en": "sesame seeds", "es": "semillas de sésamo", "fr": "graines de sésame", "de": "Sesamsamen" },
+    { "qty": null, "unit": null, "en": "steamed rice, to serve", "es": "arroz blanco, para servir", "fr": "riz nature, pour servir", "de": "gedämpfter Reis zum Servieren" }
+  ],
+  "locales": {
+    "en": {
+      "slug": "beef-and-broccoli-stir-fry",
+      "title": "Beef and Broccoli Stir-Fry",
+      "description": "Tender beef and crisp broccoli in a glossy soy, ginger and garlic sauce. Better than takeout and ready in 30 minutes.",
+      "intro": "A quick coat of cornflour keeps the beef silky, and a hot pan gives it colour in seconds. Have everything chopped and the sauce mixed before you start: the cooking itself takes under 10 minutes.",
+      "cuisine": "Chinese-American",
+      "keywords": ["beef and broccoli", "beef stir fry", "better than takeout", "30-minute dinner"],
+      "steps": [
+        "Toss the beef with the cornflour and 1 tbsp soy sauce. Leave it for 10 minutes while you prepare everything else.",
+        "Whisk all the sauce ingredients in a jug until the cornflour has dissolved.",
+        "Heat 1 tbsp oil in a wok or large frying pan over high heat until it shimmers. Add the broccoli and 3 tbsp water and stir-fry for 3–4 minutes, until bright green and just tender. Move to a plate.",
+        "Add the rest of the oil. Spread the beef out in a single layer (cook it in two batches if your pan is small) and leave it for 1 minute to brown, then stir-fry for 1 more minute. A little pink is fine.",
+        "Add the garlic and ginger and stir for 30 seconds.",
+        "Whisk the sauce again and pour it in, then return the broccoli. Stir for 1–2 minutes, until the sauce bubbles, thickens and coats everything.",
+        "Top with the spring onions and sesame seeds and serve with rice."
+      ],
+      "tips": [
+        "Put the steak in the freezer for 20 minutes before slicing: it is much easier to cut thinly.",
+        "For gluten-free, use tamari and a gluten-free oyster sauce.",
+        "For a vegetarian version, use firm tofu and a mushroom-based 'oyster' sauce."
+      ]
+    },
+    "es": {
+      "slug": "ternera-con-brocoli-salteada",
+      "title": "Ternera con brócoli salteada al wok",
+      "description": "Ternera tierna y brócoli crujiente en una salsa brillante de soja, jengibre y ajo. Mejor que la comida para llevar y lista en 30 minutos.",
+      "intro": "Una ligera capa de maicena deja la ternera sedosa, y una sartén muy caliente le da color en segundos. Ten todo cortado y la salsa mezclada antes de empezar: la cocción dura menos de 10 minutos.",
+      "cuisine": "Chino-americana",
+      "keywords": ["ternera con brócoli", "salteado de ternera", "wok de ternera", "cena en 30 minutos"],
+      "steps": [
+        "Mezcla la ternera con la maicena y 1 cucharada de salsa de soja. Déjala reposar 10 minutos mientras preparas lo demás.",
+        "Bate todos los ingredientes de la salsa en una jarra hasta que la maicena se disuelva.",
+        "Calienta 1 cucharada de aceite en un wok o una sartén grande a fuego fuerte hasta que brille. Añade el brócoli y 3 cucharadas de agua y saltea 3–4 minutos, hasta que esté verde intenso y apenas tierno. Pásalo a un plato.",
+        "Añade el resto del aceite. Extiende la ternera en una sola capa (en dos tandas si la sartén es pequeña), déjala 1 minuto sin tocar para que se dore y saltea 1 minuto más. Si queda algo rosada, está bien.",
+        "Añade el ajo y el jengibre y remueve 30 segundos.",
+        "Vuelve a batir la salsa, viértela y devuelve el brócoli a la sartén. Remueve 1–2 minutos, hasta que la salsa hierva, espese y lo envuelva todo.",
+        "Termina con la cebolleta y el sésamo y sirve con arroz."
+      ],
+      "tips": [
+        "Mete el filete 20 minutos en el congelador antes de cortarlo: así es mucho más fácil hacer tiras finas.",
+        "Para una versión sin gluten, usa tamari y salsa de ostras sin gluten.",
+        "Para una versión vegetariana, usa tofu firme y salsa vegetariana de setas en lugar de la de ostras."
+      ]
+    },
+    "fr": {
+      "slug": "boeuf-saute-au-brocoli",
+      "title": "Bœuf sauté au brocoli",
+      "description": "Du bœuf tendre et du brocoli croquant dans une sauce brillante au soja, gingembre et ail. Meilleur qu’à emporter et prêt en 30 minutes.",
+      "intro": "Une fine couche de fécule rend le bœuf soyeux, et une poêle très chaude le colore en quelques secondes. Préparez tout et mélangez la sauce avant de commencer : la cuisson prend moins de 10 minutes.",
+      "cuisine": "Sino-américaine",
+      "keywords": ["bœuf brocoli", "bœuf sauté", "wok de bœuf", "dîner en 30 minutes"],
+      "steps": [
+        "Mélangez le bœuf avec la fécule et 1 cuillère à soupe de sauce soja. Laissez reposer 10 minutes pendant que vous préparez le reste.",
+        "Fouettez tous les ingrédients de la sauce dans un bol jusqu’à ce que la fécule soit dissoute.",
+        "Faites chauffer 1 cuillère à soupe d’huile dans un wok ou une grande poêle à feu vif jusqu’à ce qu’elle frémisse. Ajoutez le brocoli et 3 cuillères à soupe d’eau et faites sauter 3 à 4 minutes, jusqu’à ce qu’il soit vert vif et juste tendre. Réservez-le dans une assiette.",
+        "Ajoutez le reste de l’huile. Étalez le bœuf en une seule couche (en deux fois si la poêle est petite), laissez-le colorer 1 minute sans y toucher, puis faites-le sauter 1 minute de plus. Il peut rester un peu rosé.",
+        "Ajoutez l’ail et le gingembre et remuez 30 secondes.",
+        "Fouettez à nouveau la sauce, versez-la et remettez le brocoli. Remuez 1 à 2 minutes, jusqu’à ce que la sauce bouillonne, épaississe et nappe le tout.",
+        "Parsemez d’oignon nouveau et de sésame et servez avec du riz."
+      ],
+      "tips": [
+        "Placez le steak 20 minutes au congélateur avant de le trancher : il est bien plus facile à couper finement.",
+        "Pour une version sans gluten, utilisez du tamari et une sauce d’huître sans gluten.",
+        "Pour une version végétarienne, prenez du tofu ferme et une sauce végétarienne aux champignons à la place de la sauce d’huître."
+      ]
+    },
+    "de": {
+      "slug": "rindfleisch-mit-brokkoli-aus-dem-wok",
+      "title": "Rindfleisch mit Brokkoli aus dem Wok",
+      "description": "Zartes Rindfleisch und knackiger Brokkoli in glänzender Soja-Ingwer-Knoblauch-Soße. Besser als vom Lieferdienst und in 30 Minuten fertig.",
+      "intro": "Ein Hauch Speisestärke macht das Rindfleisch seidig, eine heiße Pfanne bräunt es in Sekunden. Alles vorher schneiden und die Soße anrühren: Das Braten selbst dauert keine 10 Minuten.",
+      "cuisine": "Chinesisch-amerikanisch",
+      "keywords": ["Rindfleisch mit Brokkoli", "Rindfleisch Wok", "Stir Fry Rind", "30-Minuten-Gericht"],
+      "steps": [
+        "Das Rindfleisch mit der Speisestärke und 1 EL Sojasoße mischen. 10 Minuten ziehen lassen, während du alles andere vorbereitest.",
+        "Alle Zutaten für die Soße in einem Messbecher verquirlen, bis sich die Stärke aufgelöst hat.",
+        "1 EL Öl in einem Wok oder einer großen Pfanne bei hoher Hitze erhitzen, bis es leicht flimmert. Brokkoli und 3 EL Wasser zugeben und 3–4 Minuten pfannenrühren, bis er leuchtend grün und gerade bissfest ist. Auf einen Teller geben.",
+        "Das restliche Öl zugeben. Das Fleisch in einer Lage verteilen (bei kleiner Pfanne in zwei Portionen), 1 Minute ohne Rühren bräunen lassen, dann 1 weitere Minute pfannenrühren. Leicht rosa ist in Ordnung.",
+        "Knoblauch und Ingwer zugeben und 30 Sekunden rühren.",
+        "Die Soße noch einmal verquirlen, angießen und den Brokkoli zurück in die Pfanne geben. 1–2 Minuten rühren, bis die Soße aufkocht, eindickt und alles überzieht.",
+        "Mit Frühlingszwiebeln und Sesam bestreuen und mit Reis servieren."
+      ],
+      "tips": [
+        "Das Steak vor dem Schneiden 20 Minuten ins Gefrierfach legen: So lässt es sich viel leichter dünn schneiden.",
+        "Für eine glutenfreie Variante Tamari und glutenfreie Austernsoße verwenden.",
+        "Vegetarisch: festen Tofu und eine vegetarische Pilz-Austernsoße nehmen."
+      ]
+    }
+  }
+}

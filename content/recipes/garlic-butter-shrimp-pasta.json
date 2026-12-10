@@ -1,0 +1,114 @@
+{
+  "id": "garlic-butter-shrimp-pasta",
+  "published": "2026-12-10",
+  "category": "pasta",
+  "quick": true,
+  "prepMinutes": 10,
+  "cookMinutes": 15,
+  "servings": 4,
+  "hue": 18,
+  "nutrition": { "kcal": 610, "protein": 38, "carbs": 68, "fat": 19 },
+  "ingredients": [
+    { "qty": 350, "unit": "g", "en": "spaghetti or linguine", "es": "espaguetis o linguine", "fr": "spaghettis ou linguine", "de": "Spaghetti oder Linguine" },
+    { "qty": 500, "unit": "g", "en": "raw peeled shrimp (prawns), deveined", "es": "gambas crudas peladas, sin el intestino", "fr": "crevettes crues décortiquées et déveinées", "de": "rohe Garnelen, geschält und entdarmt" },
+    { "qty": 2, "unit": "tbsp", "en": "olive oil", "es": "aceite de oliva", "fr": "huile d’olive", "de": "Olivenöl" },
+    { "qty": 60, "unit": "g", "en": "butter", "es": "mantequilla", "fr": "beurre", "de": "Butter" },
+    { "qty": 6, "unit": "clove", "en": "garlic, thinly sliced", "es": "ajo, en láminas finas", "fr": "ail, émincées finement", "de": "Knoblauch, in dünnen Scheiben" },
+    { "qty": 0.5, "unit": "tsp", "en": "chilli flakes", "es": "copos de guindilla", "fr": "piment en flocons", "de": "Chiliflocken" },
+    { "qty": 120, "unit": "ml", "en": "dry white wine", "es": "vino blanco seco", "fr": "vin blanc sec", "de": "trockener Weißwein" },
+    { "qty": 1, "unit": "pc", "en": "lemon, zest and juice", "es": "limón (la ralladura y el zumo)", "fr": "citron (zeste et jus)", "de": "Zitrone (Abrieb und Saft)" },
+    { "qty": 30, "unit": "g", "en": "parmesan, finely grated", "es": "parmesano rallado fino", "fr": "parmesan finement râpé", "de": "Parmesan, fein gerieben" },
+    { "qty": 1, "unit": "bunch", "en": "flat-leaf parsley, chopped", "es": "perejil, picado", "fr": "persil plat, ciselé", "de": "glatte Petersilie, gehackt" },
+    { "qty": null, "unit": null, "en": "salt and black pepper", "es": "sal y pimienta negra", "fr": "sel et poivre noir", "de": "Salz und schwarzer Pfeffer" }
+  ],
+  "locales": {
+    "en": {
+      "slug": "garlic-butter-shrimp-pasta",
+      "title": "Garlic Butter Shrimp Pasta",
+      "description": "A 25-minute garlic butter shrimp pasta with white wine, lemon and chilli: a glossy weeknight dinner that tastes like a restaurant plate.",
+      "intro": "Juicy shrimp, plenty of garlic and a buttery lemon sauce that clings to every strand. The trick is to sear the shrimp first and let them finish in the sauce, so they stay tender.",
+      "cuisine": "Italian-American",
+      "keywords": ["shrimp pasta", "garlic butter shrimp", "quick dinner", "30-minute meal"],
+      "steps": [
+        "Bring a large pot of water to the boil and salt it well. Cook the pasta 1 minute less than the packet says. Before draining, scoop out a mug (about 250 ml) of the pasta water.",
+        "While the pasta cooks, pat the shrimp dry with kitchen paper and season with salt and pepper. Heat the olive oil in a large frying pan over medium-high heat.",
+        "Add the shrimp in a single layer and cook for 1–2 minutes per side, until pink and just opaque. Move them to a plate; they finish cooking later.",
+        "Turn the heat down to medium. Add the butter, garlic and chilli flakes and stir for about 1 minute, until the garlic smells sweet and is barely golden. Don't let it brown.",
+        "Pour in the wine and let it bubble for 2 minutes, until reduced by about half. Add the lemon zest and juice.",
+        "Add the drained pasta, the shrimp, the parmesan and a splash of pasta water. Toss for about 1 minute, until the sauce looks glossy and coats the pasta. Add more pasta water if it seems dry.",
+        "Stir in the parsley, taste for salt and serve straight away."
+      ],
+      "tips": [
+        "No wine? Use the same amount of pasta water and an extra squeeze of lemon.",
+        "Frozen shrimp work well. Thaw them in the fridge overnight, or in a bowl of cold water for 15 minutes, then dry them very well so they sear instead of steam.",
+        "Add a handful of halved cherry tomatoes with the garlic for colour and sweetness."
+      ]
+    },
+    "es": {
+      "slug": "pasta-con-gambas-al-ajillo",
+      "title": "Pasta con gambas al ajillo y mantequilla",
+      "description": "Pasta con gambas al ajillo, mantequilla, vino blanco y limón en 25 minutos: una cena rápida y brillante que sabe a restaurante.",
+      "intro": "Gambas jugosas, mucho ajo y una salsa de mantequilla y limón que envuelve cada hebra. El secreto es dorar primero las gambas y terminarlas en la salsa para que queden tiernas.",
+      "cuisine": "Italoamericana",
+      "keywords": ["pasta con gambas", "gambas al ajillo", "cena rápida", "receta en 30 minutos"],
+      "steps": [
+        "Pon a hervir una olla grande de agua con bastante sal. Cuece la pasta 1 minuto menos de lo que indica el paquete. Antes de escurrirla, reserva una taza (unos 250 ml) del agua de cocción.",
+        "Mientras se cuece la pasta, seca bien las gambas con papel de cocina y salpimiéntalas. Calienta el aceite en una sartén grande a fuego medio-alto.",
+        "Añade las gambas en una sola capa y cocínalas 1–2 minutos por cada lado, hasta que estén rosadas y apenas opacas. Pásalas a un plato; terminarán de hacerse después.",
+        "Baja el fuego a medio. Añade la mantequilla, el ajo y la guindilla y remueve durante 1 minuto, hasta que el ajo huela dulce y empiece a dorarse. Que no se tueste.",
+        "Vierte el vino y deja que hierva 2 minutos, hasta que se reduzca a la mitad. Añade la ralladura y el zumo de limón.",
+        "Incorpora la pasta escurrida, las gambas, el parmesano y un chorrito del agua de cocción. Mezcla durante 1 minuto, hasta que la salsa brille y envuelva la pasta. Si queda seca, añade más agua.",
+        "Agrega el perejil, prueba de sal y sirve enseguida."
+      ],
+      "tips": [
+        "¿Sin vino? Usa la misma cantidad de agua de cocción y un poco más de limón.",
+        "Las gambas congeladas funcionan bien. Descongélalas en la nevera la noche anterior o 15 minutos en agua fría, y sécalas muy bien para que se doren en lugar de cocerse.",
+        "Añade un puñado de tomates cherry cortados por la mitad junto con el ajo para dar color y dulzor."
+      ]
+    },
+    "fr": {
+      "slug": "pates-crevettes-ail-beurre",
+      "title": "Pâtes aux crevettes, ail et beurre",
+      "description": "Des pâtes aux crevettes à l’ail, au beurre, au vin blanc et au citron, prêtes en 25 minutes : un dîner de semaine brillant, digne d’un restaurant.",
+      "intro": "Des crevettes juteuses, beaucoup d’ail et une sauce beurre-citron qui enrobe chaque pâte. L’astuce : saisir d’abord les crevettes, puis les laisser finir dans la sauce pour qu’elles restent tendres.",
+      "cuisine": "Italo-américaine",
+      "keywords": ["pâtes aux crevettes", "crevettes à l’ail", "dîner rapide", "recette en 30 minutes"],
+      "steps": [
+        "Portez à ébullition une grande casserole d’eau bien salée. Faites cuire les pâtes 1 minute de moins que le temps indiqué sur le paquet. Avant de les égoutter, prélevez une tasse (environ 250 ml) d’eau de cuisson.",
+        "Pendant la cuisson, séchez bien les crevettes avec du papier absorbant, salez et poivrez. Faites chauffer l’huile dans une grande poêle à feu moyen-vif.",
+        "Ajoutez les crevettes en une seule couche et faites-les cuire 1 à 2 minutes de chaque côté, jusqu’à ce qu’elles soient roses et à peine opaques. Réservez-les dans une assiette ; elles finiront de cuire plus tard.",
+        "Baissez à feu moyen. Ajoutez le beurre, l’ail et le piment et remuez environ 1 minute, jusqu’à ce que l’ail sente bon et blondisse à peine. Il ne doit pas brunir.",
+        "Versez le vin et laissez bouillonner 2 minutes, jusqu’à ce qu’il ait réduit de moitié. Ajoutez le zeste et le jus de citron.",
+        "Ajoutez les pâtes égouttées, les crevettes, le parmesan et un peu d’eau de cuisson. Mélangez environ 1 minute, jusqu’à ce que la sauce soit brillante et nappe les pâtes. Ajoutez de l’eau de cuisson si c’est trop sec.",
+        "Incorporez le persil, rectifiez l’assaisonnement et servez aussitôt."
+      ],
+      "tips": [
+        "Pas de vin ? Utilisez la même quantité d’eau de cuisson et un peu plus de citron.",
+        "Les crevettes surgelées conviennent très bien. Décongelez-les la veille au réfrigérateur ou 15 minutes dans de l’eau froide, puis séchez-les soigneusement pour qu’elles saisissent au lieu de bouillir.",
+        "Ajoutez une poignée de tomates cerises coupées en deux avec l’ail pour la couleur et une touche sucrée."
+      ]
+    },
+    "de": {
+      "slug": "knoblauch-butter-garnelen-pasta",
+      "title": "Knoblauch-Butter-Garnelen-Pasta",
+      "description": "Garnelen-Pasta mit Knoblauchbutter, Weißwein, Zitrone und Chili in 25 Minuten: ein glänzendes Feierabendgericht wie im Restaurant.",
+      "intro": "Saftige Garnelen, reichlich Knoblauch und eine Zitronen-Butter-Soße, die an jeder Nudel haftet. Der Trick: Die Garnelen erst kurz anbraten und dann in der Soße fertig garen, so bleiben sie zart.",
+      "cuisine": "Italo-amerikanisch",
+      "keywords": ["Garnelen Pasta", "Knoblauch Garnelen", "schnelles Abendessen", "30-Minuten-Rezept"],
+      "steps": [
+        "Einen großen Topf Wasser aufkochen und kräftig salzen. Die Nudeln 1 Minute kürzer kochen als auf der Packung angegeben. Vor dem Abgießen eine Tasse (etwa 250 ml) Nudelwasser abnehmen.",
+        "Währenddessen die Garnelen mit Küchenpapier trocken tupfen und mit Salz und Pfeffer würzen. Das Olivenöl in einer großen Pfanne bei mittlerer bis hoher Hitze erhitzen.",
+        "Die Garnelen in einer Lage hineingeben und pro Seite 1–2 Minuten braten, bis sie rosa und gerade eben undurchsichtig sind. Auf einen Teller geben; sie garen später fertig.",
+        "Die Hitze auf mittlere Stufe reduzieren. Butter, Knoblauch und Chiliflocken zugeben und etwa 1 Minute rühren, bis der Knoblauch süßlich duftet und kaum Farbe nimmt. Er darf nicht braun werden.",
+        "Den Wein angießen und 2 Minuten sprudelnd einkochen lassen, bis er etwa um die Hälfte reduziert ist. Zitronenabrieb und -saft zugeben.",
+        "Abgetropfte Nudeln, Garnelen, Parmesan und einen Schuss Nudelwasser zugeben. Etwa 1 Minute schwenken, bis die Soße glänzt und die Nudeln überzieht. Ist es zu trocken, mehr Nudelwasser zugeben.",
+        "Petersilie unterrühren, mit Salz abschmecken und sofort servieren."
+      ],
+      "tips": [
+        "Kein Wein im Haus? Die gleiche Menge Nudelwasser und etwas mehr Zitronensaft nehmen.",
+        "Tiefgekühlte Garnelen funktionieren gut. Über Nacht im Kühlschrank oder 15 Minuten in kaltem Wasser auftauen und sehr gut trocken tupfen, damit sie braten statt kochen.",
+        "Für Farbe und Süße eine Handvoll halbierte Kirschtomaten mit dem Knoblauch in die Pfanne geben."
+      ]
+    }
+  }
+}

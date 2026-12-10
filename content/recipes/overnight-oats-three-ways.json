@@ -1,0 +1,264 @@
+{
+  "id": "overnight-oats-three-ways",
+  "published": "2026-12-10",
+  "category": "breakfast",
+  "diets": [
+    "vegetarian"
+  ],
+  "quick": false,
+  "prepMinutes": 5,
+  "cookMinutes": 0,
+  "restMinutes": 360,
+  "servings": 1,
+  "hue": 285,
+  "nutrition": {
+    "kcal": 330,
+    "protein": 14,
+    "carbs": 48,
+    "fat": 9
+  },
+  "ingredients": [
+    {
+      "group": {
+        "en": "Base",
+        "es": "Base",
+        "fr": "Base",
+        "de": "Grundrezept"
+      }
+    },
+    {
+      "qty": 50,
+      "unit": "g",
+      "en": "rolled oats",
+      "es": "copos de avena",
+      "fr": "flocons d’avoine",
+      "de": "zarte Haferflocken"
+    },
+    {
+      "qty": 120,
+      "unit": "ml",
+      "en": "milk, dairy or plant-based",
+      "es": "leche, de vaca o vegetal",
+      "fr": "lait, de vache ou végétal",
+      "de": "Milch oder Pflanzendrink"
+    },
+    {
+      "qty": 50,
+      "unit": "g",
+      "en": "Greek yogurt",
+      "es": "yogur griego",
+      "fr": "yaourt à la grecque",
+      "de": "griechischer Joghurt"
+    },
+    {
+      "qty": 1,
+      "unit": "tsp",
+      "en": "chia seeds",
+      "es": "semillas de chía",
+      "fr": "graines de chia",
+      "de": "Chiasamen"
+    },
+    {
+      "qty": 1,
+      "unit": "tsp",
+      "en": "maple syrup or honey",
+      "es": "sirope de arce o miel",
+      "fr": "sirop d’érable ou miel",
+      "de": "Ahornsirup oder Honig"
+    },
+    {
+      "qty": 1,
+      "unit": "pinch",
+      "en": "salt",
+      "es": "sal",
+      "fr": "sel",
+      "de": "Salz"
+    },
+    {
+      "group": {
+        "en": "Berry & vanilla",
+        "es": "Frutos rojos y vainilla",
+        "fr": "Fruits rouges et vanille",
+        "de": "Beeren & Vanille"
+      }
+    },
+    {
+      "qty": 75,
+      "unit": "g",
+      "en": "mixed berries, fresh or frozen",
+      "es": "frutos rojos, frescos o congelados",
+      "fr": "fruits rouges, frais ou surgelés",
+      "de": "gemischte Beeren, frisch oder TK"
+    },
+    {
+      "qty": 0.25,
+      "unit": "tsp",
+      "en": "vanilla extract",
+      "es": "extracto de vainilla",
+      "fr": "extrait de vanille",
+      "de": "Vanilleextrakt"
+    },
+    {
+      "group": {
+        "en": "Apple pie",
+        "es": "Tarta de manzana",
+        "fr": "Tarte aux pommes",
+        "de": "Apfelkuchen"
+      }
+    },
+    {
+      "qty": 0.5,
+      "unit": "pc",
+      "en": "apple, grated",
+      "es": "manzana, rallada",
+      "fr": "pomme, râpée",
+      "de": "Apfel, gerieben"
+    },
+    {
+      "qty": 0.25,
+      "unit": "tsp",
+      "en": "ground cinnamon",
+      "es": "canela molida",
+      "fr": "cannelle moulue",
+      "de": "gemahlener Zimt"
+    },
+    {
+      "qty": 1,
+      "unit": "tbsp",
+      "en": "chopped walnuts",
+      "es": "nueces picadas",
+      "fr": "cerneaux de noix concassés",
+      "de": "gehackte Walnüsse"
+    },
+    {
+      "group": {
+        "en": "Chocolate & peanut butter",
+        "es": "Chocolate y crema de cacahuete",
+        "fr": "Chocolat et beurre de cacahuète",
+        "de": "Schoko & Erdnussbutter"
+      }
+    },
+    {
+      "qty": 1,
+      "unit": "tsp",
+      "en": "unsweetened cocoa powder",
+      "es": "cacao puro en polvo",
+      "fr": "cacao en poudre non sucré",
+      "de": "Backkakao"
+    },
+    {
+      "qty": 1,
+      "unit": "tbsp",
+      "en": "peanut butter",
+      "es": "crema de cacahuete",
+      "fr": "beurre de cacahuète",
+      "de": "Erdnussbutter"
+    },
+    {
+      "qty": 0.5,
+      "unit": "pc",
+      "en": "banana, sliced",
+      "es": "plátano, en rodajas",
+      "fr": "banane, en rondelles",
+      "de": "Banane, in Scheiben"
+    }
+  ],
+  "locales": {
+    "en": {
+      "slug": "overnight-oats-three-ways",
+      "title": "Overnight Oats, Three Ways",
+      "description": "Creamy overnight oats with one simple base and three flavours: berry vanilla, apple pie and chocolate peanut butter. Five minutes tonight, breakfast is ready.",
+      "intro": "Stir everything together in a jar before bed and the oats soften overnight into something thick and creamy. Pick one flavour per jar: the base is the same every time.",
+      "cuisine": "International",
+      "keywords": [
+        "overnight oats",
+        "healthy breakfast",
+        "make ahead breakfast",
+        "oats in a jar"
+      ],
+      "steps": [
+        "In a jar or bowl, stir together the oats, milk, yogurt, chia seeds, maple syrup and salt.",
+        "Stir in your flavour. Berry & vanilla: add the vanilla and half the berries. Apple pie: add the grated apple and cinnamon. Chocolate & peanut butter: add the cocoa and stir until there are no lumps.",
+        "Cover and refrigerate for at least 6 hours, or overnight. The oats soften and the mixture thickens.",
+        "In the morning, stir well and loosen with a splash of milk if it is too thick. Top with the rest of the berries, the walnuts, or the peanut butter and banana."
+      ],
+      "tips": [
+        "Overnight oats keep for 3 days in the fridge, so make a few jars at once.",
+        "Prefer it warm? Heat it in the microwave for 1–2 minutes, stirring halfway.",
+        "Use rolled oats. Instant oats turn mushy and steel-cut oats stay too hard."
+      ]
+    },
+    "es": {
+      "slug": "avena-remojada-tres-sabores",
+      "title": "Avena remojada (overnight oats) de tres sabores",
+      "description": "Overnight oats cremosos con una base y tres sabores: frutos rojos, tarta de manzana y chocolate con cacahuete. Cinco minutos por la noche.",
+      "intro": "Mézclalo todo en un tarro antes de acostarte y la avena se ablanda durante la noche hasta quedar espesa y cremosa. Elige un sabor por tarro: la base siempre es la misma.",
+      "cuisine": "Internacional",
+      "keywords": [
+        "overnight oats",
+        "avena remojada",
+        "desayuno saludable",
+        "desayuno para llevar"
+      ],
+      "steps": [
+        "En un tarro o un bol, mezcla la avena, la leche, el yogur, la chía, el sirope de arce y la sal.",
+        "Añade el sabor que quieras. Frutos rojos y vainilla: la vainilla y la mitad de los frutos rojos. Tarta de manzana: la manzana rallada y la canela. Chocolate y cacahuete: el cacao, removiendo hasta que no queden grumos.",
+        "Tapa y refrigera al menos 6 horas o toda la noche. La avena se ablanda y la mezcla espesa.",
+        "Por la mañana, remueve bien y aligera con un chorrito de leche si está muy espesa. Termina con el resto de los frutos rojos, las nueces o la crema de cacahuete y el plátano."
+      ],
+      "tips": [
+        "Se conservan 3 días en la nevera, así que puedes preparar varios tarros a la vez.",
+        "¿Lo prefieres caliente? Calienta 1–2 minutos en el microondas, removiendo a mitad.",
+        "Usa copos de avena normales. Los instantáneos quedan blandos y los cortados (steel-cut) demasiado duros."
+      ]
+    },
+    "fr": {
+      "slug": "overnight-oats-trois-facons",
+      "title": "Overnight oats, trois façons",
+      "description": "Des overnight oats crémeux, une base et trois parfums : fruits rouges, tarte aux pommes et chocolat-cacahuète. Cinq minutes la veille.",
+      "intro": "Mélangez tout dans un bocal avant de vous coucher : les flocons ramollissent pendant la nuit et deviennent épais et crémeux. Un parfum par bocal, la base reste toujours la même.",
+      "cuisine": "Internationale",
+      "keywords": [
+        "overnight oats",
+        "porridge froid",
+        "petit-déjeuner sain",
+        "petit-déjeuner à préparer la veille"
+      ],
+      "steps": [
+        "Dans un bocal ou un bol, mélangez les flocons d’avoine, le lait, le yaourt, les graines de chia, le sirop d’érable et le sel.",
+        "Ajoutez le parfum de votre choix. Fruits rouges-vanille : la vanille et la moitié des fruits. Tarte aux pommes : la pomme râpée et la cannelle. Chocolat-cacahuète : le cacao, en mélangeant jusqu’à ce qu’il n’y ait plus de grumeaux.",
+        "Couvrez et placez au réfrigérateur au moins 6 heures, ou toute la nuit. Les flocons ramollissent et le mélange épaissit.",
+        "Le matin, mélangez bien et détendez avec un peu de lait si c’est trop épais. Garnissez avec le reste des fruits rouges, les noix, ou le beurre de cacahuète et la banane."
+      ],
+      "tips": [
+        "Ils se gardent 3 jours au réfrigérateur : préparez plusieurs bocaux d’un coup.",
+        "Vous le préférez chaud ? Passez-le 1 à 2 minutes au micro-ondes en remuant à mi-cuisson.",
+        "Prenez des flocons d’avoine classiques. Les flocons instantanés deviennent pâteux et l’avoine concassée reste trop dure."
+      ]
+    },
+    "de": {
+      "slug": "overnight-oats-drei-varianten",
+      "title": "Overnight Oats in drei Varianten",
+      "description": "Cremige Overnight Oats mit einem Grundrezept und drei Sorten: Beeren, Apfelkuchen und Schoko-Erdnuss. Fünf Minuten am Vorabend.",
+      "intro": "Vor dem Schlafengehen alles im Glas verrühren, über Nacht werden die Haferflocken dick und cremig. Eine Sorte pro Glas, das Grundrezept bleibt immer gleich.",
+      "cuisine": "International",
+      "keywords": [
+        "Overnight Oats",
+        "gesundes Frühstück",
+        "Frühstück zum Vorbereiten",
+        "Haferflocken im Glas"
+      ],
+      "steps": [
+        "In einem Glas oder einer Schüssel Haferflocken, Milch, Joghurt, Chiasamen, Ahornsirup und Salz verrühren.",
+        "Die gewünschte Sorte unterrühren. Beeren & Vanille: Vanille und die Hälfte der Beeren. Apfelkuchen: geriebenen Apfel und Zimt. Schoko & Erdnussbutter: Kakao, so lange rühren, bis keine Klümpchen mehr da sind.",
+        "Abdecken und mindestens 6 Stunden oder über Nacht in den Kühlschrank stellen. Die Flocken werden weich und die Mischung dickt ein.",
+        "Morgens gut umrühren und mit einem Schuss Milch verdünnen, falls es zu fest ist. Mit den restlichen Beeren, den Walnüssen oder Erdnussbutter und Banane toppen."
+      ],
+      "tips": [
+        "Overnight Oats halten sich 3 Tage im Kühlschrank, also gleich mehrere Gläser vorbereiten.",
+        "Lieber warm? 1–2 Minuten in der Mikrowelle erwärmen, zwischendurch umrühren.",
+        "Zarte oder kernige Haferflocken nehmen. Instant-Flocken werden matschig, Hafergrütze bleibt zu hart."
+      ]
+    }
+  }
+}

@@ -1,0 +1,123 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { RecipeArt } from "@/components/RecipeArt";
+import { RecipeCard } from "@/components/RecipeCard";
+import { Shell } from "@/components/Shell";
+import { SITE_NAME, SITE_URL, categories, getDict, isLocale, sectionPath } from "@/lib/i18n";
+import { getSummaries } from "@/lib/recipes";
+import { cardData, homeAlternates, pageMetadata, recipeHrefFor } from "@/lib/routes";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const t = getDict(locale);
+  return pageMetadata({
+    locale,
+    alternates: homeAlternates(),
+    title: `${SITE_NAME}: ${t.tagline}`,
+    absoluteTitle: true,
+    description: t.metaDescription,
+  });
+}
+
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = getDict(locale);
+  const all = getSummaries(locale);
+  const latest = all.slice(0, 6);
+  const quick = all.filter((r) => r.quick).slice(0, 4);
+  const heroPicks = all.slice(0, 4);
+  const recipesPath = sectionPath(locale, "recipes");
+  const counts = categories
+    .map((c) => ({ key: c, label: t.categories[c], n: all.filter((r) => r.category === c).length }))
+    .filter((c) => c.n > 0);
+
+  return (
+    <Shell locale={locale} alternates={homeAlternates()} current="home">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: SITE_NAME,
+          url: `${SITE_URL}/${locale}`,
+          inLanguage: locale,
+          description: t.metaDescription,
+        }}
+      />
+      <section className="hero">
+        <div className="wrap hero-grid">
+          <div>
+            <h1>{t.home.heroTitle}</h1>
+            <p>{t.home.heroText}</p>
+            <Link href={recipesPath} className="btn">
+              {t.home.heroCta} →
+            </Link>
+          </div>
+          <div className="hero-art" aria-hidden="true">
+            {heroPicks.map((r) => (
+              <Link key={r.id} href={recipeHrefFor(locale, r)} tabIndex={-1}>
+                <RecipeArt id={r.id} hue={r.hue} category={r.category} title={r.title} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section wrap">
+        <div className="section-head">
+          <h2>{t.home.latest}</h2>
+          <Link href={recipesPath}>{t.home.heroCta} →</Link>
+        </div>
+        <div className="grid">
+          {latest.map((r) => (
+            <RecipeCard key={r.id} {...cardData(locale, r)} />
+          ))}
+        </div>
+      </section>
+
+      {quick.length ? (
+        <section className="section wrap">
+          <div className="section-head">
+            <h2>{t.home.quick}</h2>
+          </div>
+          <div className="grid">
+            {quick.map((r) => (
+              <RecipeCard key={r.id} {...cardData(locale, r)} badge="≤ 30 min" />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <section className="section wrap">
+        <div className="section-head">
+          <h2>{t.home.browse}</h2>
+        </div>
+        <div className="cat-grid">
+          {counts.map((c) => (
+            <Link key={c.key} href={`${recipesPath}#${c.key}`} className="cat-tile">
+              {c.label} <span>{c.n}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section wrap">
+        <div className="promises">
+          <h2>{t.home.promiseTitle}</h2>
+          <div className="promise-grid">
+            {t.home.promises.map((p, i) => (
+              <div key={p.title}>
+                <span className="promise-num">{i + 1}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </Shell>
+  );
+}

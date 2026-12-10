@@ -1,0 +1,480 @@
+export const SITE_NAME = "Forkmundo";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://forkmundo.com").replace(/\/$/, "");
+
+export const locales = ["en", "es", "fr", "de"] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = "en";
+
+export function isLocale(value: string): value is Locale {
+  return (locales as readonly string[]).includes(value);
+}
+
+/** Localized first path segment for each kind of page. */
+export const sections = {
+  recipes: { en: "recipes", es: "recetas", fr: "recettes", de: "rezepte" },
+  saved: { en: "saved", es: "guardadas", fr: "favoris", de: "merkliste" },
+  about: { en: "about", es: "sobre-nosotros", fr: "a-propos", de: "ueber-uns" },
+  privacy: { en: "privacy", es: "privacidad", fr: "confidentialite", de: "datenschutz" },
+} as const satisfies Record<string, Record<Locale, string>>;
+
+export type SectionKey = keyof typeof sections;
+
+export function sectionKeyFor(locale: Locale, segment: string): SectionKey | null {
+  for (const key of Object.keys(sections) as SectionKey[]) {
+    if (sections[key][locale] === segment) return key;
+  }
+  return null;
+}
+
+export function sectionPath(locale: Locale, key: SectionKey): string {
+  return `/${locale}/${sections[key][locale]}`;
+}
+
+export const htmlLang: Record<Locale, string> = { en: "en", es: "es", fr: "fr", de: "de" };
+export const ogLocale: Record<Locale, string> = { en: "en_US", es: "es_ES", fr: "fr_FR", de: "de_DE" };
+export const languageNames: Record<Locale, string> = {
+  en: "English",
+  es: "Español",
+  fr: "Français",
+  de: "Deutsch",
+};
+
+export const categories = [
+  "pasta",
+  "chicken",
+  "meat",
+  "fish",
+  "vegetarian",
+  "breakfast",
+  "baking",
+  "sides",
+] as const;
+export type Category = (typeof categories)[number];
+
+type Dict = {
+  tagline: string;
+  metaDescription: string;
+  nav: { recipes: string; saved: string; about: string };
+  home: {
+    heroTitle: string;
+    heroText: string;
+    heroCta: string;
+    latest: string;
+    quick: string;
+    browse: string;
+    promiseTitle: string;
+    promises: { title: string; text: string }[];
+  };
+  recipes: { title: string; intro: string; all: string; count: (n: number) => string; empty: string };
+  categories: Record<Category, string>;
+  recipe: {
+    jump: string;
+    prep: string;
+    cook: string;
+    total: string;
+    servings: string;
+    ingredients: string;
+    steps: string;
+    tips: string;
+    nutrition: string;
+    perServing: string;
+    kcal: string;
+    protein: string;
+    carbs: string;
+    fat: string;
+    save: string;
+    saved: string;
+    print: string;
+    cookMode: string;
+    cookModeOn: string;
+    metric: string;
+    us: string;
+    step: (n: number) => string;
+    minutes: (n: number) => string;
+    breadcrumbHome: string;
+    more: string;
+  };
+  saved: { title: string; intro: string; empty: string };
+  about: { title: string; body: string[] };
+  privacy: { title: string; body: string[] };
+  notFound: { title: string; text: string; cta: string };
+  footer: { made: string; privacy: string; about: string; language: string };
+};
+
+const dicts: Record<Locale, Dict> = {
+  en: {
+    tagline: "Everyday recipes from around the world",
+    metaDescription:
+      "Tested everyday recipes from around the world: quick dinners, one-pan meals, vegetarian favourites and easy baking, with clear steps and metric or US measurements.",
+    nav: { recipes: "Recipes", saved: "Saved", about: "About" },
+    home: {
+      heroTitle: "Good food, any night of the week",
+      heroText:
+        "Clear, reliable recipes for real kitchens. Scale the servings, switch between metric and US cups, and cook step by step.",
+      heroCta: "Browse all recipes",
+      latest: "New recipes",
+      quick: "Ready in 30 minutes or less",
+      browse: "Browse by category",
+      promiseTitle: "How we write our recipes",
+      promises: [
+        { title: "Straight to the recipe", text: "No life stories. Ingredients and steps come first." },
+        { title: "Your measurements", text: "Grams and millilitres, or cups and ounces. One tap." },
+        { title: "Made for the stove", text: "Cook mode keeps your screen on and shows one step at a time." },
+      ],
+    },
+    recipes: {
+      title: "All recipes",
+      intro: "Dinners, breakfasts, sides and bakes. Pick a category or browse everything.",
+      all: "All",
+      count: (n) => `${n} ${n === 1 ? "recipe" : "recipes"}`,
+      empty: "No recipes in this category yet.",
+    },
+    categories: {
+      pasta: "Pasta",
+      chicken: "Chicken",
+      meat: "Meat",
+      fish: "Fish & seafood",
+      vegetarian: "Vegetarian",
+      breakfast: "Breakfast",
+      baking: "Baking",
+      sides: "Sides",
+    },
+    recipe: {
+      jump: "Jump to recipe",
+      prep: "Prep",
+      cook: "Cook",
+      total: "Total",
+      servings: "Servings",
+      ingredients: "Ingredients",
+      steps: "Method",
+      tips: "Tips and swaps",
+      nutrition: "Nutrition",
+      perServing: "per serving, approximate",
+      kcal: "Calories",
+      protein: "Protein",
+      carbs: "Carbs",
+      fat: "Fat",
+      save: "Save",
+      saved: "Saved",
+      print: "Print",
+      cookMode: "Cook mode",
+      cookModeOn: "Cook mode on",
+      metric: "Metric",
+      us: "US",
+      step: (n) => `Step ${n}`,
+      minutes: (n) => (n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ""}` : `${n} min`),
+      breadcrumbHome: "Home",
+      more: "You might also like",
+    },
+    saved: {
+      title: "Saved recipes",
+      intro: "Recipes you save are kept on this device.",
+      empty: "Nothing saved yet. Tap Save on any recipe to keep it here.",
+    },
+    about: {
+      title: "About Forkmundo",
+      body: [
+        "Forkmundo is a small, independent recipe site for everyday cooking. We write and test every recipe ourselves, in English, Spanish, French and German.",
+        "Our rules are simple: the recipe comes first, measurements are exact, and every step says what you should see, smell or hear before you move on.",
+      ],
+    },
+    privacy: {
+      title: "Privacy",
+      body: [
+        "Forkmundo does not use advertising or tracking cookies and you do not need an account.",
+        "Saved recipes and your unit preference are stored only in your own browser (local storage) and never sent to us.",
+        "We may use privacy-friendly, cookie-free visitor statistics that count page views without identifying you.",
+      ],
+    },
+    notFound: {
+      title: "Page not found",
+      text: "This page doesn't exist, or it has moved.",
+      cta: "Go to all recipes",
+    },
+    footer: { made: "Everyday recipes from around the world.", privacy: "Privacy", about: "About", language: "Language" },
+  },
+  es: {
+    tagline: "Recetas de diario de todo el mundo",
+    metaDescription:
+      "Recetas probadas de todo el mundo para el día a día: cenas rápidas, platos en una sola bandeja, opciones vegetarianas y repostería fácil, con pasos claros.",
+    nav: { recipes: "Recetas", saved: "Guardadas", about: "Nosotros" },
+    home: {
+      heroTitle: "Buena comida, cualquier día de la semana",
+      heroText:
+        "Recetas claras y fiables para cocinas de verdad. Ajusta las raciones y cocina paso a paso.",
+      heroCta: "Ver todas las recetas",
+      latest: "Recetas nuevas",
+      quick: "Listas en 30 minutos o menos",
+      browse: "Explorar por categoría",
+      promiseTitle: "Cómo escribimos nuestras recetas",
+      promises: [
+        { title: "Directo a la receta", text: "Sin historias largas. Primero los ingredientes y los pasos." },
+        { title: "Medidas exactas", text: "Gramos y mililitros, y las raciones que necesites." },
+        { title: "Pensado para cocinar", text: "El modo cocina mantiene la pantalla encendida y muestra un paso cada vez." },
+      ],
+    },
+    recipes: {
+      title: "Todas las recetas",
+      intro: "Cenas, desayunos, guarniciones y repostería. Elige una categoría o míralas todas.",
+      all: "Todas",
+      count: (n) => `${n} ${n === 1 ? "receta" : "recetas"}`,
+      empty: "Todavía no hay recetas en esta categoría.",
+    },
+    categories: {
+      pasta: "Pasta",
+      chicken: "Pollo",
+      meat: "Carne",
+      fish: "Pescado y marisco",
+      vegetarian: "Vegetariano",
+      breakfast: "Desayuno",
+      baking: "Repostería",
+      sides: "Guarniciones",
+    },
+    recipe: {
+      jump: "Ir a la receta",
+      prep: "Preparación",
+      cook: "Cocción",
+      total: "Total",
+      servings: "Raciones",
+      ingredients: "Ingredientes",
+      steps: "Elaboración",
+      tips: "Consejos y variantes",
+      nutrition: "Información nutricional",
+      perServing: "por ración, aproximada",
+      kcal: "Calorías",
+      protein: "Proteínas",
+      carbs: "Hidratos",
+      fat: "Grasas",
+      save: "Guardar",
+      saved: "Guardada",
+      print: "Imprimir",
+      cookMode: "Modo cocina",
+      cookModeOn: "Modo cocina activado",
+      metric: "Métrico",
+      us: "EE. UU.",
+      step: (n) => `Paso ${n}`,
+      minutes: (n) => (n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ""}` : `${n} min`),
+      breadcrumbHome: "Inicio",
+      more: "También te puede gustar",
+    },
+    saved: {
+      title: "Recetas guardadas",
+      intro: "Las recetas que guardas se quedan en este dispositivo.",
+      empty: "Aún no has guardado nada. Pulsa Guardar en cualquier receta para tenerla aquí.",
+    },
+    about: {
+      title: "Sobre Forkmundo",
+      body: [
+        "Forkmundo es una web de recetas pequeña e independiente para la cocina de cada día. Escribimos y probamos cada receta en inglés, español, francés y alemán.",
+        "Nuestras reglas son sencillas: la receta va primero, las cantidades son exactas y cada paso te dice qué deberías ver, oler u oír antes de seguir.",
+      ],
+    },
+    privacy: {
+      title: "Privacidad",
+      body: [
+        "Forkmundo no utiliza cookies publicitarias ni de seguimiento y no necesitas una cuenta.",
+        "Las recetas guardadas se almacenan solo en tu navegador (almacenamiento local) y nunca se nos envían.",
+        "Podemos usar estadísticas de visitas sin cookies que cuentan páginas vistas sin identificarte.",
+      ],
+    },
+    notFound: {
+      title: "Página no encontrada",
+      text: "Esta página no existe o se ha movido.",
+      cta: "Ver todas las recetas",
+    },
+    footer: { made: "Recetas de diario de todo el mundo.", privacy: "Privacidad", about: "Nosotros", language: "Idioma" },
+  },
+  fr: {
+    tagline: "Des recettes du quotidien venues du monde entier",
+    metaDescription:
+      "Des recettes du quotidien testées, venues du monde entier : dîners rapides, plats sur une seule plaque, idées végétariennes et pâtisserie facile, avec des étapes claires.",
+    nav: { recipes: "Recettes", saved: "Favoris", about: "À propos" },
+    home: {
+      heroTitle: "Bien manger, tous les soirs de la semaine",
+      heroText:
+        "Des recettes claires et fiables pour de vraies cuisines. Ajustez le nombre de parts et cuisinez étape par étape.",
+      heroCta: "Voir toutes les recettes",
+      latest: "Nouvelles recettes",
+      quick: "Prêtes en 30 minutes ou moins",
+      browse: "Parcourir par catégorie",
+      promiseTitle: "Notre façon d’écrire les recettes",
+      promises: [
+        { title: "Directement à la recette", text: "Pas de longs récits. Les ingrédients et les étapes d’abord." },
+        { title: "Des mesures précises", text: "Grammes et millilitres, pour le nombre de parts qu’il vous faut." },
+        { title: "Pensé pour les fourneaux", text: "Le mode cuisine garde l’écran allumé et affiche une étape à la fois." },
+      ],
+    },
+    recipes: {
+      title: "Toutes les recettes",
+      intro: "Dîners, petits-déjeuners, accompagnements et pâtisseries. Choisissez une catégorie ou parcourez tout.",
+      all: "Toutes",
+      count: (n) => `${n} ${n === 1 ? "recette" : "recettes"}`,
+      empty: "Pas encore de recette dans cette catégorie.",
+    },
+    categories: {
+      pasta: "Pâtes",
+      chicken: "Poulet",
+      meat: "Viande",
+      fish: "Poissons et fruits de mer",
+      vegetarian: "Végétarien",
+      breakfast: "Petit-déjeuner",
+      baking: "Pâtisserie",
+      sides: "Accompagnements",
+    },
+    recipe: {
+      jump: "Aller à la recette",
+      prep: "Préparation",
+      cook: "Cuisson",
+      total: "Total",
+      servings: "Parts",
+      ingredients: "Ingrédients",
+      steps: "Préparation pas à pas",
+      tips: "Astuces et variantes",
+      nutrition: "Valeurs nutritionnelles",
+      perServing: "par part, approximatives",
+      kcal: "Calories",
+      protein: "Protéines",
+      carbs: "Glucides",
+      fat: "Lipides",
+      save: "Enregistrer",
+      saved: "Enregistrée",
+      print: "Imprimer",
+      cookMode: "Mode cuisine",
+      cookModeOn: "Mode cuisine activé",
+      metric: "Métrique",
+      us: "US",
+      step: (n) => `Étape ${n}`,
+      minutes: (n) => (n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ""}` : `${n} min`),
+      breadcrumbHome: "Accueil",
+      more: "Vous aimerez aussi",
+    },
+    saved: {
+      title: "Recettes favorites",
+      intro: "Vos recettes favorites sont conservées sur cet appareil.",
+      empty: "Rien pour l’instant. Touchez Enregistrer sur une recette pour la retrouver ici.",
+    },
+    about: {
+      title: "À propos de Forkmundo",
+      body: [
+        "Forkmundo est un petit site de recettes indépendant pour la cuisine de tous les jours. Nous écrivons et testons chaque recette en anglais, espagnol, français et allemand.",
+        "Nos règles sont simples : la recette d’abord, des quantités précises, et chaque étape vous dit ce que vous devez voir, sentir ou entendre avant de continuer.",
+      ],
+    },
+    privacy: {
+      title: "Confidentialité",
+      body: [
+        "Forkmundo n’utilise pas de cookies publicitaires ni de traçage, et aucun compte n’est nécessaire.",
+        "Vos recettes favorites sont enregistrées uniquement dans votre navigateur (stockage local) et ne nous sont jamais envoyées.",
+        "Nous pouvons utiliser des statistiques de visite sans cookies, qui comptent les pages vues sans vous identifier.",
+      ],
+    },
+    notFound: {
+      title: "Page introuvable",
+      text: "Cette page n’existe pas ou a été déplacée.",
+      cta: "Voir toutes les recettes",
+    },
+    footer: {
+      made: "Des recettes du quotidien venues du monde entier.",
+      privacy: "Confidentialité",
+      about: "À propos",
+      language: "Langue",
+    },
+  },
+  de: {
+    tagline: "Alltagsrezepte aus aller Welt",
+    metaDescription:
+      "Erprobte Alltagsrezepte aus aller Welt: schnelle Abendessen, Gerichte vom Blech, vegetarische Lieblinge und einfaches Backen, mit klaren Schritten.",
+    nav: { recipes: "Rezepte", saved: "Merkliste", about: "Über uns" },
+    home: {
+      heroTitle: "Gutes Essen, an jedem Tag der Woche",
+      heroText:
+        "Klare, verlässliche Rezepte für echte Küchen. Portionen anpassen und Schritt für Schritt kochen.",
+      heroCta: "Alle Rezepte ansehen",
+      latest: "Neue Rezepte",
+      quick: "In 30 Minuten oder weniger fertig",
+      browse: "Nach Kategorie stöbern",
+      promiseTitle: "So schreiben wir unsere Rezepte",
+      promises: [
+        { title: "Direkt zum Rezept", text: "Keine langen Geschichten. Zutaten und Schritte zuerst." },
+        { title: "Genaue Mengen", text: "Gramm und Milliliter, für so viele Portionen, wie du brauchst." },
+        { title: "Für den Herd gemacht", text: "Der Kochmodus hält den Bildschirm an und zeigt einen Schritt nach dem anderen." },
+      ],
+    },
+    recipes: {
+      title: "Alle Rezepte",
+      intro: "Abendessen, Frühstück, Beilagen und Gebäck. Wähle eine Kategorie oder stöbere durch alles.",
+      all: "Alle",
+      count: (n) => `${n} ${n === 1 ? "Rezept" : "Rezepte"}`,
+      empty: "In dieser Kategorie gibt es noch keine Rezepte.",
+    },
+    categories: {
+      pasta: "Pasta",
+      chicken: "Hähnchen",
+      meat: "Fleisch",
+      fish: "Fisch & Meeresfrüchte",
+      vegetarian: "Vegetarisch",
+      breakfast: "Frühstück",
+      baking: "Backen",
+      sides: "Beilagen",
+    },
+    recipe: {
+      jump: "Zum Rezept",
+      prep: "Vorbereitung",
+      cook: "Garzeit",
+      total: "Gesamt",
+      servings: "Portionen",
+      ingredients: "Zutaten",
+      steps: "Zubereitung",
+      tips: "Tipps und Varianten",
+      nutrition: "Nährwerte",
+      perServing: "pro Portion, ungefähr",
+      kcal: "Kalorien",
+      protein: "Eiweiß",
+      carbs: "Kohlenhydrate",
+      fat: "Fett",
+      save: "Merken",
+      saved: "Gemerkt",
+      print: "Drucken",
+      cookMode: "Kochmodus",
+      cookModeOn: "Kochmodus an",
+      metric: "Metrisch",
+      us: "US",
+      step: (n) => `Schritt ${n}`,
+      minutes: (n) => (n >= 60 ? `${Math.floor(n / 60)} Std.${n % 60 ? ` ${n % 60} Min.` : ""}` : `${n} Min.`),
+      breadcrumbHome: "Start",
+      more: "Das könnte dir auch schmecken",
+    },
+    saved: {
+      title: "Merkliste",
+      intro: "Gemerkte Rezepte werden auf diesem Gerät gespeichert.",
+      empty: "Noch nichts gemerkt. Tippe bei einem Rezept auf Merken, um es hier zu speichern.",
+    },
+    about: {
+      title: "Über Forkmundo",
+      body: [
+        "Forkmundo ist eine kleine, unabhängige Rezeptseite für die Alltagsküche. Wir schreiben und testen jedes Rezept selbst, auf Englisch, Spanisch, Französisch und Deutsch.",
+        "Unsere Regeln sind einfach: Das Rezept kommt zuerst, die Mengen sind genau, und jeder Schritt sagt dir, was du sehen, riechen oder hören solltest, bevor es weitergeht.",
+      ],
+    },
+    privacy: {
+      title: "Datenschutz",
+      body: [
+        "Forkmundo verwendet keine Werbe- oder Tracking-Cookies, und du brauchst kein Konto.",
+        "Gemerkte Rezepte werden nur in deinem eigenen Browser (lokaler Speicher) gespeichert und nie an uns gesendet.",
+        "Wir nutzen eventuell datenschutzfreundliche Besucherstatistiken ohne Cookies, die Seitenaufrufe zählen, ohne dich zu identifizieren.",
+      ],
+    },
+    notFound: {
+      title: "Seite nicht gefunden",
+      text: "Diese Seite gibt es nicht, oder sie ist umgezogen.",
+      cta: "Zu allen Rezepten",
+    },
+    footer: { made: "Alltagsrezepte aus aller Welt.", privacy: "Datenschutz", about: "Über uns", language: "Sprache" },
+  },
+};
+
+export function getDict(locale: Locale): Dict {
+  return dicts[locale];
+}
+
+export type { Dict };
