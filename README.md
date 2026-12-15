@@ -49,7 +49,7 @@ npm run build      # production build (also type-checks)
 `/en/studio` (also `/es/studio`, …) is where cooks sign up, set up their public profile and write recipes.
 
 - **Profiles**: username, display name and bio. Public page: `/en/cooks/<username>` (`/es/cocineros/…`, `/fr/cuisiniers/…`, `/de/koeche/…`).
-- **Recipes**: written in English in a form, saved as drafts, and published when all four languages are filled in.
+- **Recipes**: written in English in a form, saved as drafts, and published once the English version is complete. Spanish, French and German are optional; a recipe appears in a language (with hreflang and sitemap entries) only when that translation is complete.
   Published recipes appear at the normal recipe URLs within ~5 minutes (or at once, via `/api/revalidate`).
 - **AI (editors only)**: "Edit with AI" applies a free-text instruction to the English recipe or writes a new one from a brief;
   "Translate with AI" writes the Spanish, French and German versions. Uses Claude (`claude-opus-5-5`) via `ANTHROPIC_API_KEY`.

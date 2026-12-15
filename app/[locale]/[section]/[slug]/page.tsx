@@ -29,7 +29,9 @@ export const revalidate = 300;
 export async function generateStaticParams() {
   const recipes = await getAllRecipes();
   return locales.flatMap((locale) =>
-    recipes.map((r) => ({ locale, section: sections.recipes[locale], slug: r.locales[locale].slug })),
+    recipes
+      .filter((r) => r.locales[locale])
+      .map((r) => ({ locale, section: sections.recipes[locale], slug: r.locales[locale]!.slug })),
   );
 }
 
@@ -66,7 +68,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       indexable: k.cook.role === "editor",
     });
   }
-  const c = r.recipe.locales[r.locale];
+  const c = r.recipe.locales[r.locale]!;
   return pageMetadata({
     locale: r.locale,
     alternates: recipeAlternates(r.recipe),
@@ -81,7 +83,7 @@ async function CookPage({ locale, username }: { locale: Locale; username: string
   const cook = await getCook(username);
   if (!cook) notFound();
   const t = getDict(locale);
-  const recipes = await getRecipesByAuthor(cook.username);
+  const recipes = await getRecipesByAuthor(cook.username, locale);
   return (
     <Shell locale={locale} alternates={cookAlternates(cook.username)} current="cooks">
       <div className="wrap">
@@ -114,9 +116,9 @@ const iso = (min: number) => `PT${Math.floor(min / 60) ? `${Math.floor(min / 60)
 const dietSchema = { vegetarian: "VegetarianDiet", vegan: "VeganDiet", glutenFree: "GlutenFreeDiet" } as const;
 
 function recipeJsonLd(recipe: Recipe, locale: (typeof locales)[number]) {
-  const c = recipe.locales[locale];
+  const c = recipe.locales[locale]!;
   const t = getDict(locale);
-  const url = absolute(recipeAlternates(recipe)[locale]);
+  const url = absolute(recipeAlternates(recipe)[locale]!);
   return [
     {
       "@context": "https://schema.org",
@@ -182,7 +184,7 @@ export default async function RecipePage({ params }: { params: Params }) {
   }
   const { locale, recipe } = r;
   const t = getDict(locale);
-  const c = recipe.locales[locale];
+  const c = recipe.locales[locale]!;
   const related = await relatedRecipes(recipe, locale);
   const recipesPath = sectionPath(locale, "recipes");
 

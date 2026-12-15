@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getDict, languageNames, locales, sectionPath, type Locale, type SectionKey } from "@/lib/i18n";
 import { LogoMark } from "./Logo";
 
-export type Alternates = Record<Locale, string>;
+export type Alternates = Partial<Record<Locale, string>>;
 
 export function Shell({
   locale,
@@ -55,7 +55,7 @@ export function Shell({
               <ul>
                 {locales.map((l) => (
                   <li key={l}>
-                    <a href={alternates[l]} hrefLang={l} lang={l} aria-current={l === locale ? "true" : undefined}>
+                    <a href={alternates[l] ?? `/${l}`} hrefLang={l} lang={l} aria-current={l === locale ? "true" : undefined}>
                       {languageNames[l]}
                     </a>
                   </li>
@@ -86,7 +86,7 @@ export function Shell({
           </nav>
           <nav aria-label={t.footer.language}>
             {locales.map((l) => (
-              <a key={l} href={alternates[l]} hrefLang={l} lang={l}>
+              <a key={l} href={alternates[l] ?? `/${l}`} hrefLang={l} lang={l}>
                 {languageNames[l]}
               </a>
             ))}

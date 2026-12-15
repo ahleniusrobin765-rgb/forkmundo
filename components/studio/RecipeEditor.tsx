@@ -10,6 +10,7 @@ import {
   emptyDraft,
   localeProblems,
   publishProblems,
+  readyLanguages,
   slugify,
   units,
   type DraftIngredient,
@@ -186,7 +187,10 @@ function Editor({
     if (nextStatus === "published" || status === "published") refreshSite(session);
     setMsg({
       kind: "ok",
-      text: nextStatus === "published" ? "Published. The site updates within a minute." : "Saved as draft.",
+      text:
+        nextStatus === "published"
+          ? `Published in ${readyLanguages(data).map((l) => languageNames[l]).join(", ")}. The site updates within a minute.`
+          : "Saved as draft.",
     });
   }
 
@@ -487,14 +491,48 @@ function Editor({
         <aside>
           <section className="studio-card">
             <h2>Languages</h2>
-            <p className="muted small">A recipe is published in all four languages at once.</p>
+            <p className="muted small">
+              English is required. The other languages are optional: the recipe shows up in a language once that
+              translation is complete.
+            </p>
             <ul className="lang-status">
               {locales.map((l) => {
                 const p = localeProblems(draft, l);
+                const added = Boolean(draft.locales[l]);
                 return (
                   <li key={l}>
                     <strong>{languageNames[l]}</strong>{" "}
-                    {p.length ? <span className="bad">missing</span> : l !== "en" && stale ? <span className="warn">out of date</span> : <span className="good">ready</span>}
+                    {l === "en" ? (
+                      p.length ? <span className="bad">required</span> : <span className="good">ready</span>
+                    ) : !added ? (
+                      <span className="muted small">not added</span>
+                    ) : p.length ? (
+                      <span className="warn">incomplete, not shown</span>
+                    ) : stale ? (
+                      <span className="warn">out of date</span>
+                    ) : (
+                      <span className="good">ready</span>
+                    )}
+                    {l !== "en" && added ? (
+                      <button
+                        type="button"
+                        className="linklike small"
+                        style={{ marginLeft: 8 }}
+                        onClick={() =>
+                          update((d) => {
+                            delete d.locales[l];
+                            d.ingredients = d.ingredients.map((ing) => {
+                              if ("group" in ing) delete ing.group[l];
+                              else delete ing[l];
+                              return ing;
+                            });
+                            return d;
+                          })
+                        }
+                      >
+                        Remove
+                      </button>
+                    ) : null}
                     {l !== "en" && draft.locales[l]?.title ? <div className="muted small">{draft.locales[l]!.title}</div> : null}
                   </li>
                 );
@@ -505,7 +543,7 @@ function Editor({
             ) : null}
             {isEditor ? (
               <button className="btn small" disabled={!!busy || !en.title} onClick={() => runAi("translate")}>
-                {busy === "translate" ? "Translating… (up to a minute)" : "Translate to ES, FR and DE with AI"}
+                {busy === "translate" ? "Translating… (up to a minute)" : "Translate to ES, FR and DE with AI (optional)"}
               </button>
             ) : (
               <p className="muted small">Translations can be added under “Edit as JSON”.</p>
