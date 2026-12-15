@@ -4,7 +4,10 @@ import Script from "next/script";
 import { SITE_NAME, SITE_URL, getDict, htmlLang, isLocale, locales } from "@/lib/i18n";
 import "../globals.css";
 
-export const dynamicParams = false;
+/**
+ * No dynamicParams = false here: child segments inherit it, and the recipe/cook route must render
+ * studio recipes published after the build. Unknown locales get notFound() below instead.
+ */
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
