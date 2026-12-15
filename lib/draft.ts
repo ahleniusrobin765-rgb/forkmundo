@@ -82,38 +82,47 @@ export function localeProblems(d: DraftRecipe, l: Locale): string[] {
   return p;
 }
 
-/** Everything that must be true before a recipe can be published (all four languages). */
+/** Languages that are completely written and will be shown on the site. */
+export function readyLanguages(d: DraftRecipe): Locale[] {
+  return locales.filter((l) => localeProblems(d, l).length === 0);
+}
+
+/**
+ * Everything that must be true before a recipe can be published. English is required;
+ * Spanish, French and German are optional and are shown only once they are complete.
+ */
 export function publishProblems(d: DraftRecipe): string[] {
   const p: string[] = [];
   if (!d.id || d.id !== slugify(d.id)) p.push("The recipe needs an English title (its id comes from it).");
   if (!categories.includes(d.category as Category)) p.push("Pick a category.");
   if (!d.ingredients.some((i) => !("group" in i))) p.push("Add at least one ingredient.");
   if (!(d.servings > 0)) p.push("Servings must be at least 1.");
-  for (const l of locales) p.push(...localeProblems(d, l));
+  p.push(...localeProblems(d, "en"));
   return p;
 }
 
-/** Turns a complete draft into a Recipe, or returns null if anything is missing. */
+/** Turns a draft into a Recipe with its complete languages, or returns null if it cannot be published. */
 export function toRecipe(d: DraftRecipe): Recipe | null {
   if (publishProblems(d).length) return null;
   const clean = (s: string) => s.trim();
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { translatedFrom, ...rest } = d as DraftRecipe & { translatedFrom?: string };
+  const langs = readyLanguages(d);
   const recipe: Recipe = {
     ...rest,
     diets: d.diets?.length ? d.diets : undefined,
     restMinutes: d.restMinutes || undefined,
     ingredients: d.ingredients.map((i) =>
       "group" in i
-        ? { group: Object.fromEntries(locales.map((l) => [l, clean(i.group[l]!)])) as Record<Locale, string> }
+        ? { group: Object.fromEntries(langs.map((l) => [l, clean(i.group[l]!)])) as Partial<Record<Locale, string>> }
         : ({
             qty: i.qty,
             unit: i.unit,
-            ...Object.fromEntries(locales.map((l) => [l, clean(i[l]!)])),
+            ...Object.fromEntries(langs.map((l) => [l, clean(i[l]!)])),
           } as Recipe["ingredients"][number]),
     ),
     locales: Object.fromEntries(
-      locales.map((l) => {
+      langs.map((l) => {
         const c = d.locales[l]!;
         return [l, { ...c, steps: c.steps.filter(nonEmpty), tips: c.tips.filter(nonEmpty) }];
       }),

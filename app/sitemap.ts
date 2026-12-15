@@ -1,17 +1,18 @@
 import type { MetadataRoute } from "next";
-import { defaultLocale, locales } from "@/lib/i18n";
+import { defaultLocale } from "@/lib/i18n";
 import { getAllRecipes } from "@/lib/recipes";
-import { absolute, homeAlternates, recipeAlternates, sectionAlternates, type Alternates } from "@/lib/routes";
+import { absolute, alternateLocales, homeAlternates, recipeAlternates, sectionAlternates, type Alternates } from "@/lib/routes";
 
 function entries(alt: Alternates, lastModified?: string, priority = 0.6): MetadataRoute.Sitemap {
+  const present = alternateLocales(alt);
   const languages: Record<string, string> = {};
-  for (const l of locales) languages[l] = absolute(alt[l]);
-  languages["x-default"] = absolute(alt[defaultLocale]);
-  return locales.map((l) => ({
-    url: absolute(alt[l]),
+  for (const l of present) languages[l] = absolute(alt[l]!);
+  languages["x-default"] = absolute(alt[defaultLocale] ?? alt[present[0]]!);
+  return present.map((l) => ({
+    url: absolute(alt[l]!),
     lastModified,
     priority,
-    alternates: { languages },
+    alternates: present.length > 1 ? { languages } : undefined,
   }));
 }
 

@@ -21,8 +21,8 @@ export type Unit =
 
 /** A line in the ingredient list: either an ingredient or a group heading. */
 export type RawIngredient =
-  | ({ qty: number | null; unit: Unit | null } & Record<Locale, string>)
-  | { group: Record<Locale, string> };
+  | ({ qty: number | null; unit: Unit | null } & Partial<Record<Locale, string>>)
+  | { group: Partial<Record<Locale, string>> };
 
 export type RecipeLocaleContent = {
   slug: string;
@@ -54,7 +54,11 @@ export type Recipe = {
   image?: string;
   nutrition: { kcal: number; protein: number; carbs: number; fat: number };
   ingredients: RawIngredient[];
-  locales: Record<Locale, RecipeLocaleContent>;
+  /**
+   * The recipe's text per language. House recipes have all four; studio recipes may have only some.
+   * A recipe is shown only in the languages it has (see recipeLanguages).
+   */
+  locales: Partial<Record<Locale, RecipeLocaleContent>>;
   /** Set for recipes written by a cook in the studio (not for the house recipes in content/). */
   author?: Author;
   /**
@@ -104,6 +108,15 @@ function loadFiles(): Recipe[] {
   return fileCache;
 }
 
+/** The languages a recipe is available in, in site order. */
+export function recipeLanguages(r: Pick<Recipe, "locales">): Locale[] {
+  return locales.filter((l) => r.locales[l]);
+}
+
+export function hasLanguage(r: Pick<Recipe, "locales">, l: Locale): boolean {
+  return Boolean(r.locales[l]);
+}
+
 type ProfileRow = { username: string | null; display_name: string | null; role: "member" | "editor"; bio: string | null };
 
 function toAuthor(p: ProfileRow): Author | null {
@@ -141,10 +154,10 @@ function byNewest(a: Recipe, b: Recipe) {
 const loadAll = reactCache(async (): Promise<Recipe[]> => {
   const files = loadFiles();
   const taken = new Set(files.map((r) => r.id));
-  const slugs = new Set(files.flatMap((r) => locales.map((l) => `${l}/${r.locales[l].slug}`)));
+  const slugs = new Set(files.flatMap((r) => recipeLanguages(r).map((l) => `${l}/${r.locales[l]!.slug}`)));
   const merged = [...files];
   for (const r of await loadStudio()) {
-    const keys = locales.map((l) => `${l}/${r.locales[l].slug}`);
+    const keys = recipeLanguages(r).map((l) => `${l}/${r.locales[l]!.slug}`);
     if (taken.has(r.id) || keys.some((k) => slugs.has(k))) continue;
     taken.add(r.id);
     keys.forEach((k) => slugs.add(k));
@@ -159,11 +172,11 @@ export async function getAllRecipes(): Promise<Recipe[]> {
 }
 
 export async function getRecipeBySlug(locale: Locale, slug: string): Promise<Recipe | undefined> {
-  return (await loadAll()).find((r) => r.locales[locale].slug === slug);
+  return (await loadAll()).find((r) => r.locales[locale]?.slug === slug);
 }
 
-export async function getRecipesByAuthor(username: string): Promise<Recipe[]> {
-  return (await loadAll()).filter((r) => r.author?.username === username);
+export async function getRecipesByAuthor(username: string, locale: Locale): Promise<Recipe[]> {
+  return (await loadAll()).filter((r) => r.author?.username === username && hasLanguage(r, locale));
 }
 
 export async function getCook(username: string): Promise<CookProfile | null> {
@@ -195,8 +208,9 @@ export function totalMinutes(r: Recipe): number {
   return r.prepMinutes + r.cookMinutes + (r.restMinutes ?? 0);
 }
 
+/** Card data for one language. Only call it for a language the recipe has. */
 export function summarize(r: Recipe, locale: Locale): RecipeSummary {
-  const c = r.locales[locale];
+  const c = r.locales[locale]!;
   return {
     id: r.id,
     slug: c.slug,
@@ -212,19 +226,19 @@ export function summarize(r: Recipe, locale: Locale): RecipeSummary {
 }
 
 export async function getSummaries(locale: Locale): Promise<RecipeSummary[]> {
-  return (await getAllRecipes()).map((r) => summarize(r, locale));
+  return (await getAllRecipes()).filter((r) => hasLanguage(r, locale)).map((r) => summarize(r, locale));
 }
 
 export function localizeIngredients(r: Recipe, locale: Locale): LocalizedIngredient[] {
   return r.ingredients.map((ing) =>
     "group" in ing
-      ? { kind: "group", name: ing.group[locale] }
-      : { kind: "item", qty: ing.qty, unit: ing.unit, name: ing[locale] },
+      ? { kind: "group", name: ing.group[locale] ?? "" }
+      : { kind: "item", qty: ing.qty, unit: ing.unit, name: ing[locale] ?? "" },
   );
 }
 
 export async function relatedRecipes(r: Recipe, locale: Locale, count = 3): Promise<RecipeSummary[]> {
-  const others = (await getAllRecipes()).filter((o) => o.id !== r.id);
+  const others = (await getAllRecipes()).filter((o) => o.id !== r.id && hasLanguage(o, locale));
   const same = others.filter((o) => o.category === r.category);
   const rest = others.filter((o) => o.category !== r.category);
   return [...same, ...rest].slice(0, count).map((o) => summarize(o, locale));
@@ -235,6 +249,6 @@ export function getHouseRecipeKeys(): { ids: string[]; slugs: Record<Locale, str
   const files = loadFiles();
   return {
     ids: files.map((r) => r.id),
-    slugs: Object.fromEntries(locales.map((l) => [l, files.map((r) => r.locales[l].slug)])) as Record<Locale, string[]>,
+    slugs: Object.fromEntries(locales.map((l) => [l, files.map((r) => r.locales[l]!.slug)])) as Record<Locale, string[]>,
   };
 }
