@@ -22,8 +22,10 @@ drop policy if exists "Users update their own profile" on public.profiles;
 create policy "Users update their own profile" on public.profiles
   for update using (auth.uid() = id) with check (auth.uid() = id);
 
+grant select on public.profiles to anon, authenticated;
+
 -- Users may change only these columns (never their own role).
-revoke update on public.profiles from authenticated, anon;
+revoke insert, update, delete on public.profiles from authenticated, anon;
 grant update (username, display_name, bio) on public.profiles to authenticated;
 
 -- A profile row is created for every new account.
@@ -55,6 +57,9 @@ create index if not exists recipes_author_idx on public.recipes (author_id);
 create index if not exists recipes_status_idx on public.recipes (status);
 
 alter table public.recipes enable row level security;
+
+grant select on public.recipes to anon;
+grant select, insert, update, delete on public.recipes to authenticated;
 
 drop policy if exists "Published recipes are public" on public.recipes;
 create policy "Published recipes are public" on public.recipes
