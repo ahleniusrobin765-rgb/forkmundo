@@ -7,7 +7,8 @@ Separate project from Tuggi: no shared code, content, images, analytics or links
 
 - Next.js 15 (App Router), statically generated pages
 - Recipes as JSON files in `content/recipes/` (one file per recipe, all four languages inside)
-- No database, no accounts and no cookies yet (saved recipes live in the browser's local storage)
+- House recipes as JSON files; cooks' recipes in Supabase (Postgres + auth), merged into the same pages
+- No cookies: saved recipes and the login session live in the browser's local storage
 - Deploy: Vercel
 
 ## URLs and languages
@@ -36,11 +37,46 @@ npm run build      # production build (also type-checks)
 
 | Name | Purpose |
 | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL (Settings → API). Turns on accounts, profiles and the studio |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon/public key (Settings → API). Safe in the browser; row level security protects the data |
+| `ANTHROPIC_API_KEY` | Server only, never `NEXT_PUBLIC_`. Turns on "Edit with AI" and "Translate with AI" in the studio |
 | `NEXT_PUBLIC_SITE_URL` | Absolute site URL for canonical/hreflang/sitemap. Default `https://forkmundo.com` |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | Set to `true` only on the production domain. Without it every page is `noindex` and robots.txt blocks crawlers |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Set to `forkmundo.com` to load cookie-free Plausible analytics |
 
-## Adding a recipe
+## Accounts, profiles and the studio
+
+`/en/studio` (also `/es/studio`, …) is where cooks sign up, set up their public profile and write recipes.
+
+- **Profiles**: username, display name and bio. Public page: `/en/cooks/<username>` (`/es/cocineros/…`, `/fr/cuisiniers/…`, `/de/koeche/…`).
+- **Recipes**: written in English in a form, saved as drafts, and published when all four languages are filled in.
+  Published recipes appear at the normal recipe URLs within ~5 minutes (or at once, via `/api/revalidate`).
+- **AI (editors only)**: "Edit with AI" applies a free-text instruction to the English recipe or writes a new one from a brief;
+  "Translate with AI" writes the Spanish, French and German versions. Uses Claude (`claude-opus-5-5`) via `ANTHROPIC_API_KEY`.
+  If the model declines a request, the API retries it on a fallback model (`fallbacks: "default"`).
+- **Roles**: every new account is a `member`. Members' published recipes show on their profile only and are `noindex`.
+  `editor` recipes are listed on the site, in the sitemap and indexed, and editors can use the AI tools.
+  Only the site owner can change a role (in Supabase, see below).
+
+### Set up Supabase (once)
+
+1. supabase.com → New project (region: Frankfurt / eu-central-1).
+2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run.
+3. Authentication → URL Configuration: Site URL `https://forkmundo.com` (or the Vercel URL while testing), and add
+   `https://forkmundo.vercel.app/**` and `http://localhost:3000/**` to Redirect URLs.
+4. Settings → API: copy the Project URL and the anon public key into Vercel as `NEXT_PUBLIC_SUPABASE_URL` and
+   `NEXT_PUBLIC_SUPABASE_ANON_KEY`, then redeploy.
+5. Sign up at `/en/studio`, confirm the email, pick a username. Then make yourself an editor in the SQL Editor:
+
+   ```sql
+   update public.profiles set role = 'editor'
+   where id = (select id from auth.users where email = 'you@example.com');
+   ```
+
+Supabase's built-in email sender only sends a few emails per hour. Before opening sign-ups to the public, add an SMTP
+provider (e.g. Resend) under Authentication → Emails → SMTP settings.
+
+## Adding a house recipe
 
 1. Copy an existing file in `content/recipes/` and rename it to `<id>.json` (the `id` field must match).
 2. Fill all four languages under `locales`. Write each text natively, not word for word.

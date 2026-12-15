@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
@@ -11,14 +12,16 @@ import {
   isLocale,
   locales,
   sectionKeyFor,
+  sectionPath,
   sections,
   type Locale,
   type SectionKey,
 } from "@/lib/i18n";
-import { getSummaries } from "@/lib/recipes";
+import { getCooks, getSummaries } from "@/lib/recipes";
 import { absolute, cardData, pageMetadata, recipeHrefFor, sectionAlternates } from "@/lib/routes";
 
 export const dynamicParams = false;
+export const revalidate = 300;
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -45,6 +48,8 @@ function texts(locale: Locale, key: SectionKey) {
       return { title: t.about.title, description: t.about.body[0] };
     case "privacy":
       return { title: t.privacy.title, description: t.privacy.body[0] };
+    case "cooks":
+      return { title: t.cooks.title, description: t.cooks.intro };
   }
 }
 
@@ -58,7 +63,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     alternates: sectionAlternates(r.key),
     title,
     description,
-    indexable: r.key !== "saved",
+    indexable: r.key !== "saved" && r.key !== "cooks",
   });
 }
 
@@ -72,7 +77,7 @@ export default async function SectionPage({ params }: { params: Params }) {
   const alternates = sectionAlternates(key);
 
   if (key === "recipes") {
-    const summaries = getSummaries(locale);
+    const summaries = await getSummaries(locale);
     const cards = summaries.map((s) => cardData(locale, s));
     return (
       <Shell locale={locale} alternates={alternates} current="recipes">
@@ -105,7 +110,7 @@ export default async function SectionPage({ params }: { params: Params }) {
   }
 
   if (key === "saved") {
-    const cards = getSummaries(locale).map((s) => cardData(locale, s));
+    const cards = (await getSummaries(locale)).map((s) => cardData(locale, s));
     return (
       <Shell locale={locale} alternates={alternates} current="saved">
         <div className="wrap">
@@ -114,6 +119,34 @@ export default async function SectionPage({ params }: { params: Params }) {
             <p>{description}</p>
           </header>
           <SavedList cards={cards} empty={t.saved.empty} />
+        </div>
+      </Shell>
+    );
+  }
+
+  if (key === "cooks") {
+    const cooks = await getCooks();
+    return (
+      <Shell locale={locale} alternates={alternates} current="cooks">
+        <div className="wrap">
+          <header className="page-head">
+            <h1>{title}</h1>
+            <p>{description}</p>
+          </header>
+          {cooks.length ? (
+            <ul className="cook-list">
+              {cooks.map((c) => (
+                <li key={c.username}>
+                  <Link href={`${sectionPath(locale, "cooks")}/${c.username}`}>
+                    <strong>{c.displayName}</strong>
+                    <span>{t.recipes.count(c.count)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="empty">{t.cooks.empty}</p>
+          )}
         </div>
       </Shell>
     );

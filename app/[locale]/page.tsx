@@ -9,6 +9,9 @@ import { SITE_NAME, SITE_URL, categories, getDict, isLocale, sectionPath } from 
 import { getSummaries } from "@/lib/recipes";
 import { cardData, homeAlternates, pageMetadata, recipeHrefFor } from "@/lib/routes";
 
+/** Studio recipes can appear at any time, so pages are rebuilt at most every 5 minutes. */
+export const revalidate = 300;
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
@@ -26,7 +29,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDict(locale);
-  const all = getSummaries(locale);
+  const all = await getSummaries(locale);
   const latest = all.slice(0, 6);
   const quick = all.filter((r) => r.quick).slice(0, 4);
   const heroPicks = all.slice(0, 4);

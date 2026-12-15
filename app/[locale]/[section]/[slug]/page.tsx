@@ -7,23 +7,29 @@ import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
 import { RecipeInteractive } from "@/components/RecipeInteractive";
 import { Shell } from "@/components/Shell";
-import { SITE_NAME, SITE_URL, getDict, isLocale, locales, sectionPath, sections } from "@/lib/i18n";
+import { SITE_NAME, SITE_URL, getDict, isLocale, locales, sectionPath, sections, type Locale } from "@/lib/i18n";
 import {
   getAllRecipes,
+  getCook,
   getRecipeBySlug,
+  getRecipesByAuthor,
+  summarize,
   localizeIngredients,
   relatedRecipes,
   totalMinutes,
   type Recipe,
 } from "@/lib/recipes";
-import { absolute, cardData, pageMetadata, recipeAlternates } from "@/lib/routes";
+import { absolute, cardData, pageMetadata, recipeAlternates, type Alternates } from "@/lib/routes";
 import { ingredientLine, renderStepTokens } from "@/lib/units";
 
-export const dynamicParams = false;
+/** Recipes published in the studio after the build are rendered on first visit. */
+export const dynamicParams = true;
+export const revalidate = 300;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const recipes = await getAllRecipes();
   return locales.flatMap((locale) =>
-    getAllRecipes().map((r) => ({ locale, section: sections.recipes[locale], slug: r.locales[locale].slug })),
+    recipes.map((r) => ({ locale, section: sections.recipes[locale], slug: r.locales[locale].slug })),
   );
 }
 
@@ -32,13 +38,34 @@ type Params = Promise<{ locale: string; section: string; slug: string }>;
 async function load(params: Params) {
   const { locale, section, slug } = await params;
   if (!isLocale(locale) || section !== sections.recipes[locale]) return null;
-  const recipe = getRecipeBySlug(locale, slug);
+  const recipe = await getRecipeBySlug(locale, slug);
   return recipe ? { locale, recipe } : null;
 }
 
+async function loadCook(params: Params) {
+  const { locale, section, slug } = await params;
+  if (!isLocale(locale) || section !== sections.cooks[locale]) return null;
+  const cook = await getCook(slug);
+  return cook ? { locale, cook } : null;
+}
+
+const cookAlternates = (username: string): Alternates =>
+  Object.fromEntries(locales.map((l) => [l, `${sectionPath(l, "cooks")}/${username}`])) as Alternates;
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const r = await load(params);
-  if (!r) return {};
+  if (!r) {
+    const k = await loadCook(params);
+    if (!k) return {};
+    const t = getDict(k.locale);
+    return pageMetadata({
+      locale: k.locale,
+      alternates: cookAlternates(k.cook.username),
+      title: t.cooks.recipesBy(k.cook.displayName),
+      description: k.cook.bio || t.cooks.recipesBy(k.cook.displayName),
+      indexable: k.cook.role === "editor",
+    });
+  }
   const c = r.recipe.locales[r.locale];
   return pageMetadata({
     locale: r.locale,
@@ -46,7 +73,40 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: c.title,
     description: c.description,
     type: "article",
+    indexable: r.recipe.listed !== false,
   });
+}
+
+async function CookPage({ locale, username }: { locale: Locale; username: string }) {
+  const cook = await getCook(username);
+  if (!cook) notFound();
+  const t = getDict(locale);
+  const recipes = await getRecipesByAuthor(cook.username);
+  return (
+    <Shell locale={locale} alternates={cookAlternates(cook.username)} current="cooks">
+      <div className="wrap">
+        <header className="page-head">
+          <h1>{cook.displayName}</h1>
+          {cook.bio ? <p>{cook.bio}</p> : null}
+        </header>
+        <section className="section">
+          <div className="section-head">
+            <h2>{t.cooks.recipesBy(cook.displayName)}</h2>
+          </div>
+          {recipes.length ? (
+            <div className="grid">
+              {recipes.map((r) => {
+                const s = summarize(r, locale);
+                return <RecipeCard key={s.id} {...cardData(locale, s)} />;
+              })}
+            </div>
+          ) : (
+            <p className="empty">{t.cooks.empty}</p>
+          )}
+        </section>
+      </div>
+    </Shell>
+  );
 }
 
 const iso = (min: number) => `PT${Math.floor(min / 60) ? `${Math.floor(min / 60)}H` : ""}${min % 60 ? `${min % 60}M` : ""}` || "PT0M";
@@ -66,7 +126,13 @@ function recipeJsonLd(recipe: Recipe, locale: (typeof locales)[number]) {
       url,
       inLanguage: locale,
       ...(recipe.image ? { image: [absolute(recipe.image)] } : {}),
-      author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+      author: recipe.author
+        ? {
+            "@type": "Person",
+            name: recipe.author.displayName,
+            url: absolute(`${sectionPath(locale, "cooks")}/${recipe.author.username}`),
+          }
+        : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
       publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
       datePublished: recipe.published,
       prepTime: iso(recipe.prepMinutes),
@@ -109,11 +175,15 @@ function recipeJsonLd(recipe: Recipe, locale: (typeof locales)[number]) {
 
 export default async function RecipePage({ params }: { params: Params }) {
   const r = await load(params);
-  if (!r) notFound();
+  if (!r) {
+    const { locale, section, slug } = await params;
+    if (isLocale(locale) && section === sections.cooks[locale]) return <CookPage locale={locale} username={slug} />;
+    notFound();
+  }
   const { locale, recipe } = r;
   const t = getDict(locale);
   const c = recipe.locales[locale];
-  const related = relatedRecipes(recipe, locale);
+  const related = await relatedRecipes(recipe, locale);
   const recipesPath = sectionPath(locale, "recipes");
 
   return (
@@ -134,6 +204,12 @@ export default async function RecipePage({ params }: { params: Params }) {
               </li>
             </ol>
             <h1>{c.title}</h1>
+            {recipe.author ? (
+              <p className="byline">
+                {t.recipe.by}{" "}
+                <Link href={`${sectionPath(locale, "cooks")}/${recipe.author.username}`}>{recipe.author.displayName}</Link>
+              </p>
+            ) : null}
             <p className="lead">{c.intro}</p>
             <dl className="facts">
               <div>
