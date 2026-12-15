@@ -12,7 +12,7 @@ export function Shell({
 }: {
   locale: Locale;
   alternates: Alternates;
-  current?: SectionKey | "home";
+  current?: SectionKey | "home" | "studio";
   children: React.ReactNode;
 }) {
   const t = getDict(locale);
@@ -42,6 +42,14 @@ export function Shell({
             >
               {t.nav.about}
             </Link>
+            <Link
+              href={`/${locale}/studio`}
+              className="hide-sm"
+              rel="nofollow"
+              aria-current={current === "studio" ? "page" : undefined}
+            >
+              {t.nav.studio}
+            </Link>
             <details className="lang">
               <summary aria-label={t.footer.language}>{locale}</summary>
               <ul>
@@ -69,6 +77,10 @@ export function Shell({
           </div>
           <nav aria-label="Footer">
             <Link href={sectionPath(locale, "recipes")}>{t.nav.recipes}</Link>
+            <Link href={sectionPath(locale, "cooks")}>{t.cooks.title}</Link>
+            <Link href={`/${locale}/studio`} rel="nofollow">
+              {t.nav.studio}
+            </Link>
             <Link href={sectionPath(locale, "about")}>{t.footer.about}</Link>
             <Link href={sectionPath(locale, "privacy")}>{t.footer.privacy}</Link>
           </nav>

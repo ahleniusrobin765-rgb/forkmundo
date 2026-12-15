@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { cache as reactCache } from "react";
+import { toRecipe, type DraftRecipe } from "./draft";
 import { categories, locales, type Category, type Locale } from "./i18n";
+import { publicSupabase } from "./supabase";
 
 export type Unit =
   | "g"
@@ -52,7 +55,18 @@ export type Recipe = {
   nutrition: { kcal: number; protein: number; carbs: number; fat: number };
   ingredients: RawIngredient[];
   locales: Record<Locale, RecipeLocaleContent>;
+  /** Set for recipes written by a cook in the studio (not for the house recipes in content/). */
+  author?: Author;
+  /**
+   * False for recipes by cooks who are not editors: they are reachable from the cook's profile,
+   * but are not listed on the site, not in the sitemap and not indexed.
+   */
+  listed?: boolean;
 };
+
+export type Author = { username: string; displayName: string; role: "member" | "editor" };
+
+export type CookProfile = Author & { bio: string | null };
 
 export type LocalizedIngredient =
   | { kind: "item"; qty: number | null; unit: Unit | null; name: string }
@@ -73,12 +87,12 @@ export type RecipeSummary = {
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "recipes");
 
-let cache: Recipe[] | null = null;
+let fileCache: Recipe[] | null = null;
 
-function load(): Recipe[] {
-  if (cache) return cache;
+function loadFiles(): Recipe[] {
+  if (fileCache) return fileCache;
   const files = fs.readdirSync(CONTENT_DIR).filter((f) => f.endsWith(".json"));
-  const recipes = files.map((file) => {
+  fileCache = files.map((file) => {
     const recipe = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, file), "utf8")) as Recipe;
     if (recipe.id + ".json" !== file) throw new Error(`Recipe id ${recipe.id} does not match file ${file}`);
     if (!categories.includes(recipe.category)) throw new Error(`Unknown category in ${file}`);
@@ -87,21 +101,98 @@ function load(): Recipe[] {
     }
     return recipe;
   });
-  recipes.sort((a, b) => (a.published < b.published ? 1 : a.published > b.published ? -1 : a.id.localeCompare(b.id)));
-  cache = recipes;
-  return recipes;
+  return fileCache;
 }
 
-export function getAllRecipes(): Recipe[] {
-  return load();
+type ProfileRow = { username: string | null; display_name: string | null; role: "member" | "editor"; bio: string | null };
+
+function toAuthor(p: ProfileRow): Author | null {
+  if (!p.username) return null;
+  return { username: p.username, displayName: p.display_name || p.username, role: p.role };
+}
+
+/** Published studio recipes from Supabase. Empty when Supabase is not configured or unreachable. */
+const loadStudio = reactCache(async (): Promise<Recipe[]> => {
+  const db = publicSupabase();
+  if (!db) return [];
+  const { data, error } = await db
+    .from("recipes")
+    .select("id, data, author:profiles!inner(username, display_name, role, bio)")
+    .eq("status", "published");
+  if (error) {
+    console.error("Could not load studio recipes:", error.message);
+    return [];
+  }
+  const out: Recipe[] = [];
+  for (const row of (data ?? []) as unknown as { id: string; data: DraftRecipe; author: ProfileRow }[]) {
+    const author = toAuthor(row.author);
+    const recipe = toRecipe({ ...row.data, id: row.id });
+    if (!author || !recipe) continue;
+    out.push({ ...recipe, author, listed: author.role === "editor" });
+  }
+  return out;
+});
+
+function byNewest(a: Recipe, b: Recipe) {
+  return a.published < b.published ? 1 : a.published > b.published ? -1 : a.id.localeCompare(b.id);
+}
+
+/** House recipes plus published studio recipes. Studio recipes never replace a house recipe. */
+const loadAll = reactCache(async (): Promise<Recipe[]> => {
+  const files = loadFiles();
+  const taken = new Set(files.map((r) => r.id));
+  const slugs = new Set(files.flatMap((r) => locales.map((l) => `${l}/${r.locales[l].slug}`)));
+  const merged = [...files];
+  for (const r of await loadStudio()) {
+    const keys = locales.map((l) => `${l}/${r.locales[l].slug}`);
+    if (taken.has(r.id) || keys.some((k) => slugs.has(k))) continue;
+    taken.add(r.id);
+    keys.forEach((k) => slugs.add(k));
+    merged.push(r);
+  }
+  return merged.sort(byNewest);
+});
+
+/** Every recipe that is listed on the site (house recipes and editors' recipes). */
+export async function getAllRecipes(): Promise<Recipe[]> {
+  return (await loadAll()).filter((r) => r.listed !== false);
+}
+
+export async function getRecipeBySlug(locale: Locale, slug: string): Promise<Recipe | undefined> {
+  return (await loadAll()).find((r) => r.locales[locale].slug === slug);
+}
+
+export async function getRecipesByAuthor(username: string): Promise<Recipe[]> {
+  return (await loadAll()).filter((r) => r.author?.username === username);
+}
+
+export async function getCook(username: string): Promise<CookProfile | null> {
+  const db = publicSupabase();
+  if (!db) return null;
+  const { data } = await db
+    .from("profiles")
+    .select("username, display_name, role, bio")
+    .eq("username", username)
+    .maybeSingle();
+  if (!data) return null;
+  const author = toAuthor(data as ProfileRow);
+  return author ? { ...author, bio: (data as ProfileRow).bio } : null;
+}
+
+/** Cooks with at least one published recipe. */
+export async function getCooks(): Promise<(Author & { count: number })[]> {
+  const counts = new Map<string, Author & { count: number }>();
+  for (const r of await loadAll()) {
+    if (!r.author) continue;
+    const c = counts.get(r.author.username) ?? { ...r.author, count: 0 };
+    c.count += 1;
+    counts.set(r.author.username, c);
+  }
+  return [...counts.values()].sort((a, b) => b.count - a.count || a.displayName.localeCompare(b.displayName));
 }
 
 export function totalMinutes(r: Recipe): number {
   return r.prepMinutes + r.cookMinutes + (r.restMinutes ?? 0);
-}
-
-export function getRecipeBySlug(locale: Locale, slug: string): Recipe | undefined {
-  return load().find((r) => r.locales[locale].slug === slug);
 }
 
 export function summarize(r: Recipe, locale: Locale): RecipeSummary {
@@ -120,8 +211,8 @@ export function summarize(r: Recipe, locale: Locale): RecipeSummary {
   };
 }
 
-export function getSummaries(locale: Locale): RecipeSummary[] {
-  return load().map((r) => summarize(r, locale));
+export async function getSummaries(locale: Locale): Promise<RecipeSummary[]> {
+  return (await getAllRecipes()).map((r) => summarize(r, locale));
 }
 
 export function localizeIngredients(r: Recipe, locale: Locale): LocalizedIngredient[] {
@@ -132,9 +223,18 @@ export function localizeIngredients(r: Recipe, locale: Locale): LocalizedIngredi
   );
 }
 
-export function relatedRecipes(r: Recipe, locale: Locale, count = 3): RecipeSummary[] {
-  const others = load().filter((o) => o.id !== r.id);
+export async function relatedRecipes(r: Recipe, locale: Locale, count = 3): Promise<RecipeSummary[]> {
+  const others = (await getAllRecipes()).filter((o) => o.id !== r.id);
   const same = others.filter((o) => o.category === r.category);
   const rest = others.filter((o) => o.category !== r.category);
   return [...same, ...rest].slice(0, count).map((o) => summarize(o, locale));
+}
+
+/** Ids and per-language slugs used by the house recipes in content/recipes. */
+export function getHouseRecipeKeys(): { ids: string[]; slugs: Record<Locale, string[]> } {
+  const files = loadFiles();
+  return {
+    ids: files.map((r) => r.id),
+    slugs: Object.fromEntries(locales.map((l) => [l, files.map((r) => r.locales[l].slug)])) as Record<Locale, string[]>,
+  };
 }

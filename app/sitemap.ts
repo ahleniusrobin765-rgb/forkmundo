@@ -15,8 +15,10 @@ function entries(alt: Alternates, lastModified?: string, priority = 0.6): Metada
   }));
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const recipes = getAllRecipes();
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const recipes = await getAllRecipes();
   const newest = recipes[0]?.published;
   return [
     ...entries(homeAlternates(), newest, 1),

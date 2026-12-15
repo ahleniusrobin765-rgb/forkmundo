@@ -20,6 +20,7 @@ export const sections = {
   saved: { en: "saved", es: "guardadas", fr: "favoris", de: "merkliste" },
   about: { en: "about", es: "sobre-nosotros", fr: "a-propos", de: "ueber-uns" },
   privacy: { en: "privacy", es: "privacidad", fr: "confidentialite", de: "datenschutz" },
+  cooks: { en: "cooks", es: "cocineros", fr: "cuisiniers", de: "koeche" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type SectionKey = keyof typeof sections;
@@ -59,7 +60,7 @@ export type Category = (typeof categories)[number];
 type Dict = {
   tagline: string;
   metaDescription: string;
-  nav: { recipes: string; saved: string; about: string };
+  nav: { recipes: string; saved: string; about: string; studio: string };
   home: {
     heroTitle: string;
     heroText: string;
@@ -98,8 +99,10 @@ type Dict = {
     minutes: (n: number) => string;
     breadcrumbHome: string;
     more: string;
+    by: string;
   };
   saved: { title: string; intro: string; empty: string };
+  cooks: { title: string; intro: string; empty: string; recipesBy: (name: string) => string };
   about: { title: string; body: string[] };
   privacy: { title: string; body: string[] };
   notFound: { title: string; text: string; cta: string };
@@ -111,7 +114,7 @@ const dicts: Record<Locale, Dict> = {
     tagline: "Everyday recipes from around the world",
     metaDescription:
       "Tested everyday recipes from around the world: quick dinners, one-pan meals, vegetarian favourites and easy baking, with clear steps and metric or US measurements.",
-    nav: { recipes: "Recipes", saved: "Saved", about: "About" },
+    nav: { recipes: "Recipes", saved: "Saved", about: "About", studio: "Studio" },
     home: {
       heroTitle: "Good food, any night of the week",
       heroText:
@@ -170,12 +173,14 @@ const dicts: Record<Locale, Dict> = {
       minutes: (n) => (n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ""}` : `${n} min`),
       breadcrumbHome: "Home",
       more: "You might also like",
+      by: "By",
     },
     saved: {
       title: "Saved recipes",
       intro: "Recipes you save are kept on this device.",
       empty: "Nothing saved yet. Tap Save on any recipe to keep it here.",
     },
+    cooks: { title: "Cooks", intro: "The people writing recipes on Forkmundo.", empty: "No cooks have published recipes yet.", recipesBy: (n) => `Recipes by ${n}` },
     about: {
       title: "About Forkmundo",
       body: [
@@ -189,6 +194,7 @@ const dicts: Record<Locale, Dict> = {
         "Forkmundo does not use advertising or tracking cookies and you do not need an account.",
         "Saved recipes and your unit preference are stored only in your own browser (local storage) and never sent to us.",
         "We may use privacy-friendly, cookie-free visitor statistics that count page views without identifying you.",
+        "Forkmundo accounts are optional. If you create one to write recipes, we store your email address, your profile and your recipes in our database (Supabase, EU). Your login is kept in your browser’s local storage, not in a cookie.",
       ],
     },
     notFound: {
@@ -202,7 +208,7 @@ const dicts: Record<Locale, Dict> = {
     tagline: "Recetas de diario de todo el mundo",
     metaDescription:
       "Recetas probadas de todo el mundo para el día a día: cenas rápidas, platos en una sola bandeja, opciones vegetarianas y repostería fácil, con pasos claros.",
-    nav: { recipes: "Recetas", saved: "Guardadas", about: "Nosotros" },
+    nav: { recipes: "Recetas", saved: "Guardadas", about: "Nosotros", studio: "Estudio" },
     home: {
       heroTitle: "Buena comida, cualquier día de la semana",
       heroText:
@@ -261,12 +267,14 @@ const dicts: Record<Locale, Dict> = {
       minutes: (n) => (n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ""}` : `${n} min`),
       breadcrumbHome: "Inicio",
       more: "También te puede gustar",
+      by: "Por",
     },
     saved: {
       title: "Recetas guardadas",
       intro: "Las recetas que guardas se quedan en este dispositivo.",
       empty: "Aún no has guardado nada. Pulsa Guardar en cualquier receta para tenerla aquí.",
     },
+    cooks: { title: "Cocineros", intro: "Las personas que escriben recetas en Forkmundo.", empty: "Todavía ningún cocinero ha publicado recetas.", recipesBy: (n) => `Recetas de ${n}` },
     about: {
       title: "Sobre Forkmundo",
       body: [
@@ -280,6 +288,7 @@ const dicts: Record<Locale, Dict> = {
         "Forkmundo no utiliza cookies publicitarias ni de seguimiento y no necesitas una cuenta.",
         "Las recetas guardadas se almacenan solo en tu navegador (almacenamiento local) y nunca se nos envían.",
         "Podemos usar estadísticas de visitas sin cookies que cuentan páginas vistas sin identificarte.",
+        "Las cuentas de Forkmundo son opcionales. Si creas una para escribir recetas, guardamos tu correo, tu perfil y tus recetas en nuestra base de datos (Supabase, UE). Tu sesión se guarda en el almacenamiento local de tu navegador, no en una cookie.",
       ],
     },
     notFound: {
@@ -293,7 +302,7 @@ const dicts: Record<Locale, Dict> = {
     tagline: "Des recettes du quotidien venues du monde entier",
     metaDescription:
       "Des recettes du quotidien testées, venues du monde entier : dîners rapides, plats sur une seule plaque, idées végétariennes et pâtisserie facile, avec des étapes claires.",
-    nav: { recipes: "Recettes", saved: "Favoris", about: "À propos" },
+    nav: { recipes: "Recettes", saved: "Favoris", about: "À propos", studio: "Studio" },
     home: {
       heroTitle: "Bien manger, tous les soirs de la semaine",
       heroText:
@@ -352,12 +361,14 @@ const dicts: Record<Locale, Dict> = {
       minutes: (n) => (n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ""}` : `${n} min`),
       breadcrumbHome: "Accueil",
       more: "Vous aimerez aussi",
+      by: "Par",
     },
     saved: {
       title: "Recettes favorites",
       intro: "Vos recettes favorites sont conservées sur cet appareil.",
       empty: "Rien pour l’instant. Touchez Enregistrer sur une recette pour la retrouver ici.",
     },
+    cooks: { title: "Cuisiniers", intro: "Les personnes qui écrivent des recettes sur Forkmundo.", empty: "Aucun cuisinier n’a encore publié de recette.", recipesBy: (n) => `Recettes de ${n}` },
     about: {
       title: "À propos de Forkmundo",
       body: [
@@ -371,6 +382,7 @@ const dicts: Record<Locale, Dict> = {
         "Forkmundo n’utilise pas de cookies publicitaires ni de traçage, et aucun compte n’est nécessaire.",
         "Vos recettes favorites sont enregistrées uniquement dans votre navigateur (stockage local) et ne nous sont jamais envoyées.",
         "Nous pouvons utiliser des statistiques de visite sans cookies, qui comptent les pages vues sans vous identifier.",
+        "Les comptes Forkmundo sont facultatifs. Si vous en créez un pour écrire des recettes, nous enregistrons votre adresse e-mail, votre profil et vos recettes dans notre base de données (Supabase, UE). Votre connexion est conservée dans le stockage local de votre navigateur, pas dans un cookie.",
       ],
     },
     notFound: {
@@ -389,7 +401,7 @@ const dicts: Record<Locale, Dict> = {
     tagline: "Alltagsrezepte aus aller Welt",
     metaDescription:
       "Erprobte Alltagsrezepte aus aller Welt: schnelle Abendessen, Gerichte vom Blech, vegetarische Lieblinge und einfaches Backen, mit klaren Schritten.",
-    nav: { recipes: "Rezepte", saved: "Merkliste", about: "Über uns" },
+    nav: { recipes: "Rezepte", saved: "Merkliste", about: "Über uns", studio: "Studio" },
     home: {
       heroTitle: "Gutes Essen, an jedem Tag der Woche",
       heroText:
@@ -448,12 +460,14 @@ const dicts: Record<Locale, Dict> = {
       minutes: (n) => (n >= 60 ? `${Math.floor(n / 60)} Std.${n % 60 ? ` ${n % 60} Min.` : ""}` : `${n} Min.`),
       breadcrumbHome: "Start",
       more: "Das könnte dir auch schmecken",
+      by: "Von",
     },
     saved: {
       title: "Merkliste",
       intro: "Gemerkte Rezepte werden auf diesem Gerät gespeichert.",
       empty: "Noch nichts gemerkt. Tippe bei einem Rezept auf Merken, um es hier zu speichern.",
     },
+    cooks: { title: "Köche", intro: "Die Menschen, die auf Forkmundo Rezepte schreiben.", empty: "Noch hat niemand Rezepte veröffentlicht.", recipesBy: (n) => `Rezepte von ${n}` },
     about: {
       title: "Über Forkmundo",
       body: [
@@ -467,6 +481,7 @@ const dicts: Record<Locale, Dict> = {
         "Forkmundo verwendet keine Werbe- oder Tracking-Cookies, und du brauchst kein Konto.",
         "Gemerkte Rezepte werden nur in deinem eigenen Browser (lokaler Speicher) gespeichert und nie an uns gesendet.",
         "Wir nutzen eventuell datenschutzfreundliche Besucherstatistiken ohne Cookies, die Seitenaufrufe zählen, ohne dich zu identifizieren.",
+        "Ein Forkmundo-Konto ist freiwillig. Wenn du eines anlegst, um Rezepte zu schreiben, speichern wir deine E-Mail-Adresse, dein Profil und deine Rezepte in unserer Datenbank (Supabase, EU). Deine Anmeldung wird im lokalen Speicher deines Browsers abgelegt, nicht in einem Cookie.",
       ],
     },
     notFound: {
