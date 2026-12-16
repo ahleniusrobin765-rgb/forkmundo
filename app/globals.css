@@ -81,19 +81,33 @@ p {
   padding: 0 20px;
 }
 
+/* Skip link: invisible until reached with the keyboard, then a full-width bar ABOVE the header
+   (in normal flow, so it pushes the header down instead of covering the logo and menu). */
 .skip {
   position: absolute;
-  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.skip:focus {
-  left: 12px;
-  top: 12px;
-  z-index: 100;
+.skip:focus-visible {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  clip-path: none;
   background: var(--ink);
   color: #fff;
-  padding: 8px 14px;
-  border-radius: 8px;
+  text-align: center;
+  padding: 10px 14px;
+  outline: 3px solid #f0b13a;
+  outline-offset: -3px;
+}
+
+main:focus {
+  outline: none;
 }
 
 /* ---------- Header ---------- */

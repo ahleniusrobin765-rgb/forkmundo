@@ -47,11 +47,39 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: SITE_NAME,
-          url: `${SITE_URL}/${locale}`,
-          inLanguage: locale,
-          description: t.metaDescription,
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#organization`,
+              name: SITE_NAME,
+              url: SITE_URL,
+              logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.svg` },
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/${locale}#website`,
+              name: SITE_NAME,
+              url: `${SITE_URL}/${locale}`,
+              inLanguage: locale,
+              description: t.metaDescription,
+              publisher: { "@id": `${SITE_URL}/#organization` },
+              potentialAction: {
+                "@type": "SearchAction",
+                target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}${sectionPath(locale, "search")}?q={search_term_string}` },
+                "query-input": "required name=search_term_string",
+              },
+            },
+            {
+              "@type": "ItemList",
+              name: t.home.latest,
+              itemListElement: latest.map((r, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                url: `${SITE_URL}${recipeHrefFor(locale, r)}`,
+                name: r.title,
+              })),
+            },
+          ],
         }}
       />
       <section className="hero">

@@ -62,6 +62,7 @@ export type Category = (typeof categories)[number];
 type Dict = {
   tagline: string;
   metaDescription: string;
+  skipToContent: string;
   nav: { recipes: string; saved: string; about: string; studio: string; search: string; blog: string };
   home: {
     heroTitle: string;
@@ -146,11 +147,12 @@ type Dict = {
 const dicts: Record<Locale, Dict> = {
   en: {
     tagline: "Everyday recipes from around the world",
+    skipToContent: "Skip to content",
     metaDescription:
-      "Tested everyday recipes from around the world: quick dinners, one-pan meals, vegetarian favourites and easy baking, with clear steps and metric or US measurements.",
+      "Tested everyday recipes from around the world: quick dinners, one-pan meals, vegetarian favourites and easy baking, in metric or US measurements.",
     nav: { recipes: "Recipes", saved: "Saved", about: "About", studio: "Studio", search: "Search", blog: "Blog" },
     home: {
-      heroTitle: "Good food, any night of the week",
+      heroTitle: "Easy recipes for any night of the week",
       heroText:
         "Clear, reliable recipes for real kitchens. Scale the servings, switch between metric and US cups, and cook step by step.",
       heroCta: "Browse all recipes",
@@ -263,11 +265,12 @@ const dicts: Record<Locale, Dict> = {
   },
   es: {
     tagline: "Recetas de diario de todo el mundo",
+    skipToContent: "Saltar al contenido",
     metaDescription:
       "Recetas probadas de todo el mundo para el día a día: cenas rápidas, platos en una sola bandeja, opciones vegetarianas y repostería fácil, con pasos claros.",
     nav: { recipes: "Recetas", saved: "Guardadas", about: "Nosotros", studio: "Estudio", search: "Buscar", blog: "Blog" },
     home: {
-      heroTitle: "Buena comida, cualquier día de la semana",
+      heroTitle: "Recetas fáciles para cualquier día de la semana",
       heroText:
         "Recetas claras y fiables para cocinas de verdad. Ajusta las raciones y cocina paso a paso.",
       heroCta: "Ver todas las recetas",
@@ -380,11 +383,12 @@ const dicts: Record<Locale, Dict> = {
   },
   fr: {
     tagline: "Des recettes du quotidien venues du monde entier",
+    skipToContent: "Aller au contenu",
     metaDescription:
-      "Des recettes du quotidien testées, venues du monde entier : dîners rapides, plats sur une seule plaque, idées végétariennes et pâtisserie facile, avec des étapes claires.",
+      "Recettes du quotidien testées, venues du monde entier : dîners rapides, plats sur une plaque, idées végétariennes et pâtisserie facile, étape par étape.",
     nav: { recipes: "Recettes", saved: "Favoris", about: "À propos", studio: "Studio", search: "Rechercher", blog: "Blog" },
     home: {
-      heroTitle: "Bien manger, tous les soirs de la semaine",
+      heroTitle: "Des recettes faciles pour tous les soirs de la semaine",
       heroText:
         "Des recettes claires et fiables pour de vraies cuisines. Ajustez le nombre de parts et cuisinez étape par étape.",
       heroCta: "Voir toutes les recettes",
@@ -502,11 +506,12 @@ const dicts: Record<Locale, Dict> = {
   },
   de: {
     tagline: "Alltagsrezepte aus aller Welt",
+    skipToContent: "Zum Inhalt springen",
     metaDescription:
       "Erprobte Alltagsrezepte aus aller Welt: schnelle Abendessen, Gerichte vom Blech, vegetarische Lieblinge und einfaches Backen, mit klaren Schritten.",
     nav: { recipes: "Rezepte", saved: "Merkliste", about: "Über uns", studio: "Studio", search: "Suchen", blog: "Blog" },
     home: {
-      heroTitle: "Gutes Essen, an jedem Tag der Woche",
+      heroTitle: "Einfache Rezepte für jeden Tag der Woche",
       heroText:
         "Klare, verlässliche Rezepte für echte Küchen. Portionen anpassen und Schritt für Schritt kochen.",
       heroCta: "Alle Rezepte ansehen",
