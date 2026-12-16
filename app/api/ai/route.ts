@@ -1,14 +1,26 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
-import { AiError, editRecipe, translateRecipe } from "@/lib/ai";
+import { AiError, editPost, editRecipe, translatePost, translateRecipe, type EnglishPost } from "@/lib/ai";
 import { requestUser } from "@/lib/auth-server";
 import type { DraftRecipe } from "@/lib/draft";
+import { getAllRecipes } from "@/lib/recipes";
 
 export const runtime = "nodejs";
 /** Writing or translating a whole recipe can take a minute or two. */
 export const maxDuration = 300;
 
-type Body = { mode: "edit"; draft: DraftRecipe; instruction: string } | { mode: "translate"; draft: DraftRecipe };
+type Body =
+  | { mode: "edit"; draft: DraftRecipe; instruction: string }
+  | { mode: "translate"; draft: DraftRecipe }
+  | { mode: "edit-post"; post: EnglishPost; instruction: string }
+  | { mode: "translate-post"; post: EnglishPost };
+
+function englishPost(p: unknown): EnglishPost | null {
+  if (!p || typeof p !== "object") return null;
+  const o = p as Record<string, unknown>;
+  const str = (v: unknown) => (typeof v === "string" ? v : "");
+  return { title: str(o.title), description: str(o.description), body: str(o.body) };
+}
 
 const fail = (status: number, error: string) => NextResponse.json({ error }, { status });
 
@@ -24,9 +36,23 @@ export async function POST(req: Request) {
   } catch {
     return fail(400, "Bad request.");
   }
-  if (!body?.draft || typeof body.draft !== "object") return fail(400, "Missing recipe.");
-
   try {
+    if (body?.mode === "edit-post" || body?.mode === "translate-post") {
+      const post = englishPost(body.post);
+      if (!post) return fail(400, "Missing post.");
+      if (body.mode === "translate-post") {
+        if (!post.title.trim() || !post.body.trim()) return fail(400, "Write the English post first.");
+        return NextResponse.json({ translation: await translatePost(post) });
+      }
+      const instruction = String(body.instruction ?? "").trim();
+      if (!instruction) return fail(400, "Write what the AI should do.");
+      if (instruction.length > 4000) return fail(400, "The instruction is too long.");
+      const recipes = (await getAllRecipes())
+        .filter((r) => r.locales.en)
+        .map((r) => ({ id: r.id, title: r.locales.en!.title }));
+      return NextResponse.json({ english: await editPost(post, instruction, recipes) });
+    }
+    if (!body?.draft || typeof body.draft !== "object") return fail(400, "Missing recipe.");
     if (body.mode === "edit") {
       const instruction = String(body.instruction ?? "").trim();
       if (!instruction) return fail(400, "Write what the AI should do.");

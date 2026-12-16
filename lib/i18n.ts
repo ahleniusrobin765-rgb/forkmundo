@@ -21,6 +21,7 @@ export const sections = {
   about: { en: "about", es: "sobre-nosotros", fr: "a-propos", de: "ueber-uns" },
   privacy: { en: "privacy", es: "privacidad", fr: "confidentialite", de: "datenschutz" },
   cooks: { en: "cooks", es: "cocineros", fr: "cuisiniers", de: "koeche" },
+  blog: { en: "blog", es: "blog", fr: "blog", de: "blog" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type SectionKey = keyof typeof sections;
@@ -60,7 +61,7 @@ export type Category = (typeof categories)[number];
 type Dict = {
   tagline: string;
   metaDescription: string;
-  nav: { recipes: string; saved: string; about: string; studio: string };
+  nav: { recipes: string; saved: string; about: string; studio: string; blog: string };
   home: {
     heroTitle: string;
     heroText: string;
@@ -103,6 +104,18 @@ type Dict = {
   };
   saved: { title: string; intro: string; empty: string };
   cooks: { title: string; intro: string; empty: string; recipesBy: (name: string) => string };
+  blog: {
+    title: string;
+    intro: string;
+    /** Shown when there are no posts in this language yet. */
+    empty: string;
+    englishLink: string;
+    readTime: (min: number) => string;
+    date: (iso: string) => string;
+    latest: string;
+    all: string;
+    otherPosts: string;
+  };
   about: { title: string; body: string[] };
   privacy: { title: string; body: string[] };
   notFound: { title: string; text: string; cta: string };
@@ -114,7 +127,7 @@ const dicts: Record<Locale, Dict> = {
     tagline: "Everyday recipes from around the world",
     metaDescription:
       "Tested everyday recipes from around the world: quick dinners, one-pan meals, vegetarian favourites and easy baking, with clear steps and metric or US measurements.",
-    nav: { recipes: "Recipes", saved: "Saved", about: "About", studio: "Studio" },
+    nav: { recipes: "Recipes", saved: "Saved", about: "About", studio: "Studio", blog: "Blog" },
     home: {
       heroTitle: "Good food, any night of the week",
       heroText:
@@ -181,6 +194,17 @@ const dicts: Record<Locale, Dict> = {
       empty: "Nothing saved yet. Tap Save on any recipe to keep it here.",
     },
     cooks: { title: "Cooks", intro: "The people writing recipes on Forkmundo.", empty: "No cooks have published recipes yet.", recipesBy: (n) => `Recipes by ${n}` },
+    blog: {
+      title: "Blog",
+      intro: "Kitchen know-how, ingredient guides and ideas for what to cook next.",
+      empty: "No posts in English yet.",
+      englishLink: "",
+      readTime: (n) => `${n} min read`,
+      date: (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+      latest: "From the blog",
+      all: "All posts",
+      otherPosts: "More from the blog",
+    },
     about: {
       title: "About Forkmundo",
       body: [
@@ -208,7 +232,7 @@ const dicts: Record<Locale, Dict> = {
     tagline: "Recetas de diario de todo el mundo",
     metaDescription:
       "Recetas probadas de todo el mundo para el día a día: cenas rápidas, platos en una sola bandeja, opciones vegetarianas y repostería fácil, con pasos claros.",
-    nav: { recipes: "Recetas", saved: "Guardadas", about: "Nosotros", studio: "Estudio" },
+    nav: { recipes: "Recetas", saved: "Guardadas", about: "Nosotros", studio: "Estudio", blog: "Blog" },
     home: {
       heroTitle: "Buena comida, cualquier día de la semana",
       heroText:
@@ -275,6 +299,17 @@ const dicts: Record<Locale, Dict> = {
       empty: "Aún no has guardado nada. Pulsa Guardar en cualquier receta para tenerla aquí.",
     },
     cooks: { title: "Cocineros", intro: "Las personas que escriben recetas en Forkmundo.", empty: "Todavía ningún cocinero ha publicado recetas.", recipesBy: (n) => `Recetas de ${n}` },
+    blog: {
+      title: "Blog",
+      intro: "Trucos de cocina, guías de ingredientes e ideas para lo próximo que vas a cocinar.",
+      empty: "Todavía no hay artículos en español.",
+      englishLink: "Ver el blog en inglés",
+      readTime: (n) => `${n} min de lectura`,
+      date: (d) => new Date(d).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+      latest: "Del blog",
+      all: "Todos los artículos",
+      otherPosts: "Más del blog",
+    },
     about: {
       title: "Sobre Forkmundo",
       body: [
@@ -302,7 +337,7 @@ const dicts: Record<Locale, Dict> = {
     tagline: "Des recettes du quotidien venues du monde entier",
     metaDescription:
       "Des recettes du quotidien testées, venues du monde entier : dîners rapides, plats sur une seule plaque, idées végétariennes et pâtisserie facile, avec des étapes claires.",
-    nav: { recipes: "Recettes", saved: "Favoris", about: "À propos", studio: "Studio" },
+    nav: { recipes: "Recettes", saved: "Favoris", about: "À propos", studio: "Studio", blog: "Blog" },
     home: {
       heroTitle: "Bien manger, tous les soirs de la semaine",
       heroText:
@@ -369,6 +404,17 @@ const dicts: Record<Locale, Dict> = {
       empty: "Rien pour l’instant. Touchez Enregistrer sur une recette pour la retrouver ici.",
     },
     cooks: { title: "Cuisiniers", intro: "Les personnes qui écrivent des recettes sur Forkmundo.", empty: "Aucun cuisinier n’a encore publié de recette.", recipesBy: (n) => `Recettes de ${n}` },
+    blog: {
+      title: "Blog",
+      intro: "Astuces de cuisine, guides des ingrédients et idées pour vos prochains repas.",
+      empty: "Pas encore d’article en français.",
+      englishLink: "Voir le blog en anglais",
+      readTime: (n) => `${n} min de lecture`,
+      date: (d) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+      latest: "Sur le blog",
+      all: "Tous les articles",
+      otherPosts: "À lire aussi",
+    },
     about: {
       title: "À propos de Forkmundo",
       body: [
@@ -401,7 +447,7 @@ const dicts: Record<Locale, Dict> = {
     tagline: "Alltagsrezepte aus aller Welt",
     metaDescription:
       "Erprobte Alltagsrezepte aus aller Welt: schnelle Abendessen, Gerichte vom Blech, vegetarische Lieblinge und einfaches Backen, mit klaren Schritten.",
-    nav: { recipes: "Rezepte", saved: "Merkliste", about: "Über uns", studio: "Studio" },
+    nav: { recipes: "Rezepte", saved: "Merkliste", about: "Über uns", studio: "Studio", blog: "Blog" },
     home: {
       heroTitle: "Gutes Essen, an jedem Tag der Woche",
       heroText:
@@ -468,6 +514,17 @@ const dicts: Record<Locale, Dict> = {
       empty: "Noch nichts gemerkt. Tippe bei einem Rezept auf Merken, um es hier zu speichern.",
     },
     cooks: { title: "Köche", intro: "Die Menschen, die auf Forkmundo Rezepte schreiben.", empty: "Noch hat niemand Rezepte veröffentlicht.", recipesBy: (n) => `Rezepte von ${n}` },
+    blog: {
+      title: "Blog",
+      intro: "Küchenwissen, Zutaten-Guides und Ideen für das, was du als Nächstes kochst.",
+      empty: "Noch keine Beiträge auf Deutsch.",
+      englishLink: "Zum englischen Blog",
+      readTime: (n) => `${n} Min. Lesezeit`,
+      date: (d) => new Date(d).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+      latest: "Aus dem Blog",
+      all: "Alle Beiträge",
+      otherPosts: "Mehr aus dem Blog",
+    },
     about: {
       title: "Über Forkmundo",
       body: [
