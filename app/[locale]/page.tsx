@@ -53,7 +53,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               "@id": `${SITE_URL}/#organization`,
               name: SITE_NAME,
               url: SITE_URL,
-              logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.svg` },
+              logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
             },
             {
               "@type": "WebSite",

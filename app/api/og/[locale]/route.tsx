@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { LOGO_CREAM, LOGO_PATH, LOGO_RED } from "@/components/Logo";
 import { SITE_NAME, getDict, isLocale, locales } from "@/lib/i18n";
 
 /** Branded 1200×630 share card per language, used as og:image where a page has no photo of its own. */
@@ -27,21 +28,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ locale:
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
-          <svg width="96" height="96" viewBox="0 0 32 32">
-            <circle cx="16" cy="16" r="15" fill="#22553c" />
-            <path
-              d="M2.5 16h27M16 1.5c-4.2 4-6.3 8.8-6.3 14.5S11.8 26.5 16 30.5M16 1.5c4.2 4 6.3 8.8 6.3 14.5S20.2 26.5 16 30.5"
-              stroke="#3f7d5c"
-              strokeWidth="1.3"
-              fill="none"
-            />
-            <path
-              d="M12.4 6.5v5.2a3.6 3.6 0 0 0 7.2 0V6.5M16 6.5v6.2M16 15.3v10.2"
-              stroke="#f0b13a"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              fill="none"
-            />
+          <svg width="96" height="96" viewBox="0 0 1254 1254">
+            <rect width="1254" height="1254" rx="150" fill={LOGO_RED} />
+            <path d={LOGO_PATH} fill={LOGO_CREAM} fillRule="evenodd" />
           </svg>
           <div style={{ fontSize: 72, fontWeight: 700, color: "#22553c" }}>{SITE_NAME}</div>
         </div>
