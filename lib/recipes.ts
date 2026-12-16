@@ -3,6 +3,7 @@ import path from "node:path";
 import { cache as reactCache } from "react";
 import { toRecipe, type DraftRecipe } from "./draft";
 import { categories, locales, type Category, type Locale } from "./i18n";
+import { readImage, readLinks, type ProfileLink } from "./profile";
 import { publicSupabase } from "./supabase";
 
 export type Unit =
@@ -68,9 +69,9 @@ export type Recipe = {
   listed?: boolean;
 };
 
-export type Author = { username: string; displayName: string; role: "member" | "editor" };
+export type Author = { username: string; displayName: string; role: "member" | "editor"; avatar?: string | null };
 
-export type CookProfile = Author & { bio: string | null };
+export type CookProfile = Author & { bio: string | null; banner: string | null; links: ProfileLink[]; joined: string | null };
 
 export type LocalizedIngredient =
   | { kind: "item"; qty: number | null; unit: Unit | null; name: string }
@@ -117,21 +118,34 @@ export function hasLanguage(r: Pick<Recipe, "locales">, l: Locale): boolean {
   return Boolean(r.locales[l]);
 }
 
-type ProfileRow = { username: string | null; display_name: string | null; role: "member" | "editor"; bio: string | null };
+type ProfileRow = {
+  username: string | null;
+  display_name: string | null;
+  role: "member" | "editor";
+  bio: string | null;
+  avatar_url?: string | null;
+  banner_url?: string | null;
+  links?: unknown;
+  created_at?: string | null;
+};
 
 function toAuthor(p: ProfileRow): Author | null {
   if (!p.username) return null;
-  return { username: p.username, displayName: p.display_name || p.username, role: p.role };
+  return { username: p.username, displayName: p.display_name || p.username, role: p.role, avatar: readImage(p.avatar_url) };
 }
+
+/** True when the profile picture/banner/links columns (migration 0003) are not in the database yet. */
+const missingColumn = (e: { message?: string; code?: string } | null) =>
+  Boolean(e && (e.code === "42703" || e.code === "PGRST204" || /column .* does not exist/i.test(e.message ?? "")));
 
 /** Published studio recipes from Supabase. Empty when Supabase is not configured or unreachable. */
 const loadStudio = reactCache(async (): Promise<Recipe[]> => {
   const db = publicSupabase();
   if (!db) return [];
-  const { data, error } = await db
-    .from("recipes")
-    .select("id, data, author:profiles!inner(username, display_name, role, bio)")
-    .eq("status", "published");
+  const query = (cols: string) =>
+    db.from("recipes").select(`id, data, author:profiles!inner(${cols})`).eq("status", "published");
+  let { data, error } = await query("username, display_name, role, bio, avatar_url");
+  if (missingColumn(error)) ({ data, error } = await query("username, display_name, role, bio"));
   if (error) {
     console.error("Could not load studio recipes:", error.message);
     return [];
@@ -187,14 +201,15 @@ export async function getRecipesByAuthor(username: string, locale: Locale): Prom
 export async function getCook(username: string): Promise<CookProfile | null> {
   const db = publicSupabase();
   if (!db) return null;
-  const { data } = await db
-    .from("profiles")
-    .select("username, display_name, role, bio")
-    .eq("username", username)
-    .maybeSingle();
+  const query = (cols: string) => db.from("profiles").select(cols).eq("username", username).maybeSingle();
+  let { data, error } = await query("username, display_name, role, bio, avatar_url, banner_url, links, created_at");
+  if (missingColumn(error)) ({ data, error } = await query("username, display_name, role, bio, created_at"));
   if (!data) return null;
-  const author = toAuthor(data as ProfileRow);
-  return author ? { ...author, bio: (data as ProfileRow).bio } : null;
+  const row = data as unknown as ProfileRow;
+  const author = toAuthor(row);
+  return author
+    ? { ...author, bio: row.bio, banner: readImage(row.banner_url), links: readLinks(row.links), joined: row.created_at ?? null }
+    : null;
 }
 
 /** Cooks with at least one published recipe. */

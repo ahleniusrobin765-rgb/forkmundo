@@ -6,10 +6,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export const IMAGE_BUCKET = "recipe-images";
 const MAX_SIDE = 1600;
 
-/** Shrinks a photo to at most 1600 px on the longest side and re-encodes it as JPEG. */
-async function shrink(file: File): Promise<Blob> {
+/** Shrinks a photo to at most `maxSide` px on the longest side and re-encodes it as JPEG. */
+async function shrink(file: File, maxSide: number): Promise<Blob> {
   const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
@@ -20,11 +20,19 @@ async function shrink(file: File): Promise<Blob> {
   );
 }
 
-/** Shrinks and uploads a photo to the cook's folder; returns its public URL. */
-export async function uploadPhoto(db: SupabaseClient, userId: string, file: File): Promise<string> {
+/**
+ * Shrinks and uploads one picture to the cook's own folder in the public bucket and returns its URL.
+ * `folder` is a sub-folder under the user id, e.g. "profile".
+ */
+export async function uploadImage(
+  db: SupabaseClient,
+  userId: string,
+  file: File,
+  { maxSide = MAX_SIDE, folder }: { maxSide?: number; folder?: string } = {},
+): Promise<string> {
   if (!file.type.startsWith("image/")) throw new Error("Pick an image file (JPEG, PNG, WebP or HEIC).");
-  const blob = await shrink(file);
-  const path = `${userId}/${crypto.randomUUID()}.jpg`;
+  const blob = await shrink(file, maxSide);
+  const path = `${userId}/${folder ? `${folder}/` : ""}${crypto.randomUUID()}.jpg`;
   const { error } = await db.storage
     .from(IMAGE_BUCKET)
     .upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false });
@@ -54,7 +62,7 @@ export function ImageField({
     setError(null);
     try {
       // The previous photo stays in storage: the saved recipe may still point to it until the cook saves.
-      onChange(await uploadPhoto(db, userId, file));
+      onChange(await uploadImage(db, userId, file));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed.");
     } finally {
@@ -96,3 +104,6 @@ export function ImageField({
     </div>
   );
 }
+
+/** Shrinks and uploads a photo to the cook's folder; returns its public URL. */
+export const uploadPhoto = (db: SupabaseClient, userId: string, file: File) => uploadImage(db, userId, file);

@@ -116,7 +116,15 @@ type Dict = {
     loading: string;
     error: string;
   };
-  cooks: { title: string; intro: string; empty: string; recipesBy: (name: string) => string };
+  cooks: {
+    title: string;
+    intro: string;
+    empty: string;
+    recipesBy: (name: string) => string;
+    editor: string;
+    since: (year: string) => string;
+    noRecipes: string;
+  };
   blog: {
     title: string;
     intro: string;
@@ -218,7 +226,7 @@ const dicts: Record<Locale, Dict> = {
       loading: "Searching…",
       error: "Search is not working right now. Please try again.",
     },
-    cooks: { title: "Cooks", intro: "The people writing recipes on Forkmundo.", empty: "No cooks have published recipes yet.", recipesBy: (n) => `Recipes by ${n}` },
+    cooks: { title: "Cooks", intro: "The people writing recipes on Forkmundo.", empty: "No cooks have published recipes yet.", recipesBy: (n) => `Recipes by ${n}`, editor: "Forkmundo editor", since: (y) => `Cooking on Forkmundo since ${y}`, noRecipes: "No recipes here yet. Check back soon." },
     blog: {
       title: "Blog",
       intro: "Kitchen know-how, ingredient guides and ideas for what to cook next.",
@@ -335,7 +343,7 @@ const dicts: Record<Locale, Dict> = {
       loading: "Buscando…",
       error: "La búsqueda no funciona en este momento. Inténtalo de nuevo.",
     },
-    cooks: { title: "Cocineros", intro: "Las personas que escriben recetas en Forkmundo.", empty: "Todavía ningún cocinero ha publicado recetas.", recipesBy: (n) => `Recetas de ${n}` },
+    cooks: { title: "Cocineros", intro: "Las personas que escriben recetas en Forkmundo.", empty: "Todavía ningún cocinero ha publicado recetas.", recipesBy: (n) => `Recetas de ${n}`, editor: "Editor de Forkmundo", since: (y) => `Cocina en Forkmundo desde ${y}`, noRecipes: "Todavía no hay recetas aquí. Vuelve pronto." },
     blog: {
       title: "Blog",
       intro: "Trucos de cocina, guías de ingredientes e ideas para lo próximo que vas a cocinar.",
@@ -452,7 +460,7 @@ const dicts: Record<Locale, Dict> = {
       loading: "Recherche en cours…",
       error: "La recherche ne fonctionne pas pour le moment. Veuillez réessayer.",
     },
-    cooks: { title: "Cuisiniers", intro: "Les personnes qui écrivent des recettes sur Forkmundo.", empty: "Aucun cuisinier n’a encore publié de recette.", recipesBy: (n) => `Recettes de ${n}` },
+    cooks: { title: "Cuisiniers", intro: "Les personnes qui écrivent des recettes sur Forkmundo.", empty: "Aucun cuisinier n’a encore publié de recette.", recipesBy: (n) => `Recettes de ${n}`, editor: "Éditeur Forkmundo", since: (y) => `Cuisine sur Forkmundo depuis ${y}`, noRecipes: "Pas encore de recettes ici. Revenez bientôt." },
     blog: {
       title: "Blog",
       intro: "Astuces de cuisine, guides des ingrédients et idées pour vos prochains repas.",
@@ -574,7 +582,7 @@ const dicts: Record<Locale, Dict> = {
       loading: "Suche läuft…",
       error: "Die Suche funktioniert gerade nicht. Bitte versuch es noch einmal.",
     },
-    cooks: { title: "Köche", intro: "Die Menschen, die auf Forkmundo Rezepte schreiben.", empty: "Noch hat niemand Rezepte veröffentlicht.", recipesBy: (n) => `Rezepte von ${n}` },
+    cooks: { title: "Köche", intro: "Die Menschen, die auf Forkmundo Rezepte schreiben.", empty: "Noch hat niemand Rezepte veröffentlicht.", recipesBy: (n) => `Rezepte von ${n}`, editor: "Forkmundo-Redaktion", since: (y) => `Kocht auf Forkmundo seit ${y}`, noRecipes: "Hier gibt es noch keine Rezepte. Schau bald wieder vorbei." },
     blog: {
       title: "Blog",
       intro: "Küchenwissen, Zutaten-Guides und Ideen für das, was du als Nächstes kochst.",
