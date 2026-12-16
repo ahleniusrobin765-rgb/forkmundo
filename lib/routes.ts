@@ -44,6 +44,7 @@ export function pageMetadata({
   type = "website",
   indexable = true,
   absoluteTitle = false,
+  image,
 }: {
   locale: Locale;
   alternates: Alternates;
@@ -52,9 +53,14 @@ export function pageMetadata({
   type?: "website" | "article";
   indexable?: boolean;
   absoluteTitle?: boolean;
+  /** Share image; pages without one get the branded card for their language. */
+  image?: string;
 }): Metadata {
   const present = alternateLocales(alternates);
   const self = alternates[locale] ?? `/${locale}`;
+  const shareImage = image
+    ? { url: absolute(image) }
+    : { url: absolute(`/api/og/${locale}`), width: 1200, height: 630, alt: SITE_NAME };
   const languages: Record<string, string> = {};
   if (present.length > 1) {
     for (const l of present) languages[l] = absolute(alternates[l]!);
@@ -72,8 +78,9 @@ export function pageMetadata({
       siteName: SITE_NAME,
       locale: ogLocale[locale],
       alternateLocale: present.filter((l) => l !== locale).map((l) => ogLocale[l]),
+      images: [shareImage],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [shareImage.url] },
     robots: indexable && ALLOW_INDEXING ? undefined : { index: false, follow: ALLOW_INDEXING },
   };
 }

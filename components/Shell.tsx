@@ -21,7 +21,7 @@ export function Shell({
   return (
     <>
       <a href="#main" className="skip">
-        Skip to content
+        {t.skipToContent}
       </a>
       <header className="site-header">
         <div className="wrap">
@@ -70,7 +70,7 @@ export function Shell({
           </nav>
         </div>
       </header>
-      <main id="main">{children}</main>
+      <main id="main" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
         <div className="wrap">
           <div>

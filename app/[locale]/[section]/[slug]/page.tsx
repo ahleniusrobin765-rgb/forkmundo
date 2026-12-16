@@ -82,6 +82,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         title: c.title,
         description: c.description,
         type: "article",
+        image: p.post.image || undefined,
       });
       return {
         ...meta,
@@ -90,7 +91,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
           type: "article",
           publishedTime: p.post.published,
           modifiedTime: p.post.updated,
-          ...(p.post.image ? { images: [{ url: absolute(p.post.image) }] } : {}),
         },
       };
     }
@@ -113,6 +113,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: c.description,
     type: "article",
     indexable: r.recipe.listed !== false,
+    image: r.recipe.image || undefined,
   });
 }
 
