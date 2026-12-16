@@ -1,4 +1,5 @@
 import { getDict, type Locale } from "./i18n";
+import { getPosts, postHref, postSummary, type Post, type PostSummary } from "./posts";
 import { getAllRecipes, hasLanguage, summarize, type Recipe, type RecipeSummary } from "./recipes";
 import { cardData, recipeHrefFor } from "./routes";
 
@@ -6,9 +7,8 @@ import { cardData, recipeHrefFor } from "./routes";
  * Site search.
  *
  * Everything searchable is turned into SearchDocs by a "source" (one per kind of content).
- * Recipes are the only source today; to make blog posts searchable, write a source that returns
- * docs with kind "post" and add it to `sources` below. The ranking, the API route and the search
- * page then pick them up without other changes.
+ * Recipes and blog posts are searched today; to add another kind of content, write a source and
+ * add it to `sources` below.
  */
 
 export type SearchKind = "recipe" | "post";
@@ -27,6 +27,8 @@ export type SearchDoc = {
   fields: SearchField[];
   /** Card data for recipes, so results can be shown with the normal recipe card. */
   card?: ReturnType<typeof cardData>;
+  /** Card data for blog posts. */
+  postCard?: { post: PostSummary; href: string; dateLabel: string; timeLabel: string };
 };
 
 export type SearchHit = Omit<SearchDoc, "fields"> & { score: number };
@@ -64,8 +66,34 @@ function recipeDoc(r: Recipe, locale: Locale): SearchDoc {
 const recipeSource: SearchSource = async (locale) =>
   (await getAllRecipes()).filter((r) => hasLanguage(r, locale)).map((r) => recipeDoc(r, locale));
 
-/** Add the blog's source here once posts exist. */
-const sources: SearchSource[] = [recipeSource];
+/** Markdown → plain words: drop link targets, images and formatting characters. */
+const plainText = (md: string) => md.replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\]\([^)]*\)/g, " ").replace(/[#>*_`~[\]|-]+/g, " ");
+
+function postDoc(p: Post, locale: Locale): SearchDoc {
+  const t = getDict(locale);
+  const c = p.locales[locale]!;
+  const summary = postSummary(p, locale);
+  const href = postHref(locale, c.slug);
+  return {
+    kind: "post",
+    id: p.id,
+    href,
+    title: c.title,
+    description: c.description,
+    date: p.published,
+    postCard: { post: summary, href, dateLabel: t.blog.date(p.published), timeLabel: t.blog.readTime(summary.minutes) },
+    fields: [
+      { text: c.title, weight: W.title },
+      { text: c.description, weight: W.description },
+      { text: p.author?.displayName ?? "", weight: W.author },
+      { text: plainText(c.body), weight: W.body },
+    ],
+  };
+}
+
+const postSource: SearchSource = async (locale) => (await getPosts(locale)).map((p) => postDoc(p, locale));
+
+const sources: SearchSource[] = [recipeSource, postSource];
 
 /* ---------- Text handling ---------- */
 

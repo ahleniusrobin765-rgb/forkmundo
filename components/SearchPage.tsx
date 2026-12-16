@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getDict, type Locale } from "@/lib/i18n";
 import type { SearchHit } from "@/lib/search";
+import { PostCard } from "./PostCard";
 import { RecipeCard } from "./RecipeCard";
 import { SearchIcon } from "./SearchForm";
 
@@ -116,19 +117,34 @@ export function SearchPage({
 
       {state.status === "done" && state.total === 0 ? <p className="empty">{t.search.empty(state.query)}</p> : null}
 
-      {state.status === "done" && state.results.length ? (
+      {state.status === "done" && state.results.some((h) => h.kind === "recipe") ? (
         <div className="grid">
-          {state.results.map((hit) =>
-            hit.card ? (
-              <RecipeCard key={`${hit.kind}:${hit.id}`} {...hit.card} />
-            ) : (
-              <Link key={`${hit.kind}:${hit.id}`} href={hit.href} className="card search-text-hit">
-                <h3>{hit.title}</h3>
-                <p>{hit.description}</p>
-              </Link>
-            ),
-          )}
+          {state.results
+            .filter((h) => h.kind === "recipe")
+            .map((hit) =>
+              hit.card ? (
+                <RecipeCard key={hit.id} {...hit.card} />
+              ) : (
+                <Link key={hit.id} href={hit.href} className="card search-text-hit">
+                  <h3>{hit.title}</h3>
+                  <p>{hit.description}</p>
+                </Link>
+              ),
+            )}
         </div>
+      ) : null}
+
+      {state.status === "done" && state.results.some((h) => h.kind === "post") ? (
+        <section className="search-posts">
+          <h2>{t.nav.blog}</h2>
+          <div className="grid post-grid">
+            {state.results
+              .filter((h) => h.kind === "post" && h.postCard)
+              .map((hit) => (
+                <PostCard key={hit.id} {...hit.postCard!} />
+              ))}
+          </div>
+        </section>
       ) : null}
 
       {state.status === "idle" || (state.status === "done" && state.total === 0) ? (

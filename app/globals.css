@@ -1752,3 +1752,12 @@ p {
   font-size: 0.92rem;
   line-height: 1.55;
 }
+
+.search-posts {
+  margin-top: 40px;
+}
+
+.search-posts h2 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
