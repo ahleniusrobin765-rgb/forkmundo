@@ -24,7 +24,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ locale:
           justifyContent: "center",
           padding: "80px",
           background: "#fffdf8",
-          borderBottom: "24px solid #22553c",
+          borderBottom: "24px solid #b3241a",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
@@ -32,7 +32,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ locale:
             <rect width="1254" height="1254" rx="150" fill={LOGO_RED} />
             <path d={LOGO_PATH} fill={LOGO_CREAM} fillRule="evenodd" />
           </svg>
-          <div style={{ fontSize: 72, fontWeight: 700, color: "#22553c" }}>{SITE_NAME}</div>
+          <div style={{ fontSize: 72, fontWeight: 700, color: "#b3241a" }}>{SITE_NAME}</div>
         </div>
         <div style={{ marginTop: 48, fontSize: 60, fontWeight: 700, color: "#1d2a23", lineHeight: 1.15 }}>
           {t.tagline}
