@@ -165,7 +165,7 @@ function Editor({ db, session, id: idFromUrl, locale }: { db: SupabaseClient; se
         error.code === "23505"
           ? "Another post already has this title. Change the title a little."
           : error.code === "42P01" || /relation .*posts/.test(error.message)
-            ? "The blog table is missing in the database. Run supabase/migrations/0003_blog_posts.sql first."
+            ? "The blog table is missing in the database. Run supabase/migrations/0004_blog_posts.sql first."
             : error.message;
       return setMsg({ kind: "error", text });
     }

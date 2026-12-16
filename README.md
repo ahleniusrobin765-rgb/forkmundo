@@ -68,12 +68,12 @@ Spanish, French and German show once complete ("Translate with AI" writes them).
   `[text](/en/recipes/…)`, `![caption](https://…)` on its own line, and `{{recipe:<recipe id>}}` on its own line for a recipe card
   (shown in the reader's language, left out where the recipe has no translation). Raw HTML is never rendered.
 - Posts carry `BlogPosting` and `BreadcrumbList` JSON-LD, hreflang for their languages, and are in the sitemap.
-- Database: run `supabase/migrations/0003_blog_posts.sql` once. Only editors can create posts (row level security).
+- Database: run `supabase/migrations/0004_blog_posts.sql` once. Only editors can create posts (row level security).
 
 ### Set up Supabase (once)
 
 1. supabase.com → New project (region: Frankfurt / eu-central-1).
-2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos) and `0003_blog_posts.sql` (blog posts).
+2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos) and `0004_blog_posts.sql` (blog posts).
 3. Authentication → URL Configuration: Site URL `https://forkmundo.com` (or the Vercel URL while testing), and add
    `https://forkmundo.vercel.app/**` and `http://localhost:3000/**` to Redirect URLs.
 4. Settings → API: copy the Project URL and the anon public key into Vercel as `NEXT_PUBLIC_SUPABASE_URL` and

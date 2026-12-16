@@ -284,7 +284,7 @@ function PostsSection({ db, session, locale }: { db: SupabaseClient; session: Se
       .order("updated_at", { ascending: false });
     if (error) {
       const missing = error.code === "42P01" || /relation .*posts|could not find the table/i.test(error.message);
-      setError(missing ? "The blog table is missing in the database. Run supabase/migrations/0003_blog_posts.sql in Supabase." : error.message);
+      setError(missing ? "The blog table is missing in the database. Run supabase/migrations/0004_blog_posts.sql in Supabase." : error.message);
     }
     setPosts((data as StudioPostRow[]) ?? []);
   }, [db, session.user.id]);
