@@ -16,7 +16,7 @@ export default async function StudioPage({ params }: { params: Promise<{ locale:
       <div className="wrap studio">
         <header className="page-head">
           <h1>Studio</h1>
-          <p>Write recipes, translate them and publish them on Forkmundo.</p>
+          <p>Write recipes and blog posts, translate them and publish them on Forkmundo.</p>
         </header>
         <StudioApp locale={locale} />
       </div>

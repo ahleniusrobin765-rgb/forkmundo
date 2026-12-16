@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
+import { PostArt, PostCard } from "@/components/PostCard";
 import { RecipeActions } from "@/components/RecipeActions";
 import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
@@ -11,6 +12,7 @@ import { SITE_NAME, SITE_URL, getDict, isLocale, locales, sectionPath, sections,
 import {
   getAllRecipes,
   getCook,
+  getRecipeById,
   getRecipeBySlug,
   getRecipesByAuthor,
   summarize,
@@ -21,18 +23,24 @@ import {
 } from "@/lib/recipes";
 import { absolute, cardData, pageMetadata, recipeAlternates, type Alternates } from "@/lib/routes";
 import { ingredientLine, renderStepTokens } from "@/lib/units";
+import { Markdown, parseMarkdown } from "@/lib/markdown";
+import { getAllPosts, getPostBySlug, getPosts, postAlternates, postHref, postSummary, type Post } from "@/lib/posts";
+import { readingMinutes } from "@/lib/post-draft";
 
 /** Recipes published in the studio after the build are rendered on first visit. */
 export const dynamicParams = true;
 export const revalidate = 300;
 
 export async function generateStaticParams() {
-  const recipes = await getAllRecipes();
-  return locales.flatMap((locale) =>
-    recipes
+  const [recipes, posts] = await Promise.all([getAllRecipes(), getAllPosts()]);
+  return locales.flatMap((locale) => [
+    ...recipes
       .filter((r) => r.locales[locale])
       .map((r) => ({ locale, section: sections.recipes[locale], slug: r.locales[locale]!.slug })),
-  );
+    ...posts
+      .filter((p) => p.locales[locale])
+      .map((p) => ({ locale, section: sections.blog[locale], slug: p.locales[locale]!.slug })),
+  ]);
 }
 
 type Params = Promise<{ locale: string; section: string; slug: string }>;
@@ -51,12 +59,40 @@ async function loadCook(params: Params) {
   return cook ? { locale, cook } : null;
 }
 
+async function loadPost(params: Params) {
+  const { locale, section, slug } = await params;
+  if (!isLocale(locale) || section !== sections.blog[locale]) return null;
+  const post = await getPostBySlug(locale, slug);
+  return post ? { locale, post } : null;
+}
+
 const cookAlternates = (username: string): Alternates =>
   Object.fromEntries(locales.map((l) => [l, `${sectionPath(l, "cooks")}/${username}`])) as Alternates;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const r = await load(params);
   if (!r) {
+    const p = await loadPost(params);
+    if (p) {
+      const c = p.post.locales[p.locale]!;
+      const meta = pageMetadata({
+        locale: p.locale,
+        alternates: postAlternates(p.post),
+        title: c.title,
+        description: c.description,
+        type: "article",
+      });
+      return {
+        ...meta,
+        openGraph: {
+          ...meta.openGraph,
+          type: "article",
+          publishedTime: p.post.published,
+          modifiedTime: p.post.updated,
+          ...(p.post.image ? { images: [{ url: absolute(p.post.image) }] } : {}),
+        },
+      };
+    }
     const k = await loadCook(params);
     if (!k) return {};
     const t = getDict(k.locale);
@@ -175,9 +211,136 @@ function recipeJsonLd(recipe: Recipe, locale: (typeof locales)[number]) {
   ];
 }
 
+async function PostPage({ locale, post }: { locale: Locale; post: Post }) {
+  const t = getDict(locale);
+  const c = post.locales[locale]!;
+  const url = absolute(postHref(locale, c.slug));
+  const blogPath = sectionPath(locale, "blog");
+
+  // Recipe cards placed in the text with {{recipe:id}}, in this language only.
+  const ids = parseMarkdown(c.body).flatMap((b) => (b.kind === "recipe" ? [b.id] : []));
+  const embedded = new Map<string, Recipe>();
+  for (const id of ids) {
+    const rec = await getRecipeById(id);
+    if (rec?.locales[locale]) embedded.set(id, rec);
+  }
+  const others = (await getPosts(locale)).filter((p) => p.id !== post.id).slice(0, 3);
+
+  return (
+    <Shell locale={locale} alternates={postAlternates(post)} current="blog">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: c.title,
+            description: c.description,
+            url,
+            mainEntityOfPage: url,
+            inLanguage: locale,
+            datePublished: post.published,
+            dateModified: post.updated,
+            ...(post.image ? { image: [absolute(post.image)] } : {}),
+            author: post.author
+              ? {
+                  "@type": "Person",
+                  name: post.author.displayName,
+                  url: absolute(`${sectionPath(locale, "cooks")}/${post.author.username}`),
+                }
+              : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+            publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: t.recipe.breadcrumbHome, item: absolute(`/${locale}`) },
+              { "@type": "ListItem", position: 2, name: t.blog.title, item: absolute(blogPath) },
+              { "@type": "ListItem", position: 3, name: c.title, item: url },
+            ],
+          },
+        ]}
+      />
+      <article className="wrap post">
+        <header className="post-head">
+          <ol className="crumbs">
+            <li>
+              <Link href={`/${locale}`}>{t.recipe.breadcrumbHome}</Link>
+            </li>
+            <li>
+              <Link href={blogPath}>{t.blog.title}</Link>
+            </li>
+          </ol>
+          <h1>{c.title}</h1>
+          <p className="lead">{c.description}</p>
+          <p className="byline">
+            {post.author ? (
+              <>
+                {t.recipe.by}{" "}
+                <Link href={`${sectionPath(locale, "cooks")}/${post.author.username}`}>{post.author.displayName}</Link>
+                {" · "}
+              </>
+            ) : null}
+            <time dateTime={post.published}>{t.blog.date(post.published)}</time>
+            {" · "}
+            {t.blog.readTime(readingMinutes(c.body))}
+          </p>
+        </header>
+        <div className="post-media">
+          {post.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={post.image} alt={c.title} />
+          ) : (
+            <PostArt id={post.id} hue={post.hue} title={c.title} />
+          )}
+        </div>
+        <div className="prose post-body">
+          <Markdown
+            source={c.body}
+            renderRecipe={(id) => {
+              const rec = embedded.get(id);
+              if (!rec) return null;
+              return (
+                <div className="post-recipe">
+                  <RecipeCard {...cardData(locale, summarize(rec, locale))} />
+                </div>
+              );
+            }}
+          />
+        </div>
+      </article>
+
+      {others.length ? (
+        <section className="section wrap related">
+          <div className="section-head">
+            <h2>{t.blog.otherPosts}</h2>
+            <Link href={blogPath}>{t.blog.all} →</Link>
+          </div>
+          <div className="grid">
+            {others.map((p) => {
+              const s = postSummary(p, locale);
+              return (
+                <PostCard
+                  key={s.id}
+                  post={s}
+                  href={postHref(locale, s.slug)}
+                  dateLabel={t.blog.date(s.published)}
+                  timeLabel={t.blog.readTime(s.minutes)}
+                />
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+    </Shell>
+  );
+}
+
 export default async function RecipePage({ params }: { params: Params }) {
   const r = await load(params);
   if (!r) {
+    const p = await loadPost(params);
+    if (p) return <PostPage locale={p.locale} post={p.post} />;
     const { locale, section, slug } = await params;
     if (isLocale(locale) && section === sections.cooks[locale]) return <CookPage locale={locale} username={slug} />;
     notFound();

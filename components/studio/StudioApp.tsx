@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { localeProblems, publishProblems, slugify, type StudioRecipeRow } from "@/lib/draft";
 import { locales, sections, type Locale } from "@/lib/i18n";
+import { readyPostLanguages, type StudioPostRow } from "@/lib/post-draft";
 import { refreshSite, useSession, type Profile } from "./useSession";
 
 export function StudioApp({ locale }: { locale: Locale }) {
@@ -178,6 +179,7 @@ function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Sessi
             })}
           </ul>
         )}
+        {profile?.role === "editor" ? <PostsSection db={db} session={session} locale={locale} /> : null}
       </section>
       <aside>
         {profile ? <ProfileForm db={db} profile={profile} session={session} onSaved={load} locale={locale} /> : null}
@@ -267,5 +269,86 @@ function ProfileForm({
           : ". Your published recipes show on your profile. Editors also get the AI tools and site listing."}
       </p>
     </form>
+  );
+}
+
+function PostsSection({ db, session, locale }: { db: SupabaseClient; session: Session; locale: Locale }) {
+  const [posts, setPosts] = useState<StudioPostRow[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    const { data, error } = await db
+      .from("posts")
+      .select("id, author_id, status, data, created_at, updated_at")
+      .eq("author_id", session.user.id)
+      .order("updated_at", { ascending: false });
+    if (error) {
+      const missing = error.code === "42P01" || /relation .*posts|could not find the table/i.test(error.message);
+      setError(missing ? "The blog table is missing in the database. Run supabase/migrations/0004_blog_posts.sql in Supabase." : error.message);
+    }
+    setPosts((data as StudioPostRow[]) ?? []);
+  }, [db, session.user.id]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  async function remove(id: string, title: string) {
+    if (!window.confirm(`Delete the post “${title || id}”? This cannot be undone.`)) return;
+    const { error } = await db.from("posts").delete().eq("id", id);
+    if (error) return setError(error.message);
+    refreshSite(session);
+    load();
+  }
+
+  return (
+    <div style={{ marginTop: 40 }}>
+      <div className="section-head">
+        <h2>Blog posts</h2>
+        <Link className="btn small" href={`/${locale}/studio/post`}>
+          New post
+        </Link>
+      </div>
+      {error ? <p className="error">{error}</p> : null}
+      {posts === null ? (
+        <p className="muted">Loading…</p>
+      ) : posts.length === 0 ? (
+        <p className="empty">No posts yet. Start with “New post”.</p>
+      ) : (
+        <ul className="studio-list">
+          {posts.map((p) => {
+            const en = p.data.locales.en;
+            const langs = readyPostLanguages(p.data);
+            const href = `/${locale}/studio/post?id=${encodeURIComponent(p.id)}`;
+            return (
+              <li key={p.id}>
+                <div>
+                  <Link href={href} className="title">
+                    {en?.title || p.id}
+                  </Link>
+                  <div className="meta">
+                    <span className={`pill ${p.status}`}>{p.status === "published" ? "Published" : "Draft"}</span>
+                    <span>Languages: {langs.length ? langs.join(", ").toUpperCase() : "none yet"}</span>
+                  </div>
+                </div>
+                <div className="row">
+                  {p.status === "published" && en?.slug ? (
+                    <Link className="btn ghost small" href={`/en/${sections.blog.en}/${en.slug}`} target="_blank">
+                      View
+                    </Link>
+                  ) : null}
+                  <Link className="btn ghost small" href={href}>
+                    Edit
+                  </Link>
+                  <button className="btn ghost small" onClick={() => remove(p.id, en?.title ?? "")}>
+                    Delete
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 }

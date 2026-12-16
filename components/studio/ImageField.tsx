@@ -20,6 +20,18 @@ async function shrink(file: File): Promise<Blob> {
   );
 }
 
+/** Shrinks and uploads a photo to the cook's folder; returns its public URL. */
+export async function uploadPhoto(db: SupabaseClient, userId: string, file: File): Promise<string> {
+  if (!file.type.startsWith("image/")) throw new Error("Pick an image file (JPEG, PNG, WebP or HEIC).");
+  const blob = await shrink(file);
+  const path = `${userId}/${crypto.randomUUID()}.jpg`;
+  const { error } = await db.storage
+    .from(IMAGE_BUCKET)
+    .upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false });
+  if (error) throw new Error(error.message);
+  return db.storage.from(IMAGE_BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
 export function ImageField({
   db,
   userId,
@@ -41,15 +53,8 @@ export function ImageField({
     setBusy(true);
     setError(null);
     try {
-      if (!file.type.startsWith("image/")) throw new Error("Pick an image file (JPEG, PNG, WebP or HEIC).");
-      const blob = await shrink(file);
-      const path = `${userId}/${crypto.randomUUID()}.jpg`;
-      const { error: upErr } = await db.storage
-        .from(IMAGE_BUCKET)
-        .upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000", upsert: false });
-      if (upErr) throw new Error(upErr.message);
       // The previous photo stays in storage: the saved recipe may still point to it until the cook saves.
-      onChange(db.storage.from(IMAGE_BUCKET).getPublicUrl(path).data.publicUrl);
+      onChange(await uploadPhoto(db, userId, file));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed.");
     } finally {
