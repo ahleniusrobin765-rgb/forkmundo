@@ -1,0 +1,204 @@
+import { getDict, type Locale } from "./i18n";
+import { getAllRecipes, hasLanguage, summarize, type Recipe, type RecipeSummary } from "./recipes";
+import { cardData, recipeHrefFor } from "./routes";
+
+/**
+ * Site search.
+ *
+ * Everything searchable is turned into SearchDocs by a "source" (one per kind of content).
+ * Recipes are the only source today; to make blog posts searchable, write a source that returns
+ * docs with kind "post" and add it to `sources` below. The ranking, the API route and the search
+ * page then pick them up without other changes.
+ */
+
+export type SearchKind = "recipe" | "post";
+
+/** A weighted piece of text. Higher weight = a match here counts more. */
+export type SearchField = { text: string; weight: number };
+
+export type SearchDoc = {
+  kind: SearchKind;
+  id: string;
+  href: string;
+  title: string;
+  description: string;
+  /** ISO date, used to break ties (newer first). */
+  date: string;
+  fields: SearchField[];
+  /** Card data for recipes, so results can be shown with the normal recipe card. */
+  card?: ReturnType<typeof cardData>;
+};
+
+export type SearchHit = Omit<SearchDoc, "fields"> & { score: number };
+
+type SearchSource = (locale: Locale) => Promise<SearchDoc[]>;
+
+const W = { title: 10, keywords: 6, category: 5, ingredients: 4, description: 3, author: 3, body: 1 } as const;
+
+function recipeDoc(r: Recipe, locale: Locale): SearchDoc {
+  const t = getDict(locale);
+  const c = r.locales[locale]!;
+  const summary: RecipeSummary = summarize(r, locale);
+  const ingredients = r.ingredients.flatMap((i) => ("group" in i ? [] : [i[locale] ?? ""])).join(" ");
+  const diets = (r.diets ?? []).join(" ");
+  return {
+    kind: "recipe",
+    id: r.id,
+    href: recipeHrefFor(locale, summary),
+    title: c.title,
+    description: c.description,
+    date: r.published,
+    card: cardData(locale, summary),
+    fields: [
+      { text: c.title, weight: W.title },
+      { text: c.keywords.join(" "), weight: W.keywords },
+      { text: `${t.categories[r.category]} ${c.cuisine} ${diets}`, weight: W.category },
+      { text: ingredients, weight: W.ingredients },
+      { text: c.description, weight: W.description },
+      { text: r.author?.displayName ?? "", weight: W.author },
+      { text: `${c.intro} ${c.tips.join(" ")}`, weight: W.body },
+    ],
+  };
+}
+
+const recipeSource: SearchSource = async (locale) =>
+  (await getAllRecipes()).filter((r) => hasLanguage(r, locale)).map((r) => recipeDoc(r, locale));
+
+/** Add the blog's source here once posts exist. */
+const sources: SearchSource[] = [recipeSource];
+
+/* ---------- Text handling ---------- */
+
+/** Lower case, no accents, ß→ss, œ→oe, punctuation → spaces. "Crème brûlée" → "creme brulee". */
+export function normalize(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/ß/g, "ss")
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+const words = (s: string) => normalize(s).split(" ").filter(Boolean);
+
+/** True when a and b differ by at most one edit (insert, delete or substitute). */
+function withinOneEdit(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i++;
+      j++;
+      continue;
+    }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++;
+    else if (b.length > a.length) j++;
+    else {
+      i++;
+      j++;
+    }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+
+type Indexed = { doc: SearchDoc; fields: { words: string[]; joined: string; weight: number }[]; title: string };
+
+function index(doc: SearchDoc): Indexed {
+  return {
+    doc,
+    title: normalize(doc.title),
+    fields: doc.fields
+      .filter((f) => f.text)
+      .map((f) => {
+        const w = words(f.text);
+        return { words: w, joined: ` ${w.join(" ")} `, weight: f.weight };
+      }),
+  };
+}
+
+/** How well one query word matches one field: exact word > word start > inside a word > one typo. */
+function termScore(term: string, field: Indexed["fields"][number]): number {
+  if (field.joined.includes(` ${term} `)) return field.weight * 3;
+  if (field.joined.includes(` ${term}`)) return field.weight * 2;
+  if (term.length >= 3 && field.joined.includes(term)) return field.weight; // e.g. "brust" in "hähnchenbrust"
+  if (term.length >= 4 && field.words.some((w) => withinOneEdit(term, w) || (w.length > term.length && withinOneEdit(term, w.slice(0, term.length)))))
+    return field.weight * 0.6;
+  return 0;
+}
+
+/** Score for a doc. With `all`, every query word must match; otherwise matching more words ranks higher. */
+function scoreDoc(ix: Indexed, terms: string[], phrase: string, all: boolean): number {
+  let total = 0;
+  let matched = 0;
+  for (const term of terms) {
+    let best = 0;
+    let sum = 0;
+    for (const f of ix.fields) {
+      const s = termScore(term, f);
+      best = Math.max(best, s);
+      sum += s;
+    }
+    if (best === 0) {
+      if (all) return 0;
+      continue;
+    }
+    matched++;
+    total += best + sum * 0.1;
+  }
+  if (!matched) return 0;
+  if (!all) total *= matched / terms.length;
+  if (terms.length > 1 && ix.title.includes(phrase)) total += W.title * 4;
+  if (ix.title.startsWith(phrase)) total += W.title * 2;
+  return total;
+}
+
+/* ---------- Index cache ---------- */
+
+const TTL_MS = 60_000;
+const cache = new Map<Locale, { at: number; docs: Indexed[] }>();
+
+async function docsFor(locale: Locale): Promise<Indexed[]> {
+  const hit = cache.get(locale);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit.docs;
+  const docs = (await Promise.all(sources.map((s) => s(locale)))).flat().map(index);
+  cache.set(locale, { at: Date.now(), docs });
+  return docs;
+}
+
+export const MAX_QUERY_LENGTH = 100;
+
+export async function search(
+  locale: Locale,
+  query: string,
+  { kind, limit = 48 }: { kind?: SearchKind; limit?: number } = {},
+): Promise<{ total: number; hits: SearchHit[]; partial: boolean }> {
+  const phrase = normalize(query.slice(0, MAX_QUERY_LENGTH));
+  let terms = [...new Set(phrase.split(" ").filter(Boolean))];
+  const longer = terms.filter((t) => t.length > 1);
+  if (longer.length) terms = longer;
+  if (!terms.length) return { total: 0, hits: [], partial: false };
+
+  const docs = (await docsFor(locale)).filter((ix) => !kind || ix.doc.kind === kind);
+  const rank = (all: boolean) => {
+    const scored: SearchHit[] = [];
+    for (const ix of docs) {
+      const score = scoreDoc(ix, terms, phrase, all);
+      if (score > 0) {
+        const { fields: _fields, ...rest } = ix.doc;
+        scored.push({ ...rest, score: Math.round(score * 10) / 10 });
+      }
+    }
+    return scored.sort((a, b) => b.score - a.score || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  };
+  // Prefer recipes that match every word; if none do, show those that match some of them.
+  let scored = rank(true);
+  const partial = !scored.length && terms.length > 1;
+  if (partial) scored = rank(false);
+  return { total: scored.length, hits: scored.slice(0, limit), partial };
+}

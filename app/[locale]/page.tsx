@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
+import { SearchForm } from "@/components/SearchForm";
 import { Shell } from "@/components/Shell";
 import { SITE_NAME, SITE_URL, categories, getDict, isLocale, sectionPath } from "@/lib/i18n";
 import { getSummaries } from "@/lib/recipes";
@@ -55,7 +56,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div>
             <h1>{t.home.heroTitle}</h1>
             <p>{t.home.heroText}</p>
-            <Link href={recipesPath} className="btn">
+            <SearchForm locale={locale} />
+            <Link href={recipesPath} className="btn ghost">
               {t.home.heroCta} →
             </Link>
           </div>
