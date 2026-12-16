@@ -32,6 +32,9 @@ export function Shell({
             <Link href={sectionPath(locale, "recipes")} aria-current={current === "recipes" ? "page" : undefined}>
               {t.nav.recipes}
             </Link>
+            <Link href={sectionPath(locale, "blog")} aria-current={current === "blog" ? "page" : undefined}>
+              {t.nav.blog}
+            </Link>
             <Link href={sectionPath(locale, "saved")} aria-current={current === "saved" ? "page" : undefined}>
               {t.nav.saved}
             </Link>
@@ -78,6 +81,7 @@ export function Shell({
           <nav aria-label="Footer">
             <Link href={sectionPath(locale, "recipes")}>{t.nav.recipes}</Link>
             <Link href={sectionPath(locale, "cooks")}>{t.cooks.title}</Link>
+            <Link href={sectionPath(locale, "blog")}>{t.nav.blog}</Link>
             <Link href={`/${locale}/studio`} rel="nofollow">
               {t.nav.studio}
             </Link>

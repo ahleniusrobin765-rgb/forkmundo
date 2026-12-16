@@ -189,6 +189,11 @@ export async function getRecipeBySlug(locale: Locale, slug: string): Promise<Rec
   return (await loadAll()).find((r) => r.locales[locale]?.slug === slug);
 }
 
+/** A listed recipe by its id (the English slug), e.g. for recipe cards inside blog posts. */
+export async function getRecipeById(id: string): Promise<Recipe | undefined> {
+  return (await getAllRecipes()).find((r) => r.id === id);
+}
+
 export async function getRecipesByAuthor(username: string, locale: Locale): Promise<Recipe[]> {
   return (await loadAll()).filter((r) => r.author?.username === username && hasLanguage(r, locale));
 }

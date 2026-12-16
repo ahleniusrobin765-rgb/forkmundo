@@ -58,10 +58,22 @@ npm run build      # production build (also type-checks)
   `editor` recipes are listed on the site, in the sitemap and indexed, and editors can use the AI tools.
   Only the site owner can change a role (in Supabase, see below).
 
+### Blog
+
+Editors write blog posts in the studio (`/en/studio` → "Blog posts" → "New post"). English is enough to publish;
+Spanish, French and German show once complete ("Translate with AI" writes them).
+
+- URLs: `/en/blog`, `/en/blog/<slug>` (same `blog` segment in every language). A language's blog list is `noindex` until it has a post.
+- The text is a small Markdown subset: `## Heading`, `### Smaller heading`, `- list`, `1. list`, `> quote`, `**bold**`, `*italic*`,
+  `[text](/en/recipes/…)`, `![caption](https://…)` on its own line, and `{{recipe:<recipe id>}}` on its own line for a recipe card
+  (shown in the reader's language, left out where the recipe has no translation). Raw HTML is never rendered.
+- Posts carry `BlogPosting` and `BreadcrumbList` JSON-LD, hreflang for their languages, and are in the sitemap.
+- Database: run `supabase/migrations/0004_blog_posts.sql` once. Only editors can create posts (row level security).
+
 ### Set up Supabase (once)
 
 1. supabase.com → New project (region: Frankfurt / eu-central-1).
-2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos) and `0003_profile_media_links.sql` (profile picture, banner and links on cook profiles).
+2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos), `0003_profile_media_links.sql` (profile picture, banner and links) and `0004_blog_posts.sql` (blog posts).
 3. Authentication → URL Configuration: Site URL `https://forkmundo.com` (or the Vercel URL while testing), and add
    `https://forkmundo.vercel.app/**` and `http://localhost:3000/**` to Redirect URLs.
 4. Settings → API: copy the Project URL and the anon public key into Vercel as `NEXT_PUBLIC_SUPABASE_URL` and

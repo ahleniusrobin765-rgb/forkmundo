@@ -2,10 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
+import { PostCard } from "@/components/PostCard";
 import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
 import { Shell } from "@/components/Shell";
 import { SITE_NAME, SITE_URL, categories, getDict, isLocale, sectionPath } from "@/lib/i18n";
+import { getPosts, postHref, postSummary } from "@/lib/posts";
 import { getSummaries } from "@/lib/recipes";
 import { cardData, homeAlternates, pageMetadata, recipeHrefFor } from "@/lib/routes";
 
@@ -30,6 +32,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   if (!isLocale(locale)) notFound();
   const t = getDict(locale);
   const all = await getSummaries(locale);
+  const posts = (await getPosts(locale)).slice(0, 3).map((p) => postSummary(p, locale));
   const latest = all.slice(0, 6);
   const quick = all.filter((r) => r.quick).slice(0, 4);
   const heroPicks = all.slice(0, 4);
@@ -94,6 +97,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="grid">
             {quick.map((r) => (
               <RecipeCard key={r.id} {...cardData(locale, r)} badge="≤ 30 min" />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {posts.length ? (
+        <section className="section wrap">
+          <div className="section-head">
+            <h2>{t.blog.latest}</h2>
+            <Link href={sectionPath(locale, "blog")}>{t.blog.all} →</Link>
+          </div>
+          <div className="grid">
+            {posts.map((p) => (
+              <PostCard
+                key={p.id}
+                post={p}
+                href={postHref(locale, p.slug)}
+                dateLabel={t.blog.date(p.published)}
+                timeLabel={t.blog.readTime(p.minutes)}
+              />
             ))}
           </div>
         </section>

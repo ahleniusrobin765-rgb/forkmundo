@@ -104,3 +104,6 @@ export function ImageField({
     </div>
   );
 }
+
+/** Shrinks and uploads a photo to the cook's folder; returns its public URL. */
+export const uploadPhoto = (db: SupabaseClient, userId: string, file: File) => uploadImage(db, userId, file);
