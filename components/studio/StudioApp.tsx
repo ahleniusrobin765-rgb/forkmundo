@@ -2,9 +2,12 @@
 
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CookAvatar, CookBanner, LinkIcon } from "@/components/CookProfileBits";
 import { localeProblems, publishProblems, slugify, type StudioRecipeRow } from "@/lib/draft";
 import { locales, sections, type Locale } from "@/lib/i18n";
+import { MAX_LINKS, cleanUrl, linkKind, readImage, readLinks, type ProfileLink } from "@/lib/profile";
+import { uploadImage } from "./ImageField";
 import { refreshSite, useSession, type Profile } from "./useSession";
 
 export function StudioApp({ locale }: { locale: Locale }) {
@@ -101,18 +104,24 @@ function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Sessi
   const [profile, setProfile] = useState<Profile | null>(null);
   const [recipes, setRecipes] = useState<StudioRecipeRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [mediaReady, setMediaReady] = useState(true);
 
   const load = useCallback(async () => {
-    const [p, r] = await Promise.all([
-      db.from("profiles").select("id, username, display_name, bio, role").eq("id", session.user.id).maybeSingle(),
+    const profileQuery = (cols: string) => db.from("profiles").select(cols).eq("id", session.user.id).maybeSingle();
+    const [full, r] = await Promise.all([
+      profileQuery("id, username, display_name, bio, role, avatar_url, banner_url, links"),
       db
         .from("recipes")
         .select("id, author_id, status, data, created_at, updated_at")
         .eq("author_id", session.user.id)
         .order("updated_at", { ascending: false }),
     ]);
+    // Before migration 0003 the picture/banner/links columns do not exist: load the rest and hide those fields.
+    const missing = full.error && (full.error.code === "42703" || /column .* does not exist/i.test(full.error.message));
+    const p = missing ? await profileQuery("id, username, display_name, bio, role") : full;
+    setMediaReady(!missing);
     if (p.error || r.error) setError((p.error || r.error)!.message);
-    setProfile((p.data as Profile) ?? null);
+    setProfile((p.data as unknown as Profile) ?? null);
     setRecipes((r.data as StudioRecipeRow[]) ?? []);
   }, [db, session.user.id]);
 
@@ -180,7 +189,7 @@ function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Sessi
         )}
       </section>
       <aside>
-        {profile ? <ProfileForm db={db} profile={profile} session={session} onSaved={load} locale={locale} /> : null}
+        {profile ? <ProfileForm db={db} profile={profile} session={session} onSaved={load} locale={locale} mediaReady={mediaReady} /> : null}
         <p className="muted small">
           Signed in as {session.user.email}.{" "}
           <button className="linklike" onClick={() => db.auth.signOut()}>
@@ -198,27 +207,68 @@ function ProfileForm({
   session,
   onSaved,
   locale,
+  mediaReady,
 }: {
   db: SupabaseClient;
   profile: Profile;
   session: Session;
   onSaved: () => void;
   locale: Locale;
+  mediaReady: boolean;
 }) {
   const [username, setUsername] = useState(profile.username ?? "");
   const [displayName, setDisplayName] = useState(profile.display_name ?? "");
   const [bio, setBio] = useState(profile.bio ?? "");
+  const [avatar, setAvatar] = useState<string | null>(readImage(profile.avatar_url));
+  const [banner, setBanner] = useState<string | null>(readImage(profile.banner_url));
+  const [links, setLinks] = useState<ProfileLink[]>(() => readLinks(profile.links));
+  const [uploading, setUploading] = useState<"avatar" | "banner" | null>(null);
   const [msg, setMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const avatarInput = useRef<HTMLInputElement>(null);
+  const bannerInput = useRef<HTMLInputElement>(null);
+
+  async function pick(kind: "avatar" | "banner", file: File | undefined) {
+    if (!file) return;
+    setUploading(kind);
+    setMsg(null);
+    try {
+      const url = await uploadImage(db, session.user.id, file, { folder: "profile", maxSide: kind === "avatar" ? 600 : 2000 });
+      if (kind === "avatar") setAvatar(url);
+      else setBanner(url);
+      setMsg({ kind: "ok", text: "Picture uploaded. Save the profile to show it." });
+    } catch (e) {
+      setMsg({ kind: "error", text: e instanceof Error ? e.message : "Upload failed." });
+    } finally {
+      setUploading(null);
+      if (avatarInput.current) avatarInput.current.value = "";
+      if (bannerInput.current) bannerInput.current.value = "";
+    }
+  }
+
+  const setLink = (i: number, patch: Partial<ProfileLink>) =>
+    setLinks((ls) => ls.map((l, j) => (j === i ? { ...l, ...patch } : l)));
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const clean = slugify(username);
     if (clean.length < 3) return setMsg({ kind: "error", text: "Username: at least 3 letters or digits." });
+    const filled = links.filter((l) => l.url.trim() || l.label.trim());
+    const cleanLinks: ProfileLink[] = [];
+    for (const l of filled) {
+      const url = cleanUrl(l.url);
+      if (!url) return setMsg({ kind: "error", text: `“${l.url || l.label}” is not a web address.` });
+      cleanLinks.push({ label: l.label.trim().slice(0, 40), url });
+    }
     setBusy(true);
     const { error } = await db
       .from("profiles")
-      .update({ username: clean, display_name: displayName.trim() || null, bio: bio.trim() || null })
+      .update({
+        username: clean,
+        display_name: displayName.trim() || null,
+        bio: bio.trim() || null,
+        ...(mediaReady ? { avatar_url: avatar, banner_url: banner, links: cleanLinks } : {}),
+      })
       .eq("id", profile.id);
     setBusy(false);
     if (error) {
@@ -226,10 +276,13 @@ function ProfileForm({
       return setMsg({ kind: "error", text: taken ? "That username is taken." : error.message });
     }
     setUsername(clean);
+    setLinks(cleanLinks);
     setMsg({ kind: "ok", text: "Profile saved." });
     refreshSite(session);
     onSaved();
   }
+
+  const shownName = displayName.trim() || username || "?";
 
   return (
     <form className="studio-card" onSubmit={save}>
@@ -244,6 +297,46 @@ function ProfileForm({
           </Link>
         </p>
       )}
+
+      {mediaReady ? (
+        <div className="profile-media">
+          <div className="banner-preview">
+            <CookBanner username={username || "cook"} src={banner} alt="" />
+          </div>
+          <CookAvatar name={shownName} username={username || "cook"} src={avatar} size={88} />
+          <div className="media-buttons">
+            <button type="button" className="btn ghost small" disabled={!!uploading} onClick={() => avatarInput.current?.click()}>
+              {uploading === "avatar" ? "Uploading…" : avatar ? "Change picture" : "Add picture"}
+            </button>
+            <button type="button" className="btn ghost small" disabled={!!uploading} onClick={() => bannerInput.current?.click()}>
+              {uploading === "banner" ? "Uploading…" : banner ? "Change banner" : "Add banner"}
+            </button>
+          </div>
+          <input ref={avatarInput} type="file" accept="image/*" hidden onChange={(e) => pick("avatar", e.target.files?.[0])} />
+          <input ref={bannerInput} type="file" accept="image/*" hidden onChange={(e) => pick("banner", e.target.files?.[0])} />
+        </div>
+      ) : (
+        <p className="notice small">
+          Profile pictures, banners and links switch on once <code>supabase/migrations/0003_profile_media_links.sql</code> has
+          been run in Supabase.
+        </p>
+      )}
+      {mediaReady && (avatar || banner) ? (
+        <p className="muted small">
+          {avatar ? (
+            <button type="button" className="linklike small" onClick={() => setAvatar(null)}>
+              Remove picture
+            </button>
+          ) : null}
+          {avatar && banner ? " · " : null}
+          {banner ? (
+            <button type="button" className="linklike small" onClick={() => setBanner(null)}>
+              Remove banner
+            </button>
+          ) : null}
+        </p>
+      ) : null}
+
       <label>
         Username
         <input value={username} onChange={(e) => setUsername(e.target.value)} maxLength={30} placeholder="e.g. anna-cooks" />
@@ -256,8 +349,54 @@ function ProfileForm({
         About you
         <textarea value={bio} onChange={(e) => setBio(e.target.value)} maxLength={500} rows={4} />
       </label>
+
+      {mediaReady ? (
+        <div className="links-edit">
+          <strong className="small">Links</strong>
+          <p className="muted small">Instagram, TikTok, YouTube, your blog… Up to {MAX_LINKS}.</p>
+          {links.length ? (
+            <ul className="link-rows">
+              {links.map((l, i) => (
+                <li key={i}>
+                  <LinkIcon kind={linkKind(cleanUrl(l.url) ?? "")} />
+                  <input
+                    className="link-label"
+                    aria-label="Link name"
+                    placeholder="Name shown (optional)"
+                    value={l.label}
+                    maxLength={40}
+                    onChange={(e) => setLink(i, { label: e.target.value })}
+                  />
+                  <input
+                    className="link-url"
+                    aria-label="Web address"
+                    placeholder="instagram.com/you"
+                    value={l.url}
+                    inputMode="url"
+                    onChange={(e) => setLink(i, { url: e.target.value })}
+                  />
+                  <button
+                    type="button"
+                    className="btn ghost small remove"
+                    aria-label="Remove link"
+                    onClick={() => setLinks((ls) => ls.filter((_, j) => j !== i))}
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {links.length < MAX_LINKS ? (
+            <button type="button" className="linklike small" onClick={() => setLinks((ls) => [...ls, { label: "", url: "" }])}>
+              + Add a link
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+
       {msg ? <p className={msg.kind === "error" ? "error" : "ok"}>{msg.text}</p> : null}
-      <button className="btn small" disabled={busy}>
+      <button className="btn small" disabled={busy || !!uploading}>
         Save profile
       </button>
       <p className="muted small">

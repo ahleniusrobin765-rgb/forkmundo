@@ -18,6 +18,7 @@ import {
   type SectionKey,
 } from "@/lib/i18n";
 import { getCooks, getSummaries } from "@/lib/recipes";
+import { CookAvatar } from "@/components/CookProfileBits";
 import { absolute, cardData, pageMetadata, recipeHrefFor, sectionAlternates } from "@/lib/routes";
 
 export const dynamicParams = false;
@@ -138,8 +139,11 @@ export default async function SectionPage({ params }: { params: Params }) {
               {cooks.map((c) => (
                 <li key={c.username}>
                   <Link href={`${sectionPath(locale, "cooks")}/${c.username}`}>
-                    <strong>{c.displayName}</strong>
-                    <span>{t.recipes.count(c.count)}</span>
+                    <CookAvatar name={c.displayName} username={c.username} src={c.avatar} size={52} />
+                    <div>
+                      <strong>{c.displayName}</strong>
+                      <span>{t.recipes.count(c.count)}</span>
+                    </div>
                   </Link>
                 </li>
               ))}

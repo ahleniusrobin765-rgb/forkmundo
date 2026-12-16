@@ -102,7 +102,15 @@ type Dict = {
     by: string;
   };
   saved: { title: string; intro: string; empty: string };
-  cooks: { title: string; intro: string; empty: string; recipesBy: (name: string) => string };
+  cooks: {
+    title: string;
+    intro: string;
+    empty: string;
+    recipesBy: (name: string) => string;
+    editor: string;
+    since: (year: string) => string;
+    noRecipes: string;
+  };
   about: { title: string; body: string[] };
   privacy: { title: string; body: string[] };
   notFound: { title: string; text: string; cta: string };
@@ -180,7 +188,7 @@ const dicts: Record<Locale, Dict> = {
       intro: "Recipes you save are kept on this device.",
       empty: "Nothing saved yet. Tap Save on any recipe to keep it here.",
     },
-    cooks: { title: "Cooks", intro: "The people writing recipes on Forkmundo.", empty: "No cooks have published recipes yet.", recipesBy: (n) => `Recipes by ${n}` },
+    cooks: { title: "Cooks", intro: "The people writing recipes on Forkmundo.", empty: "No cooks have published recipes yet.", recipesBy: (n) => `Recipes by ${n}`, editor: "Forkmundo editor", since: (y) => `Cooking on Forkmundo since ${y}`, noRecipes: "No recipes here yet. Check back soon." },
     about: {
       title: "About Forkmundo",
       body: [
@@ -274,7 +282,7 @@ const dicts: Record<Locale, Dict> = {
       intro: "Las recetas que guardas se quedan en este dispositivo.",
       empty: "Aún no has guardado nada. Pulsa Guardar en cualquier receta para tenerla aquí.",
     },
-    cooks: { title: "Cocineros", intro: "Las personas que escriben recetas en Forkmundo.", empty: "Todavía ningún cocinero ha publicado recetas.", recipesBy: (n) => `Recetas de ${n}` },
+    cooks: { title: "Cocineros", intro: "Las personas que escriben recetas en Forkmundo.", empty: "Todavía ningún cocinero ha publicado recetas.", recipesBy: (n) => `Recetas de ${n}`, editor: "Editor de Forkmundo", since: (y) => `Cocina en Forkmundo desde ${y}`, noRecipes: "Todavía no hay recetas aquí. Vuelve pronto." },
     about: {
       title: "Sobre Forkmundo",
       body: [
@@ -368,7 +376,7 @@ const dicts: Record<Locale, Dict> = {
       intro: "Vos recettes favorites sont conservées sur cet appareil.",
       empty: "Rien pour l’instant. Touchez Enregistrer sur une recette pour la retrouver ici.",
     },
-    cooks: { title: "Cuisiniers", intro: "Les personnes qui écrivent des recettes sur Forkmundo.", empty: "Aucun cuisinier n’a encore publié de recette.", recipesBy: (n) => `Recettes de ${n}` },
+    cooks: { title: "Cuisiniers", intro: "Les personnes qui écrivent des recettes sur Forkmundo.", empty: "Aucun cuisinier n’a encore publié de recette.", recipesBy: (n) => `Recettes de ${n}`, editor: "Éditeur Forkmundo", since: (y) => `Cuisine sur Forkmundo depuis ${y}`, noRecipes: "Pas encore de recettes ici. Revenez bientôt." },
     about: {
       title: "À propos de Forkmundo",
       body: [
@@ -467,7 +475,7 @@ const dicts: Record<Locale, Dict> = {
       intro: "Gemerkte Rezepte werden auf diesem Gerät gespeichert.",
       empty: "Noch nichts gemerkt. Tippe bei einem Rezept auf Merken, um es hier zu speichern.",
     },
-    cooks: { title: "Köche", intro: "Die Menschen, die auf Forkmundo Rezepte schreiben.", empty: "Noch hat niemand Rezepte veröffentlicht.", recipesBy: (n) => `Rezepte von ${n}` },
+    cooks: { title: "Köche", intro: "Die Menschen, die auf Forkmundo Rezepte schreiben.", empty: "Noch hat niemand Rezepte veröffentlicht.", recipesBy: (n) => `Rezepte von ${n}`, editor: "Forkmundo-Redaktion", since: (y) => `Kocht auf Forkmundo seit ${y}`, noRecipes: "Hier gibt es noch keine Rezepte. Schau bald wieder vorbei." },
     about: {
       title: "Über Forkmundo",
       body: [

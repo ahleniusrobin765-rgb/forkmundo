@@ -4,7 +4,16 @@ import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 import { browserSupabase } from "@/lib/supabase";
 
-export type Profile = { id: string; username: string | null; display_name: string | null; bio: string | null; role: "member" | "editor" };
+export type Profile = {
+  id: string;
+  username: string | null;
+  display_name: string | null;
+  bio: string | null;
+  role: "member" | "editor";
+  avatar_url?: string | null;
+  banner_url?: string | null;
+  links?: unknown;
+};
 
 /** Current Supabase session in the browser. `ready` is false until the stored session has been read. */
 export function useSession(): { db: SupabaseClient | null; session: Session | null; ready: boolean } {

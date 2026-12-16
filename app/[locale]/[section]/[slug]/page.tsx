@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { CookAvatar, CookBanner, CookLinks } from "@/components/CookProfileBits";
 import { JsonLd } from "@/components/JsonLd";
 import { RecipeActions } from "@/components/RecipeActions";
 import { RecipeArt } from "@/components/RecipeArt";
@@ -84,12 +85,45 @@ async function CookPage({ locale, username }: { locale: Locale; username: string
   if (!cook) notFound();
   const t = getDict(locale);
   const recipes = await getRecipesByAuthor(cook.username, locale);
+  const url = absolute(`${sectionPath(locale, "cooks")}/${cook.username}`);
+  const year = cook.joined ? cook.joined.slice(0, 4) : null;
   return (
     <Shell locale={locale} alternates={cookAlternates(cook.username)} current="cooks">
-      <div className="wrap">
-        <header className="page-head">
-          <h1>{cook.displayName}</h1>
-          {cook.bio ? <p>{cook.bio}</p> : null}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          url,
+          ...(cook.joined ? { dateCreated: cook.joined } : {}),
+          mainEntity: {
+            "@type": "Person",
+            name: cook.displayName,
+            alternateName: cook.username,
+            url,
+            ...(cook.bio ? { description: cook.bio } : {}),
+            ...(cook.avatar ? { image: cook.avatar } : {}),
+            ...(cook.links.length ? { sameAs: cook.links.map((l) => l.url) } : {}),
+          },
+        }}
+      />
+      <div className="wrap cook-profile">
+        <CookBanner username={cook.username} src={cook.banner} alt="" />
+        <header className="cook-head">
+          <CookAvatar name={cook.displayName} username={cook.username} src={cook.avatar} size={132} className="cook-head-avatar" />
+          <div className="cook-head-text">
+            <h1>{cook.displayName}</h1>
+            <p className="cook-handle">
+              @{cook.username}
+              {cook.role === "editor" ? <span className="cook-badge">{t.cooks.editor}</span> : null}
+            </p>
+            {cook.bio ? <p className="cook-bio">{cook.bio}</p> : null}
+            <CookLinks links={cook.links} />
+          </div>
+          <div className="cook-stats">
+            <strong>{recipes.length}</strong>
+            <span>{t.nav.recipes}</span>
+            {year ? <small>{t.cooks.since(year)}</small> : null}
+          </div>
         </header>
         <section className="section">
           <div className="section-head">
@@ -103,7 +137,7 @@ async function CookPage({ locale, username }: { locale: Locale; username: string
               })}
             </div>
           ) : (
-            <p className="empty">{t.cooks.empty}</p>
+            <p className="empty">{t.cooks.noRecipes}</p>
           )}
         </section>
       </div>
