@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getDict, languageNames, locales, sectionPath, type Locale, type SectionKey } from "@/lib/i18n";
 import { LogoMark } from "./Logo";
+import { SearchForm } from "./SearchForm";
 
 export type Alternates = Partial<Record<Locale, string>>;
 
@@ -29,6 +30,7 @@ export function Shell({
             <span>Forkmundo</span>
           </Link>
           <nav className="nav" aria-label="Main">
+            {current === "search" ? null : <SearchForm locale={locale} variant="header" />}
             <Link href={sectionPath(locale, "recipes")} aria-current={current === "recipes" ? "page" : undefined}>
               {t.nav.recipes}
             </Link>

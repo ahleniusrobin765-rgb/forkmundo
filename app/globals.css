@@ -1702,6 +1702,146 @@ p {
   object-fit: cover;
 }
 
+/* ---------- Search ---------- */
+.search-form {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-form:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  outline: none;
+}
+
+.search-form input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.search-form button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search-form.large {
+  max-width: 620px;
+  margin: 20px 0 8px;
+  padding: 5px 5px 5px 20px;
+  box-shadow: var(--shadow);
+}
+
+.search-form.large input {
+  padding: 10px 0;
+  font-size: 1.05rem;
+}
+
+.search-form.large button {
+  padding: 11px 20px;
+  background: var(--tomato);
+  color: #fff;
+}
+
+.search-form.large button:hover {
+  background: var(--tomato-dark);
+}
+
+.search-form.header {
+  width: 200px;
+  margin-right: 6px;
+  padding: 2px 2px 2px 14px;
+  background: var(--sand);
+  border-color: transparent;
+}
+
+.search-form.header input {
+  padding: 6px 0;
+  font-size: 0.92rem;
+}
+
+.search-form.header button {
+  padding: 7px;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.hero .search-form.large {
+  margin: 4px 0 22px;
+}
+
+.search-status {
+  min-height: 1.6em;
+  margin: 8px 0 20px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.search-browse {
+  margin-top: 36px;
+}
+
+.search-browse h2 {
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+}
+
+.search-text-hit {
+  padding: 20px;
+}
+
+.search-text-hit p {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .search-form.header {
+    width: 150px;
+  }
+}
+
+/* On small screens the header field shrinks to a search button that opens the search page. */
+@media (max-width: 640px) {
+  .search-form.header {
+    width: auto;
+    margin-right: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .search-form.header input {
+    display: none;
+  }
+  .search-form.header:focus-within {
+    box-shadow: none;
+  }
+  .search-form.large button span {
+    display: none;
+  }
+}
+
+@media print {
+  .search-form {
+    display: none;
+  }
+}
+
 /* ---------- Studio: profile pictures and links ---------- */
 .profile-media {
   position: relative;
@@ -1933,4 +2073,13 @@ p {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.92rem;
   line-height: 1.55;
+}
+
+.search-posts {
+  margin-top: 40px;
+}
+
+.search-posts h2 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
 }

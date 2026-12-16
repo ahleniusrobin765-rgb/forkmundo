@@ -21,6 +21,7 @@ export const sections = {
   about: { en: "about", es: "sobre-nosotros", fr: "a-propos", de: "ueber-uns" },
   privacy: { en: "privacy", es: "privacidad", fr: "confidentialite", de: "datenschutz" },
   cooks: { en: "cooks", es: "cocineros", fr: "cuisiniers", de: "koeche" },
+  search: { en: "search", es: "buscar", fr: "recherche", de: "suche" },
   blog: { en: "blog", es: "blog", fr: "blog", de: "blog" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
@@ -61,7 +62,7 @@ export type Category = (typeof categories)[number];
 type Dict = {
   tagline: string;
   metaDescription: string;
-  nav: { recipes: string; saved: string; about: string; studio: string; blog: string };
+  nav: { recipes: string; saved: string; about: string; studio: string; search: string; blog: string };
   home: {
     heroTitle: string;
     heroText: string;
@@ -103,6 +104,18 @@ type Dict = {
     by: string;
   };
   saved: { title: string; intro: string; empty: string };
+  search: {
+    title: string;
+    intro: string;
+    placeholder: string;
+    button: string;
+    results: (n: number, q: string) => string;
+    empty: (q: string) => string;
+    partial: (q: string) => string;
+    browse: string;
+    loading: string;
+    error: string;
+  };
   cooks: {
     title: string;
     intro: string;
@@ -135,7 +148,7 @@ const dicts: Record<Locale, Dict> = {
     tagline: "Everyday recipes from around the world",
     metaDescription:
       "Tested everyday recipes from around the world: quick dinners, one-pan meals, vegetarian favourites and easy baking, with clear steps and metric or US measurements.",
-    nav: { recipes: "Recipes", saved: "Saved", about: "About", studio: "Studio", blog: "Blog" },
+    nav: { recipes: "Recipes", saved: "Saved", about: "About", studio: "Studio", search: "Search", blog: "Blog" },
     home: {
       heroTitle: "Good food, any night of the week",
       heroText:
@@ -201,6 +214,18 @@ const dicts: Record<Locale, Dict> = {
       intro: "Recipes you save are kept on this device.",
       empty: "Nothing saved yet. Tap Save on any recipe to keep it here.",
     },
+    search: {
+      title: "Search recipes",
+      intro: "Search by dish, ingredient or cuisine.",
+      placeholder: "Search recipes, e.g. chicken, pasta, curry",
+      button: "Search",
+      results: (n, q) => `${n} ${n === 1 ? "result" : "results"} for “${q}”`,
+      empty: (q) => `No recipes match “${q}”. Try a single ingredient or a shorter word.`,
+      partial: (q) => `No recipe matches all of “${q}”. These match part of it:`,
+      browse: "Or browse a category",
+      loading: "Searching…",
+      error: "Search is not working right now. Please try again.",
+    },
     cooks: { title: "Cooks", intro: "The people writing recipes on Forkmundo.", empty: "No cooks have published recipes yet.", recipesBy: (n) => `Recipes by ${n}`, editor: "Forkmundo editor", since: (y) => `Cooking on Forkmundo since ${y}`, noRecipes: "No recipes here yet. Check back soon." },
     blog: {
       title: "Blog",
@@ -240,7 +265,7 @@ const dicts: Record<Locale, Dict> = {
     tagline: "Recetas de diario de todo el mundo",
     metaDescription:
       "Recetas probadas de todo el mundo para el día a día: cenas rápidas, platos en una sola bandeja, opciones vegetarianas y repostería fácil, con pasos claros.",
-    nav: { recipes: "Recetas", saved: "Guardadas", about: "Nosotros", studio: "Estudio", blog: "Blog" },
+    nav: { recipes: "Recetas", saved: "Guardadas", about: "Nosotros", studio: "Estudio", search: "Buscar", blog: "Blog" },
     home: {
       heroTitle: "Buena comida, cualquier día de la semana",
       heroText:
@@ -306,6 +331,18 @@ const dicts: Record<Locale, Dict> = {
       intro: "Las recetas que guardas se quedan en este dispositivo.",
       empty: "Aún no has guardado nada. Pulsa Guardar en cualquier receta para tenerla aquí.",
     },
+    search: {
+      title: "Buscar recetas",
+      intro: "Busca por plato, ingrediente o tipo de cocina.",
+      placeholder: "Busca recetas, p. ej. pollo, pasta, curry",
+      button: "Buscar",
+      results: (n, q) => `${n} ${n === 1 ? "resultado" : "resultados"} para «${q}»`,
+      empty: (q) => `Ninguna receta coincide con «${q}». Prueba con un solo ingrediente o una palabra más corta.`,
+      partial: (q) => `Ninguna receta coincide con todo «${q}». Estas coinciden en parte:`,
+      browse: "O explora una categoría",
+      loading: "Buscando…",
+      error: "La búsqueda no funciona en este momento. Inténtalo de nuevo.",
+    },
     cooks: { title: "Cocineros", intro: "Las personas que escriben recetas en Forkmundo.", empty: "Todavía ningún cocinero ha publicado recetas.", recipesBy: (n) => `Recetas de ${n}`, editor: "Editor de Forkmundo", since: (y) => `Cocina en Forkmundo desde ${y}`, noRecipes: "Todavía no hay recetas aquí. Vuelve pronto." },
     blog: {
       title: "Blog",
@@ -345,7 +382,7 @@ const dicts: Record<Locale, Dict> = {
     tagline: "Des recettes du quotidien venues du monde entier",
     metaDescription:
       "Des recettes du quotidien testées, venues du monde entier : dîners rapides, plats sur une seule plaque, idées végétariennes et pâtisserie facile, avec des étapes claires.",
-    nav: { recipes: "Recettes", saved: "Favoris", about: "À propos", studio: "Studio", blog: "Blog" },
+    nav: { recipes: "Recettes", saved: "Favoris", about: "À propos", studio: "Studio", search: "Rechercher", blog: "Blog" },
     home: {
       heroTitle: "Bien manger, tous les soirs de la semaine",
       heroText:
@@ -411,6 +448,18 @@ const dicts: Record<Locale, Dict> = {
       intro: "Vos recettes favorites sont conservées sur cet appareil.",
       empty: "Rien pour l’instant. Touchez Enregistrer sur une recette pour la retrouver ici.",
     },
+    search: {
+      title: "Rechercher une recette",
+      intro: "Cherchez par plat, ingrédient ou cuisine.",
+      placeholder: "Rechercher, par ex. poulet, pâtes, curry",
+      button: "Rechercher",
+      results: (n, q) => `${n} ${n === 1 ? "résultat" : "résultats"} pour « ${q} »`,
+      empty: (q) => `Aucune recette ne correspond à « ${q} ». Essayez un seul ingrédient ou un mot plus court.`,
+      partial: (q) => `Aucune recette ne correspond à tout « ${q} ». Celles-ci y correspondent en partie :`,
+      browse: "Ou parcourez une catégorie",
+      loading: "Recherche en cours…",
+      error: "La recherche ne fonctionne pas pour le moment. Veuillez réessayer.",
+    },
     cooks: { title: "Cuisiniers", intro: "Les personnes qui écrivent des recettes sur Forkmundo.", empty: "Aucun cuisinier n’a encore publié de recette.", recipesBy: (n) => `Recettes de ${n}`, editor: "Éditeur Forkmundo", since: (y) => `Cuisine sur Forkmundo depuis ${y}`, noRecipes: "Pas encore de recettes ici. Revenez bientôt." },
     blog: {
       title: "Blog",
@@ -455,7 +504,7 @@ const dicts: Record<Locale, Dict> = {
     tagline: "Alltagsrezepte aus aller Welt",
     metaDescription:
       "Erprobte Alltagsrezepte aus aller Welt: schnelle Abendessen, Gerichte vom Blech, vegetarische Lieblinge und einfaches Backen, mit klaren Schritten.",
-    nav: { recipes: "Rezepte", saved: "Merkliste", about: "Über uns", studio: "Studio", blog: "Blog" },
+    nav: { recipes: "Rezepte", saved: "Merkliste", about: "Über uns", studio: "Studio", search: "Suchen", blog: "Blog" },
     home: {
       heroTitle: "Gutes Essen, an jedem Tag der Woche",
       heroText:
@@ -520,6 +569,18 @@ const dicts: Record<Locale, Dict> = {
       title: "Merkliste",
       intro: "Gemerkte Rezepte werden auf diesem Gerät gespeichert.",
       empty: "Noch nichts gemerkt. Tippe bei einem Rezept auf Merken, um es hier zu speichern.",
+    },
+    search: {
+      title: "Rezepte suchen",
+      intro: "Suche nach Gericht, Zutat oder Küche.",
+      placeholder: "Rezepte suchen, z. B. Hähnchen, Pasta, Curry",
+      button: "Suchen",
+      results: (n, q) => `${n} ${n === 1 ? "Ergebnis" : "Ergebnisse"} für „${q}“`,
+      empty: (q) => `Keine Rezepte zu „${q}“ gefunden. Versuch es mit einer einzelnen Zutat oder einem kürzeren Wort.`,
+      partial: (q) => `Kein Rezept passt zu allem in „${q}“. Diese passen teilweise:`,
+      browse: "Oder nach Kategorie stöbern",
+      loading: "Suche läuft…",
+      error: "Die Suche funktioniert gerade nicht. Bitte versuch es noch einmal.",
     },
     cooks: { title: "Köche", intro: "Die Menschen, die auf Forkmundo Rezepte schreiben.", empty: "Noch hat niemand Rezepte veröffentlicht.", recipesBy: (n) => `Rezepte von ${n}`, editor: "Forkmundo-Redaktion", since: (y) => `Kocht auf Forkmundo seit ${y}`, noRecipes: "Hier gibt es noch keine Rezepte. Schau bald wieder vorbei." },
     blog: {

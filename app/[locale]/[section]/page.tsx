@@ -5,6 +5,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { PostCard } from "@/components/PostCard";
 import { RecipeBrowser } from "@/components/RecipeBrowser";
 import { SavedList } from "@/components/SavedList";
+import { SearchForm } from "@/components/SearchForm";
+import { SearchPage } from "@/components/SearchPage";
 import { Shell } from "@/components/Shell";
 import {
   SITE_NAME,
@@ -53,6 +55,8 @@ function texts(locale: Locale, key: SectionKey) {
       return { title: t.privacy.title, description: t.privacy.body[0] };
     case "cooks":
       return { title: t.cooks.title, description: t.cooks.intro };
+    case "search":
+      return { title: t.search.title, description: t.search.intro };
     case "blog":
       return { title: t.blog.title, description: t.blog.intro };
   }
@@ -73,7 +77,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     alternates: sectionAlternates(r.key),
     title,
     description,
-    indexable: r.key !== "saved" && r.key !== "cooks",
+    indexable: r.key !== "saved" && r.key !== "cooks" && r.key !== "search",
   });
 }
 
@@ -107,6 +111,7 @@ export default async function SectionPage({ params }: { params: Params }) {
           <header className="page-head">
             <h1>{title}</h1>
             <p>{description}</p>
+            <SearchForm locale={locale} />
           </header>
           <RecipeBrowser
             cards={cards}
@@ -114,6 +119,25 @@ export default async function SectionPage({ params }: { params: Params }) {
             allLabel={`${t.recipes.all} (${cards.length})`}
             empty={t.recipes.empty}
           />
+        </div>
+      </Shell>
+    );
+  }
+
+  if (key === "search") {
+    const recipesPath = sectionPath(locale, "recipes");
+    const counts = await getSummaries(locale);
+    const browse = categories
+      .filter((c) => counts.some((s) => s.category === c))
+      .map((c) => ({ href: `${recipesPath}#${c}`, label: t.categories[c] }));
+    return (
+      <Shell locale={locale} alternates={alternates} current="search">
+        <div className="wrap">
+          <header className="page-head">
+            <h1>{title}</h1>
+            <p>{description}</p>
+          </header>
+          <SearchPage locale={locale} browse={browse} />
         </div>
       </Shell>
     );
