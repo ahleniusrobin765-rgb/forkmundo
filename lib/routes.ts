@@ -33,7 +33,7 @@ export function recipeHrefFor(locale: Locale, s: Pick<RecipeSummary, "slug">) {
   return `/${locale}/${sections.recipes[locale]}/${s.slug}`;
 }
 
-export const absolute = (p: string) => `${SITE_URL}${p}`;
+export const absolute = (p: string) => (/^https?:\/\//.test(p) ? p : `${SITE_URL}${p}`);
 
 /** Canonical + hreflang (incl. x-default → English) + Open Graph for one page. */
 export function pageMetadata({

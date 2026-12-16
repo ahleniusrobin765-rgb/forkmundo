@@ -19,6 +19,7 @@ import {
 } from "@/lib/draft";
 import { categories, getDict, languageNames, locales, sections, type Locale } from "@/lib/i18n";
 import type { RecipeLocaleContent, Unit } from "@/lib/recipes";
+import { ImageField } from "./ImageField";
 import { apiPost, refreshSite, useSession, type Profile } from "./useSession";
 
 type Draft = DraftRecipe & { translatedFrom?: string };
@@ -489,6 +490,24 @@ function Editor({
         </section>
 
         <aside>
+          <section className="studio-card">
+            <h2>Photo</h2>
+            {db && (
+              <ImageField
+                db={db}
+                userId={session.user.id}
+                value={draft.image}
+                alt={en.title}
+                onChange={(url) =>
+                  update((d) => {
+                    if (url) d.image = url;
+                    else delete d.image;
+                    return d;
+                  })
+                }
+              />
+            )}
+          </section>
           <section className="studio-card">
             <h2>Languages</h2>
             <p className="muted small">

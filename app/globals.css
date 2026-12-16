@@ -1449,3 +1449,26 @@ p {
     margin-top: 6px;
   }
 }
+
+.image-field img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  background: var(--sand);
+}
+
+.image-field .row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.hero-art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
