@@ -62,7 +62,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="hero-art" aria-hidden="true">
             {heroPicks.map((r) => (
               <Link key={r.id} href={recipeHrefFor(locale, r)} tabIndex={-1}>
-                <RecipeArt id={r.id} hue={r.hue} category={r.category} title={r.title} />
+                {r.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={r.image} alt="" />
+                ) : (
+                  <RecipeArt id={r.id} hue={r.hue} category={r.category} title={r.title} />
+                )}
               </Link>
             ))}
           </div>

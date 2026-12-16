@@ -61,7 +61,7 @@ npm run build      # production build (also type-checks)
 ### Set up Supabase (once)
 
 1. supabase.com → New project (region: Frankfurt / eu-central-1).
-2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run.
+2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos).
 3. Authentication → URL Configuration: Site URL `https://forkmundo.com` (or the Vercel URL while testing), and add
    `https://forkmundo.vercel.app/**` and `http://localhost:3000/**` to Redirect URLs.
 4. Settings → API: copy the Project URL and the anon public key into Vercel as `NEXT_PUBLIC_SUPABASE_URL` and
