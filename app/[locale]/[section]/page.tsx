@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
+import { PostCard } from "@/components/PostCard";
 import { RecipeBrowser } from "@/components/RecipeBrowser";
 import { SavedList } from "@/components/SavedList";
 import { SearchForm } from "@/components/SearchForm";
@@ -19,6 +20,7 @@ import {
   type Locale,
   type SectionKey,
 } from "@/lib/i18n";
+import { blogAlternates, getPosts, postHref, postSummary } from "@/lib/posts";
 import { getCooks, getSummaries } from "@/lib/recipes";
 import { absolute, cardData, pageMetadata, recipeHrefFor, sectionAlternates } from "@/lib/routes";
 
@@ -54,14 +56,21 @@ function texts(locale: Locale, key: SectionKey) {
       return { title: t.cooks.title, description: t.cooks.intro };
     case "search":
       return { title: t.search.title, description: t.search.intro };
+    case "blog":
+      return { title: t.blog.title, description: t.blog.intro };
   }
 }
+
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, section } = await params;
   const r = resolve(locale, section);
   if (!r) return {};
   const { title, description } = texts(r.locale, r.key);
+  if (r.key === "blog") {
+    const hasPosts = (await getPosts(r.locale)).length > 0;
+    return pageMetadata({ locale: r.locale, alternates: await blogAlternates(r.locale), title, description, indexable: hasPosts });
+  }
   return pageMetadata({
     locale: r.locale,
     alternates: sectionAlternates(r.key),
@@ -128,6 +137,63 @@ export default async function SectionPage({ params }: { params: Params }) {
             <p>{description}</p>
           </header>
           <SearchPage locale={locale} browse={browse} />
+        </div>
+      </Shell>
+    );
+  }
+
+  if (key === "blog") {
+    const posts = (await getPosts(locale)).map((p) => postSummary(p, locale));
+    return (
+      <Shell locale={locale} alternates={sectionAlternates("blog")} current="blog">
+        {posts.length ? (
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "Blog",
+              name: `${title} | ${SITE_NAME}`,
+              description,
+              inLanguage: locale,
+              url: absolute(sectionPath(locale, "blog")),
+              blogPost: posts.map((p) => ({
+                "@type": "BlogPosting",
+                headline: p.title,
+                url: absolute(postHref(locale, p.slug)),
+                datePublished: p.published,
+              })),
+            }}
+          />
+        ) : null}
+        <div className="wrap">
+          <header className="page-head">
+            <h1>{title}</h1>
+            <p>{description}</p>
+          </header>
+          {posts.length ? (
+            <div className="grid post-grid">
+              {posts.map((p) => (
+                <PostCard
+                  key={p.id}
+                  post={p}
+                  href={postHref(locale, p.slug)}
+                  dateLabel={t.blog.date(p.published)}
+                  timeLabel={t.blog.readTime(p.minutes)}
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="empty">
+              {t.blog.empty}
+              {locale !== "en" && t.blog.englishLink ? (
+                <>
+                  {" "}
+                  <a href={sectionPath("en", "blog")} hrefLang="en">
+                    {t.blog.englishLink} →
+                  </a>
+                </>
+              ) : null}
+            </p>
+          )}
         </div>
       </Shell>
     );

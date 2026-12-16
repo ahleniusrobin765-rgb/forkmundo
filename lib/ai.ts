@@ -146,3 +146,64 @@ Each language gets its own slug and its own search keywords.`;
   }
   return out;
 }
+
+// ------------------------------------------------------------------ blog posts
+
+const POST_STYLE = `You write blog posts for Forkmundo, an independent everyday-cooking site in English, Spanish, French and German.
+House style:
+- Useful first: kitchen know-how, ingredient guides, techniques, round-ups. Every paragraph should teach or help the reader decide something.
+- Friendly and direct, short paragraphs, no filler, no clickbait. No invented personal stories or claims you cannot know ("my grandmother", "we tested 50 times").
+- Original writing only. Do not copy text from other sites or books.
+- description: one sentence for search results and cards, at most 155 characters.
+- body: Markdown with only these features: "## " and "### " headings (never "# "), paragraphs separated by a blank line, "- " or "1. " lists,
+  "> " quotes, **bold**, *italic*, [link text](https://…) links, and "![alt text](https://…)" image lines.
+  To show one of the site's recipes as a card, put {{recipe:<recipe id>}} on its own line. Use only ids from the list you are given.
+- Do not repeat the title as a heading at the top of the body.
+- Use metric measurements and degrees Celsius.`;
+
+export const englishPostSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  body: z.string().describe("The article in the Markdown subset described in the instructions"),
+});
+export type EnglishPost = z.infer<typeof englishPostSchema>;
+
+const postLocaleVersion = z.object({
+  slug: z.string().describe("URL slug in this language: lowercase a-z, 0-9 and dashes, no accents"),
+  title: z.string(),
+  description: z.string(),
+  body: z.string(),
+});
+export const postTranslationSchema = z.object({ es: postLocaleVersion, fr: postLocaleVersion, de: postLocaleVersion });
+export type PostTranslation = z.infer<typeof postTranslationSchema>;
+
+export type RecipeRef = { id: string; title: string };
+
+const recipeList = (recipes: RecipeRef[]) =>
+  recipes.length
+    ? `Recipes on the site that you may show with {{recipe:<id>}} (id: title):\n${recipes
+        .slice(0, 300)
+        .map((r) => `${r.id}: ${r.title}`)
+        .join("\n")}`
+    : "There are no site recipes to link to yet, so do not use {{recipe:...}}.";
+
+/** Applies a free-text instruction to the English post (or writes a new one from an empty post). */
+export async function editPost(post: EnglishPost, instruction: string, recipes: RecipeRef[]): Promise<EnglishPost> {
+  const isEmpty = !post.title.trim() && !post.body.trim();
+  const user = isEmpty
+    ? `Write a new blog post from this brief:\n\n${instruction}\n\n${recipeList(recipes)}`
+    : `Here is the current English post as JSON:\n\n${JSON.stringify(post, null, 2)}\n\n${recipeList(recipes)}\n\n` +
+      `Apply this change and return the whole updated post. Keep everything the instruction does not ask you to change exactly as it is.\n\nChange: ${instruction}`;
+  return run(englishPostSchema, POST_STYLE, user, "medium");
+}
+
+/** Writes the Spanish, French and German versions of an English post. */
+export async function translatePost(post: EnglishPost): Promise<PostTranslation> {
+  const system = `${POST_STYLE}
+
+You now localise a finished English blog post into Spanish (Spain), French (France) and German (Germany).
+Write each version as a native food writer of that language would, not word for word. Keep the Markdown structure.
+Keep every {{recipe:...}} line, image URL and link URL exactly as it is. Use "du" in German, "tú" in Spanish and "vous" in French.
+Each language gets its own slug.`;
+  return run(postTranslationSchema, system, `English post:\n\n${JSON.stringify(post, null, 2)}`, "low");
+}
