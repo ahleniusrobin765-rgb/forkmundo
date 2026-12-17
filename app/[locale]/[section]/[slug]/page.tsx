@@ -7,7 +7,20 @@ import { PostArt, PostCard } from "@/components/PostCard";
 import { RecipeActions } from "@/components/RecipeActions";
 import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
-import { RecipeInteractive } from "@/components/RecipeInteractive";
+import { DrinkPairings } from "@/components/DrinkPairings";
+import {
+  ChangeWithAiButton,
+  MineBanner,
+  MinePill,
+  RecipeVersionProvider,
+  VersionFacts,
+  VersionIntro,
+  VersionNutrition,
+  VersionTips,
+  VersionTitle,
+  VersionedInteractive,
+} from "@/components/RecipeVersion";
+import { originalVersion, presetsToHide } from "@/lib/adapt";
 import { Shell } from "@/components/Shell";
 import { SITE_NAME, SITE_URL, getDict, isLocale, locales, sectionPath, sections, type Locale } from "@/lib/i18n";
 import {
@@ -18,6 +31,7 @@ import {
   getRecipesByAuthor,
   summarize,
   localizeIngredients,
+  recipeVersionKey,
   relatedRecipes,
   totalMinutes,
   type Recipe,
@@ -385,120 +399,109 @@ export default async function RecipePage({ params }: { params: Params }) {
   const c = recipe.locales[locale]!;
   const related = await relatedRecipes(recipe, locale);
   const recipesPath = sectionPath(locale, "recipes");
+  const versionKey = recipeVersionKey(recipe, locale);
+  // The visitor AI tools need the Anthropic key on the server; without it they are hidden.
+  const aiEnabled = Boolean(process.env.ANTHROPIC_API_KEY);
 
   return (
     <Shell locale={locale} alternates={recipeAlternates(recipe)} current="recipes">
       <JsonLd data={recipeJsonLd(recipe, locale)} />
-      <article className="wrap">
-        <div className="recipe-hero">
-          <div>
-            <ol className="crumbs">
-              <li>
-                <Link href={`/${locale}`}>{t.recipe.breadcrumbHome}</Link>
-              </li>
-              <li>
-                <Link href={recipesPath}>{t.nav.recipes}</Link>
-              </li>
-              <li>
-                <Link href={`${recipesPath}#${recipe.category}`}>{t.categories[recipe.category]}</Link>
-              </li>
-            </ol>
-            <h1>{c.title}</h1>
-            {recipe.author ? (
-              <p className="byline">
-                {t.recipe.by}{" "}
-                <Link href={`${sectionPath(locale, "cooks")}/${recipe.author.username}`}>{recipe.author.displayName}</Link>
-              </p>
-            ) : null}
-            <p className="lead">{c.intro}</p>
-            <dl className="facts">
-              <div>
-                <dt>{t.recipe.prep}</dt>
-                <dd>{t.recipe.minutes(recipe.prepMinutes)}</dd>
-              </div>
-              <div>
-                <dt>{t.recipe.cook}</dt>
-                <dd>{t.recipe.minutes(recipe.cookMinutes)}</dd>
-              </div>
-              <div>
-                <dt>{t.recipe.total}</dt>
-                <dd>{t.recipe.minutes(totalMinutes(recipe))}</dd>
-              </div>
-              <div>
-                <dt>{t.recipe.servings}</dt>
-                <dd>{recipe.servings}</dd>
-              </div>
-            </dl>
-            <RecipeActions
-              id={recipe.id}
-              labels={{ jump: t.recipe.jump, save: t.recipe.save, saved: t.recipe.saved, print: t.recipe.print }}
-            />
+      <RecipeVersionProvider
+        recipeId={recipe.id}
+        locale={locale}
+        versionKey={versionKey}
+        original={originalVersion(recipe, locale)}
+        hiddenPresets={[...presetsToHide(recipe.diets)]}
+        aiEnabled={aiEnabled}
+      >
+        <article className="wrap">
+          <div className="recipe-hero">
+            <div>
+              <ol className="crumbs">
+                <li>
+                  <Link href={`/${locale}`}>{t.recipe.breadcrumbHome}</Link>
+                </li>
+                <li>
+                  <Link href={recipesPath}>{t.nav.recipes}</Link>
+                </li>
+                <li>
+                  <Link href={`${recipesPath}#${recipe.category}`}>{t.categories[recipe.category]}</Link>
+                </li>
+              </ol>
+              <MinePill />
+              <h1>
+                <VersionTitle />
+              </h1>
+              {recipe.author ? (
+                <p className="byline">
+                  {t.recipe.by}{" "}
+                  <Link href={`${sectionPath(locale, "cooks")}/${recipe.author.username}`}>{recipe.author.displayName}</Link>
+                </p>
+              ) : null}
+              <VersionIntro />
+              <VersionFacts
+                labels={{ prep: t.recipe.prep, cook: t.recipe.cook, total: t.recipe.total, servings: t.recipe.servings }}
+              />
+              <RecipeActions
+                id={recipe.id}
+                labels={{ jump: t.recipe.jump, save: t.recipe.save, saved: t.recipe.saved, print: t.recipe.print }}
+              >
+                <ChangeWithAiButton />
+              </RecipeActions>
+            </div>
+            <div className="media">
+              {recipe.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={recipe.image} alt={c.title} />
+              ) : (
+                <RecipeArt id={recipe.id} hue={recipe.hue} category={recipe.category} title={c.title} />
+              )}
+            </div>
           </div>
-          <div className="media">
-            {recipe.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={recipe.image} alt={c.title} />
-            ) : (
-              <RecipeArt id={recipe.id} hue={recipe.hue} category={recipe.category} title={c.title} />
-            )}
-          </div>
-        </div>
 
-        <RecipeInteractive
-          locale={locale}
-          baseServings={recipe.servings}
-          ingredients={localizeIngredients(recipe, locale)}
-          steps={c.steps}
-          stepLabels={c.steps.map((_, i) => t.recipe.step(i + 1))}
-          labels={{
-            servings: t.recipe.servings,
-            ingredients: t.recipe.ingredients,
-            steps: t.recipe.steps,
-            metric: t.recipe.metric,
-            us: t.recipe.us,
-            cookMode: t.recipe.cookMode,
-            cookModeOn: t.recipe.cookModeOn,
-          }}
-        />
-
-        <div className="recipe-body" style={{ marginTop: 0 }}>
-          <div />
-          <div>
-            {c.tips.length ? (
-              <section className="tips">
-                <h2>{t.recipe.tips}</h2>
-                <ul>
-                  {c.tips.map((tip) => (
-                    <li key={tip}>{tip}</li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-            <section className="nutrition">
-              <h2>{t.recipe.nutrition}</h2>
-              <small>{t.recipe.perServing}</small>
-              <dl>
-                <div>
-                  <dt>{t.recipe.kcal}</dt>
-                  <dd>{recipe.nutrition.kcal}</dd>
-                </div>
-                <div>
-                  <dt>{t.recipe.protein}</dt>
-                  <dd>{recipe.nutrition.protein} g</dd>
-                </div>
-                <div>
-                  <dt>{t.recipe.carbs}</dt>
-                  <dd>{recipe.nutrition.carbs} g</dd>
-                </div>
-                <div>
-                  <dt>{t.recipe.fat}</dt>
-                  <dd>{recipe.nutrition.fat} g</dd>
-                </div>
-              </dl>
-            </section>
+          <div id="mine" className="mine-anchor">
+            <MineBanner />
           </div>
-        </div>
-      </article>
+
+          <VersionedInteractive
+            stepLabels={Array.from({ length: 60 }, (_, i) => t.recipe.step(i + 1))}
+            labels={{
+              servings: t.recipe.servings,
+              ingredients: t.recipe.ingredients,
+              steps: t.recipe.steps,
+              metric: t.recipe.metric,
+              us: t.recipe.us,
+              cookMode: t.recipe.cookMode,
+              cookModeOn: t.recipe.cookModeOn,
+            }}
+          />
+
+          <div className="recipe-body" style={{ marginTop: 0 }}>
+            <div />
+            <div>
+              <VersionTips title={t.recipe.tips} />
+              <VersionNutrition
+                labels={{
+                  title: t.recipe.nutrition,
+                  perServing: t.recipe.perServing,
+                  kcal: t.recipe.kcal,
+                  protein: t.recipe.protein,
+                  carbs: t.recipe.carbs,
+                  fat: t.recipe.fat,
+                }}
+              />
+            </div>
+          </div>
+
+          <DrinkPairings
+            recipeId={recipe.id}
+            locale={locale}
+            versionKey={versionKey}
+            stored={c.drinks ?? null}
+            aiEnabled={aiEnabled}
+          />
+        </article>
+      </RecipeVersionProvider>
 
       {related.length ? (
         <section className="section wrap related">

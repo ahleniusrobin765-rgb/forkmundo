@@ -42,7 +42,16 @@
         "No wine? Use the same amount of pasta water and an extra squeeze of lemon.",
         "Frozen shrimp work well. Thaw them in the fridge overnight, or in a bowl of cold water for 15 minutes, then dry them very well so they sear instead of steam.",
         "Add a handful of halved cherry tomatoes with the garlic for colour and sweetness."
-      ]
+      ],
+      "drinks": {
+        "intro": "Butter, garlic and lemon love crisp, citrusy drinks that lift the sauce instead of weighing it down.",
+        "drinks": [
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Vermentino", "style": "Sardinia or Liguria · citrus, herbs, a salty edge", "why": "Bright acidity slices through the butter, and its salty edge suits the shrimp." },
+          { "kind": "sparkling", "alcoholFree": false, "name": "Prosecco", "style": "Italy · brut, light and fruity", "why": "Lively bubbles lift the rich sauce and turn a weeknight pasta into an occasion." },
+          { "kind": "whiteWine", "alcoholFree": true, "name": "Alcohol-free Sauvignon Blanc", "style": "Dealcoholised, crisp and grassy", "why": "Zesty and dry, it keeps the garlic and butter in check, just like the real thing." },
+          { "kind": "soft", "alcoholFree": true, "name": "Lemon and basil spritz", "style": "Lemon juice, basil and sparkling water", "why": "Lemon and herbs echo the sauce and freshen the mouth after the garlic." }
+        ]
+      }
     },
     "es": {
       "slug": "pasta-con-gambas-al-ajillo",
@@ -64,7 +73,16 @@
         "¿Sin vino? Usa la misma cantidad de agua de cocción y un poco más de limón.",
         "Las gambas congeladas funcionan bien. Descongélalas en la nevera la noche anterior o 15 minutos en agua fría, y sécalas muy bien para que se doren en lugar de cocerse.",
         "Añade un puñado de tomates cherry cortados por la mitad junto con el ajo para dar color y dulzor."
-      ]
+      ],
+      "drinks": {
+        "intro": "La mantequilla, el ajo y el limón piden bebidas frescas y cítricas que aligeren la salsa en lugar de cargarla.",
+        "drinks": [
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Vermentino", "style": "Cerdeña o Liguria · cítricos, hierbas, punto salino", "why": "Su acidez viva corta la mantequilla y su toque salino va muy bien con las gambas." },
+          { "kind": "sparkling", "alcoholFree": false, "name": "Prosecco", "style": "Italia · brut, ligero y afrutado", "why": "Sus burbujas alegres aligeran la salsa y convierten una pasta de diario en algo especial." },
+          { "kind": "whiteWine", "alcoholFree": true, "name": "Sauvignon blanc sin alcohol", "style": "Desalcoholizado, fresco y herbáceo", "why": "Seco y vivo, equilibra el ajo y la mantequilla igual que su versión con alcohol." },
+          { "kind": "soft", "alcoholFree": true, "name": "Spritz de limón y albahaca", "style": "Zumo de limón, albahaca y agua con gas", "why": "El limón y la albahaca recuerdan a la salsa y refrescan la boca después del ajo." }
+        ]
+      }
     },
     "fr": {
       "slug": "pates-crevettes-ail-beurre",
@@ -86,7 +104,16 @@
         "Pas de vin ? Utilisez la même quantité d’eau de cuisson et un peu plus de citron.",
         "Les crevettes surgelées conviennent très bien. Décongelez-les la veille au réfrigérateur ou 15 minutes dans de l’eau froide, puis séchez-les soigneusement pour qu’elles saisissent au lieu de bouillir.",
         "Ajoutez une poignée de tomates cerises coupées en deux avec l’ail pour la couleur et une touche sucrée."
-      ]
+      ],
+      "drinks": {
+        "intro": "Beurre, ail et citron aiment les boissons vives et acidulées, qui allègent la sauce au lieu de l’alourdir.",
+        "drinks": [
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Vermentino", "style": "Sardaigne ou Ligurie · agrumes, herbes, note saline", "why": "Sa belle acidité tranche avec le beurre, et sa note saline va bien aux crevettes." },
+          { "kind": "sparkling", "alcoholFree": false, "name": "Prosecco", "style": "Italie · brut, léger et fruité", "why": "Ses bulles légères allègent la sauce et transforment des pâtes du quotidien en petite fête." },
+          { "kind": "whiteWine", "alcoholFree": true, "name": "Sauvignon blanc sans alcool", "style": "Désalcoolisé, vif et herbacé", "why": "Sec et vif, il équilibre l’ail et le beurre comme sa version alcoolisée." },
+          { "kind": "soft", "alcoholFree": true, "name": "Spritz citron-basilic", "style": "Jus de citron, basilic et eau gazeuse", "why": "Citron et basilic rappellent la sauce et rafraîchissent la bouche après l’ail." }
+        ]
+      }
     },
     "de": {
       "slug": "knoblauch-butter-garnelen-pasta",
@@ -108,7 +135,16 @@
         "Kein Wein im Haus? Die gleiche Menge Nudelwasser und etwas mehr Zitronensaft nehmen.",
         "Tiefgekühlte Garnelen funktionieren gut. Über Nacht im Kühlschrank oder 15 Minuten in kaltem Wasser auftauen und sehr gut trocken tupfen, damit sie braten statt kochen.",
         "Für Farbe und Süße eine Handvoll halbierte Kirschtomaten mit dem Knoblauch in die Pfanne geben."
-      ]
+      ],
+      "drinks": {
+        "intro": "Butter, Knoblauch und Zitrone lieben spritzige, zitrusfrische Getränke, die die Soße leichter machen statt schwerer.",
+        "drinks": [
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Vermentino", "style": "Sardinien oder Ligurien · Zitrus, Kräuter, salzige Note", "why": "Die lebendige Säure schneidet durch die Butter, und die salzige Note passt zu den Garnelen." },
+          { "kind": "sparkling", "alcoholFree": false, "name": "Prosecco", "style": "Italien · brut, leicht und fruchtig", "why": "Die muntere Perlage macht die reichhaltige Soße leichter und den Pasta-Abend zum kleinen Fest." },
+          { "kind": "whiteWine", "alcoholFree": true, "name": "Alkoholfreier Sauvignon Blanc", "style": "Entalkoholisiert, frisch und grasig", "why": "Trocken und spritzig hält er Knoblauch und Butter in Schach, genau wie das Original." },
+          { "kind": "soft", "alcoholFree": true, "name": "Zitronen-Basilikum-Spritz", "style": "Zitronensaft, Basilikum und Sprudelwasser", "why": "Zitrone und Basilikum greifen die Soße auf und erfrischen nach dem Knoblauch." }
+        ]
+      }
     }
   }
 }

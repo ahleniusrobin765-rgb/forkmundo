@@ -47,7 +47,16 @@
         "Chicken thighs stay juicier than breast and are hard to overcook.",
         "Vegetarian version: replace the chicken with 2 drained cans of black beans and a sliced courgette. Add the beans for the last 10 minutes only.",
         "Leftovers make a great rice bowl the next day with a spoonful of salsa."
-      ]
+      ],
+      "drinks": {
+        "intro": "Smoky spices, charred peppers and lime call for something cold, crisp and a little zesty.",
+        "drinks": [
+          { "kind": "beer", "alcoholFree": false, "name": "Mexican-style lager", "style": "Light and crisp, with a wedge of lime", "why": "Ice-cold and easy-drinking, it cools the chilli and loves the charred peppers." },
+          { "kind": "cocktail", "alcoholFree": false, "name": "Margarita", "style": "Tequila, lime and orange liqueur, on the rocks", "why": "Lime and a salted rim bring out the fajita spices like a final squeeze of lime." },
+          { "kind": "soft", "alcoholFree": true, "name": "Watermelon agua fresca", "style": "Blended watermelon, lime and water", "why": "Light and gently sweet, it soothes the heat of the chilli." },
+          { "kind": "tea", "alcoholFree": true, "name": "Hibiscus iced tea", "style": "Tart, ruby red, lightly sweetened", "why": "Its cranberry-like tartness cuts through the sour cream and avocado." }
+        ]
+      }
     },
     "es": {
       "slug": "fajitas-de-pollo-al-horno",
@@ -69,7 +78,16 @@
         "Los contramuslos quedan más jugosos que la pechuga y es difícil que se resequen.",
         "Versión vegetariana: cambia el pollo por 2 latas de alubias negras escurridas y un calabacín en tiras. Añade las alubias solo en los últimos 10 minutos.",
         "Lo que sobre queda genial al día siguiente en un bol con arroz y una cucharada de salsa."
-      ]
+      ],
+      "drinks": {
+        "intro": "Las especias ahumadas, el pimiento tostado y la lima piden algo frío, refrescante y con un punto cítrico.",
+        "drinks": [
+          { "kind": "beer", "alcoholFree": false, "name": "Lager estilo mexicano", "style": "Ligera y refrescante, con un gajo de lima", "why": "Bien fría y fácil de beber, calma el picante y le va de maravilla al pimiento tostado." },
+          { "kind": "cocktail", "alcoholFree": false, "name": "Margarita", "style": "Tequila, lima y licor de naranja, con hielo", "why": "La lima y el borde de sal realzan las especias como un último chorrito de lima." },
+          { "kind": "soft", "alcoholFree": true, "name": "Agua fresca de sandía", "style": "Sandía triturada, lima y agua", "why": "Ligera y suavemente dulce, suaviza el picante." },
+          { "kind": "tea", "alcoholFree": true, "name": "Infusión fría de hibisco", "style": "Ácida, rojo rubí, poco endulzada", "why": "Su acidez, parecida a la del arándano rojo, contrasta con la nata agria y el aguacate." }
+        ]
+      }
     },
     "fr": {
       "slug": "fajitas-de-poulet-a-la-plaque",
@@ -91,7 +109,16 @@
         "Les hauts de cuisse restent plus moelleux que le blanc et supportent mieux une cuisson un peu longue.",
         "Version végétarienne : remplacez le poulet par 2 boîtes de haricots noirs égouttés et une courgette en lanières. Ajoutez les haricots seulement pour les 10 dernières minutes.",
         "Les restes font un excellent bol de riz le lendemain, avec une cuillerée de salsa."
-      ]
+      ],
+      "drinks": {
+        "intro": "Épices fumées, poivrons grillés et citron vert appellent une boisson bien fraîche, vive et un brin acidulée.",
+        "drinks": [
+          { "kind": "beer", "alcoholFree": false, "name": "Lager de style mexicain", "style": "Légère et désaltérante, avec un quartier de citron vert", "why": "Bien glacée et facile à boire, elle calme le piment et adore les poivrons grillés." },
+          { "kind": "cocktail", "alcoholFree": false, "name": "Margarita", "style": "Tequila, citron vert et liqueur d’orange, sur glace", "why": "Le citron vert et le bord givré de sel font ressortir les épices, comme un dernier filet de citron vert." },
+          { "kind": "soft", "alcoholFree": true, "name": "Agua fresca à la pastèque", "style": "Pastèque mixée, citron vert et eau", "why": "Légère et doucement sucrée, elle apaise la chaleur du piment." },
+          { "kind": "tea", "alcoholFree": true, "name": "Infusion glacée d’hibiscus", "style": "Acidulée, rouge rubis, légèrement sucrée", "why": "Son acidité proche de la canneberge tranche avec la crème aigre et l’avocat." }
+        ]
+      }
     },
     "de": {
       "slug": "haehnchen-fajitas-vom-blech",
@@ -113,7 +140,16 @@
         "Hähnchenoberschenkel bleiben saftiger als Brust und werden kaum trocken.",
         "Vegetarische Variante: Das Hähnchen durch 2 Dosen abgetropfte schwarze Bohnen und eine Zucchini in Streifen ersetzen. Die Bohnen erst für die letzten 10 Minuten zugeben.",
         "Reste schmecken am nächsten Tag super als Reisbowl mit einem Löffel Salsa."
-      ]
+      ],
+      "drinks": {
+        "intro": "Rauchige Gewürze, angeröstete Paprika und Limette verlangen nach etwas Kaltem, Knackigem und leicht Spritzigem.",
+        "drinks": [
+          { "kind": "beer", "alcoholFree": false, "name": "Lager nach mexikanischer Art", "style": "Leicht und erfrischend, mit einer Limettenspalte", "why": "Eiskalt und süffig kühlt es die Schärfe und passt perfekt zur gerösteten Paprika." },
+          { "kind": "cocktail", "alcoholFree": false, "name": "Margarita", "style": "Tequila, Limette und Orangenlikör, auf Eis", "why": "Limette und Salzrand bringen die Fajita-Gewürze zur Geltung wie ein letzter Spritzer Limette." },
+          { "kind": "soft", "alcoholFree": true, "name": "Wassermelonen-Agua-fresca", "style": "Pürierte Wassermelone, Limette und Wasser", "why": "Leicht und sanft süß mildert sie die Schärfe." },
+          { "kind": "tea", "alcoholFree": true, "name": "Hibiskus-Eistee", "style": "Säuerlich, rubinrot, leicht gesüßt", "why": "Seine an Cranberry erinnernde Säure bildet einen Kontrast zu Schmand und Avocado." }
+        ]
+      }
     }
   }
 }

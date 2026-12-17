@@ -31,13 +31,23 @@ export function RecipeInteractive({
   steps,
   stepLabels,
   labels,
+  changedSteps,
+  changedLabel,
+  panelFooter,
 }: {
   locale: Locale;
   baseServings: number;
-  ingredients: LocalizedIngredient[];
+  /** `changed` marks lines rewritten by the AI in the visitor's own version. */
+  ingredients: (LocalizedIngredient & { changed?: boolean })[];
   steps: string[];
   stepLabels: string[];
   labels: Labels;
+  /** Steps rewritten by the AI in the visitor's own version, by index. */
+  changedSteps?: boolean[];
+  /** Short word shown on changed steps ("changed"). */
+  changedLabel?: string;
+  /** Shown under the ingredient list. */
+  panelFooter?: React.ReactNode;
 }) {
   const [servings, setServings] = useState(baseServings);
   const [system, setSystem] = useState<UnitSystem>("metric");
@@ -64,9 +74,9 @@ export function RecipeInteractive({
   const lines = useMemo(
     () =>
       ingredients.map((ing) => {
-        if (ing.kind === "group") return { kind: "group" as const, name: ing.name };
+        if (ing.kind === "group") return { kind: "group" as const, name: ing.name, changed: Boolean(ing.changed) };
         const f = formatAmount(ing.qty, ing.unit, scale, locale, system);
-        return { kind: "item" as const, ...joinName(f.amount, f.joiner, ing.name, locale) };
+        return { kind: "item" as const, changed: Boolean(ing.changed), ...joinName(f.amount, f.joiner, ing.name, locale) };
       }),
     [ingredients, scale, locale, system],
   );
@@ -148,7 +158,7 @@ export function RecipeInteractive({
                 {line.name}
               </li>
             ) : (
-              <li key={i}>
+              <li key={i} className={line.changed ? "is-changed" : undefined}>
                 <label>
                   <input type="checkbox" checked={checked.has(i)} onChange={() => setChecked((c) => toggle(c, i))} />
                   <span>
@@ -161,6 +171,7 @@ export function RecipeInteractive({
             ),
           )}
         </ul>
+        {panelFooter}
       </aside>
       <section aria-labelledby="steps-title">
         <div className="steps-head">
@@ -176,14 +187,21 @@ export function RecipeInteractive({
               ref={(el) => {
                 stepRefs.current[i] = el;
               }}
-              className={[done.has(i) ? "done" : "", cooking && i === current ? "current" : ""].join(" ").trim() || undefined}
+              className={
+                [done.has(i) ? "done" : "", cooking && i === current ? "current" : "", changedSteps?.[i] ? "is-changed" : ""]
+                  .join(" ")
+                  .trim() || undefined
+              }
             >
               <button
                 type="button"
                 aria-label={stepLabels[i]}
                 onClick={() => (cooking ? go(i) : setDone((d) => toggle(d, i)))}
               >
-                <p>{s}</p>
+                <p>
+                  {changedSteps?.[i] && changedLabel ? <span className="changed-tag">{changedLabel}</span> : null}
+                  {s}
+                </p>
               </button>
             </li>
           ))}

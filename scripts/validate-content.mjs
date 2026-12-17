@@ -1,11 +1,13 @@
 // Checks every recipe file: all four languages present, unique slugs per language,
-// same number of steps in every language, no unknown units, description length for SEO.
+// same number of steps in every language, no unknown units, description length for SEO,
+// and the optional hand-written drink pairings.
 import fs from "node:fs";
 import path from "node:path";
 
 const dir = path.join(process.cwd(), "content", "recipes");
 const locales = ["en", "es", "fr", "de"];
 const units = new Set(["g", "kg", "ml", "l", "tsp", "tbsp", "pc", "clove", "pinch", "can", "bunch", "slice", null]);
+const drinkKinds = new Set(["redWine", "whiteWine", "roseWine", "sparkling", "beer", "cider", "cocktail", "spirit", "soft", "tea", "coffee"]);
 const slugs = Object.fromEntries(locales.map((l) => [l, new Map()]));
 const problems = [];
 
@@ -32,7 +34,25 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".json"))) {
     if (c.description.length > 170) p(`${l} description is ${c.description.length} chars (aim for <= 160)`);
     if (c.tips.length !== r.locales.en.tips.length) p(`${l} tip count differs from en`);
     for (const s of c.steps) if (/\{\{(?!t:\d+\}\}|cm:\d+(x\d+)?\}\})/.test(s)) p(`${l} bad token in step: ${s.slice(0, 50)}`);
+    checkDrinks(c.drinks, r.locales.en?.drinks, l, p);
   }
+}
+
+// Optional hand-written "What to drink with it" (locales.<lang>.drinks). Must match lib/drinks.ts.
+function checkDrinks(d, en, l, p) {
+  if (!d && !en) return;
+  if (!d || !en) return p(`${l} drinks: present in ${d ? l : "en"} only`);
+  if (typeof d.intro !== "string" || !d.intro.trim()) p(`${l} drinks: missing intro`);
+  if (!Array.isArray(d.drinks) || d.drinks.length < 2 || d.drinks.length > 6) return p(`${l} drinks: need 2 to 6 drinks`);
+  if (d.drinks.length !== en.drinks.length) return p(`${l} drinks: ${d.drinks.length} drinks, en has ${en.drinks.length}`);
+  d.drinks.forEach((x, i) => {
+    if (!drinkKinds.has(x.kind)) p(`${l} drinks[${i}]: unknown kind ${x.kind}`);
+    if (typeof x.alcoholFree !== "boolean") p(`${l} drinks[${i}]: alcoholFree must be true or false`);
+    for (const f of ["name", "style", "why"]) if (typeof x[f] !== "string" || !x[f].trim()) p(`${l} drinks[${i}]: missing ${f}`);
+    if (x.name?.length > 80 || x.style?.length > 80 || x.why?.length > 280) p(`${l} drinks[${i}]: text too long`);
+    const e = en.drinks[i];
+    if (x.kind !== e.kind || x.alcoholFree !== e.alcoholFree) p(`${l} drinks[${i}]: kind or alcoholFree differs from en`);
+  });
 }
 
 if (problems.length) {

@@ -186,7 +186,16 @@
         "Overnight oats keep for 3 days in the fridge, so make a few jars at once.",
         "Prefer it warm? Heat it in the microwave for 1–2 minutes, stirring halfway.",
         "Use rolled oats. Instant oats turn mushy and steel-cut oats stay too hard."
-      ]
+      ],
+      "drinks": {
+        "intro": "Creamy oats from the fridge go well with a good coffee, a fragrant tea or a glass of fresh juice.",
+        "drinks": [
+          { "kind": "coffee", "alcoholFree": true, "name": "Flat white", "style": "Espresso with silky steamed milk", "why": "Its roasted notes balance the fruit, and its creaminess matches the oats." },
+          { "kind": "tea", "alcoholFree": true, "name": "Earl Grey", "style": "Black tea with bergamot", "why": "Citrusy bergamot brightens the berry and apple jars in particular." },
+          { "kind": "soft", "alcoholFree": true, "name": "Fresh orange juice", "style": "Freshly squeezed, no added sugar", "why": "A sharp, juicy glass wakes you up and cuts through the creamy yogurt." },
+          { "kind": "tea", "alcoholFree": true, "name": "Matcha latte", "style": "Whisked green tea with milk", "why": "Gentle and grassy, it is a calm start that won’t fight the chocolate or peanut butter." }
+        ]
+      }
     },
     "es": {
       "slug": "avena-remojada-tres-sabores",
@@ -210,7 +219,16 @@
         "Se conservan 3 días en la nevera, así que puedes preparar varios tarros a la vez.",
         "¿Lo prefieres caliente? Calienta 1–2 minutos en el microondas, removiendo a mitad.",
         "Usa copos de avena normales. Los instantáneos quedan blandos y los cortados (steel-cut) demasiado duros."
-      ]
+      ],
+      "drinks": {
+        "intro": "La avena cremosa recién sacada de la nevera va genial con un buen café, un té aromático o un zumo recién exprimido.",
+        "drinks": [
+          { "kind": "coffee", "alcoholFree": true, "name": "Flat white", "style": "Espresso con leche cremosa", "why": "Sus notas tostadas equilibran la fruta y su textura cremosa acompaña a la avena." },
+          { "kind": "tea", "alcoholFree": true, "name": "Earl Grey", "style": "Té negro con bergamota", "why": "La bergamota cítrica da vida sobre todo a los tarros de frutos rojos y de manzana." },
+          { "kind": "soft", "alcoholFree": true, "name": "Zumo de naranja natural", "style": "Recién exprimido, sin azúcar añadido", "why": "Un vaso ácido y jugoso que despierta y contrasta con el yogur cremoso." },
+          { "kind": "tea", "alcoholFree": true, "name": "Matcha latte", "style": "Té verde batido con leche", "why": "Suave y herbáceo, es un comienzo tranquilo que no compite con el chocolate ni la crema de cacahuete." }
+        ]
+      }
     },
     "fr": {
       "slug": "overnight-oats-trois-facons",
@@ -234,7 +252,16 @@
         "Ils se gardent 3 jours au réfrigérateur : préparez plusieurs bocaux d’un coup.",
         "Vous le préférez chaud ? Passez-le 1 à 2 minutes au micro-ondes en remuant à mi-cuisson.",
         "Prenez des flocons d’avoine classiques. Les flocons instantanés deviennent pâteux et l’avoine concassée reste trop dure."
-      ]
+      ],
+      "drinks": {
+        "intro": "Des flocons d’avoine crémeux sortis du frigo se marient bien avec un bon café, un thé parfumé ou un jus pressé.",
+        "drinks": [
+          { "kind": "coffee", "alcoholFree": true, "name": "Flat white", "style": "Espresso et lait finement moussé", "why": "Ses notes torréfiées équilibrent les fruits et son onctuosité accompagne l’avoine." },
+          { "kind": "tea", "alcoholFree": true, "name": "Earl Grey", "style": "Thé noir à la bergamote", "why": "La bergamote acidulée réveille surtout les pots aux fruits rouges et à la pomme." },
+          { "kind": "soft", "alcoholFree": true, "name": "Jus d’orange pressé", "style": "Fraîchement pressé, sans sucre ajouté", "why": "Un verre acidulé et juteux qui réveille et contraste avec le yaourt crémeux." },
+          { "kind": "tea", "alcoholFree": true, "name": "Matcha latte", "style": "Thé vert fouetté avec du lait", "why": "Doux et végétal, il accompagne sans heurt le chocolat et le beurre de cacahuète." }
+        ]
+      }
     },
     "de": {
       "slug": "overnight-oats-drei-varianten",
@@ -258,7 +285,16 @@
         "Overnight Oats halten sich 3 Tage im Kühlschrank, also gleich mehrere Gläser vorbereiten.",
         "Lieber warm? 1–2 Minuten in der Mikrowelle erwärmen, zwischendurch umrühren.",
         "Zarte oder kernige Haferflocken nehmen. Instant-Flocken werden matschig, Hafergrütze bleibt zu hart."
-      ]
+      ],
+      "drinks": {
+        "intro": "Cremiger Hafer aus dem Kühlschrank passt zu einem guten Kaffee, einem duftenden Tee oder frisch gepresstem Saft.",
+        "drinks": [
+          { "kind": "coffee", "alcoholFree": true, "name": "Flat White", "style": "Espresso mit samtigem Milchschaum", "why": "Die Röstaromen gleichen die Frucht aus, und die Cremigkeit passt zum Hafer." },
+          { "kind": "tea", "alcoholFree": true, "name": "Earl Grey", "style": "Schwarztee mit Bergamotte", "why": "Die zitrusfrische Bergamotte belebt vor allem die Gläser mit Beeren und Apfel." },
+          { "kind": "soft", "alcoholFree": true, "name": "Frisch gepresster Orangensaft", "style": "Ohne Zuckerzusatz", "why": "Ein spritziges, saftiges Glas macht wach und bildet einen Kontrast zum cremigen Joghurt." },
+          { "kind": "tea", "alcoholFree": true, "name": "Matcha Latte", "style": "Aufgeschlagener Grüntee mit Milch", "why": "Sanft und grasig, ein ruhiger Start, der sich nicht mit Schokolade und Erdnussbutter beißt." }
+        ]
+      }
     }
   }
 }

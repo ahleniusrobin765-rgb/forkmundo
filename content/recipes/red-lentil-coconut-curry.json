@@ -44,7 +44,16 @@
         "It freezes well for up to 3 months.",
         "Like it hotter? Add a sliced green chilli with the garlic.",
         "For extra richness, stir in a tablespoon of peanut butter at the end."
-      ]
+      ],
+      "drinks": {
+        "intro": "Coconut, ginger and warm spices like aromatic wines with a touch of sweetness, and cool, zesty drinks.",
+        "drinks": [
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Off-dry Riesling", "style": "Germany · low alcohol, a touch of sweetness", "why": "A hint of sweetness and bright acidity calm the spices and lift the coconut." },
+          { "kind": "roseWine", "alcoholFree": false, "name": "Dry rosé", "style": "Provence · red berries, crisp", "why": "Fresh and fruity, it copes with the spices better than most reds." },
+          { "kind": "soft", "alcoholFree": true, "name": "Salty-sweet lime soda", "style": "Fresh lime, sparkling water, sugar and a pinch of salt", "why": "Like a squeeze of lime over the curry, it refreshes and sharpens every spoonful." },
+          { "kind": "tea", "alcoholFree": true, "name": "Lemongrass and ginger iced tea", "style": "Unsweetened, served cold", "why": "Cooling and aromatic, it echoes the ginger and softens the warmth of the spices." }
+        ]
+      }
     },
     "es": {
       "slug": "curry-de-lentejas-rojas-con-coco",
@@ -65,7 +74,16 @@
         "Se congela bien hasta 3 meses.",
         "¿Te gusta más picante? Añade una guindilla verde en rodajas junto con el ajo.",
         "Para un toque más untuoso, incorpora una cucharada de crema de cacahuete al final."
-      ]
+      ],
+      "drinks": {
+        "intro": "El coco, el jengibre y las especias piden vinos aromáticos con un toque dulce y bebidas frescas y cítricas.",
+        "drinks": [
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Riesling semiseco", "style": "Alemania · poco alcohol, un punto dulce", "why": "Su toque dulce y su acidez viva calman las especias y realzan el coco." },
+          { "kind": "roseWine", "alcoholFree": false, "name": "Rosado seco", "style": "Provenza · frutos rojos, fresco", "why": "Fresco y afrutado, se entiende con las especias mejor que la mayoría de los tintos." },
+          { "kind": "soft", "alcoholFree": true, "name": "Refresco de lima dulce y salado", "style": "Lima fresca, agua con gas, azúcar y una pizca de sal", "why": "Como un chorrito de lima sobre el curry, refresca y aviva cada cucharada." },
+          { "kind": "tea", "alcoholFree": true, "name": "Té frío de limoncillo y jengibre", "style": "Sin azúcar, servido frío", "why": "Refrescante y aromático, recuerda al jengibre y suaviza el calor de las especias." }
+        ]
+      }
     },
     "fr": {
       "slug": "curry-de-lentilles-corail-au-lait-de-coco",
@@ -86,7 +104,16 @@
         "Il se congèle très bien jusqu’à 3 mois.",
         "Vous l’aimez plus relevé ? Ajoutez un piment vert émincé avec l’ail.",
         "Pour plus de gourmandise, ajoutez une cuillère à soupe de beurre de cacahuète à la fin."
-      ]
+      ],
+      "drinks": {
+        "intro": "Coco, gingembre et épices douces aiment les vins aromatiques un peu tendres et les boissons fraîches et acidulées.",
+        "drinks": [
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Riesling demi-sec", "style": "Allemagne · peu alcoolisé, légèrement sucré", "why": "Sa pointe de sucre et sa belle acidité apaisent les épices et subliment le coco." },
+          { "kind": "roseWine", "alcoholFree": false, "name": "Rosé sec", "style": "Provence · fruits rouges, vif", "why": "Frais et fruité, il s’entend mieux avec les épices que la plupart des rouges." },
+          { "kind": "soft", "alcoholFree": true, "name": "Soda citron vert sucré-salé", "style": "Citron vert frais, eau gazeuse, sucre et une pincée de sel", "why": "Comme un filet de citron vert sur le curry, il rafraîchit et réveille chaque cuillerée." },
+          { "kind": "tea", "alcoholFree": true, "name": "Thé glacé citronnelle-gingembre", "style": "Non sucré, servi frais", "why": "Rafraîchissant et parfumé, il rappelle le gingembre et adoucit la chaleur des épices." }
+        ]
+      }
     },
     "de": {
       "slug": "rote-linsen-curry-mit-kokosmilch",
@@ -107,7 +134,16 @@
         "Es lässt sich bis zu 3 Monate einfrieren.",
         "Lieber schärfer? Eine grüne Chili in Ringen mit dem Knoblauch zugeben.",
         "Für mehr Cremigkeit am Ende einen Esslöffel Erdnussbutter unterrühren."
-      ]
+      ],
+      "drinks": {
+        "intro": "Kokos, Ingwer und warme Gewürze mögen aromatische Weine mit etwas Restsüße und kühle, spritzige Getränke.",
+        "drinks": [
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Feinherber Riesling", "style": "Deutschland · wenig Alkohol, etwas Restsüße", "why": "Die feine Süße und lebendige Säure beruhigen die Gewürze und heben die Kokosnote." },
+          { "kind": "roseWine", "alcoholFree": false, "name": "Trockener Rosé", "style": "Provence · rote Beeren, frisch", "why": "Frisch und fruchtig kommt er mit den Gewürzen besser klar als die meisten Rotweine." },
+          { "kind": "soft", "alcoholFree": true, "name": "Süß-salzige Limettenlimo", "style": "Frische Limette, Sprudelwasser, Zucker und eine Prise Salz", "why": "Wie ein Spritzer Limette über dem Curry erfrischt sie und macht jeden Löffel lebendiger." },
+          { "kind": "tea", "alcoholFree": true, "name": "Zitronengras-Ingwer-Eistee", "style": "Ungesüßt, kalt serviert", "why": "Kühl und aromatisch greift er den Ingwer auf und mildert die Wärme der Gewürze." }
+        ]
+      }
     }
   }
 }

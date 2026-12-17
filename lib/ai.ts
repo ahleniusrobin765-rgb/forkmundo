@@ -96,7 +96,8 @@ function anthropic(): Anthropic {
 
 export class AiError extends Error {}
 
-async function run<T>(schema: z.ZodType<T>, system: string, user: string, effort: "low" | "medium"): Promise<T> {
+/** One structured-output call to Claude. Throws AiError with a message that can be shown to the user. */
+export async function run<T>(schema: z.ZodType<T>, system: string, user: string, effort: "low" | "medium"): Promise<T> {
   const response = await anthropic().beta.messages.parse({
     model: AI_MODEL,
     max_tokens: 16000,

@@ -51,7 +51,16 @@
         "Put the steak in the freezer for 20 minutes before slicing: it is much easier to cut thinly.",
         "For gluten-free, use tamari and a gluten-free oyster sauce.",
         "For a vegetarian version, use firm tofu and a mushroom-based 'oyster' sauce."
-      ]
+      ],
+      "drinks": {
+        "intro": "Soy, ginger and seared beef go best with juicy fruit and freshness, not heavy oak or tannin.",
+        "drinks": [
+          { "kind": "redWine", "alcoholFree": false, "name": "Garnacha", "style": "Spain · ripe berries, soft tannins", "why": "Its ripe red fruit stands up to the savoury sauce without clashing with the ginger." },
+          { "kind": "beer", "alcoholFree": false, "name": "Crisp rice lager", "style": "Light, very dry, ice-cold", "why": "Clean bubbles rinse away the salty, glossy sauce and keep each bite bright." },
+          { "kind": "tea", "alcoholFree": true, "name": "Jasmine tea", "style": "Hot or iced, lightly floral", "why": "Its floral lift softens the saltiness of the soy and oyster sauce." },
+          { "kind": "soft", "alcoholFree": true, "name": "Ginger-lime soda", "style": "Fresh ginger, lime and sparkling water", "why": "It picks up the ginger in the stir-fry and adds a sharp, cooling zing." }
+        ]
+      }
     },
     "es": {
       "slug": "ternera-con-brocoli-salteada",
@@ -73,7 +82,16 @@
         "Mete el filete 20 minutos en el congelador antes de cortarlo: así es mucho más fácil hacer tiras finas.",
         "Para una versión sin gluten, usa tamari y salsa de ostras sin gluten.",
         "Para una versión vegetariana, usa tofu firme y salsa vegetariana de setas en lugar de la de ostras."
-      ]
+      ],
+      "drinks": {
+        "intro": "La soja, el jengibre y la ternera dorada piden fruta jugosa y frescura, no roble ni taninos marcados.",
+        "drinks": [
+          { "kind": "redWine", "alcoholFree": false, "name": "Garnacha", "style": "Fruta madura, taninos suaves", "why": "Su fruta roja madura aguanta la salsa sabrosa sin chocar con el jengibre." },
+          { "kind": "beer", "alcoholFree": false, "name": "Lager de arroz bien seca", "style": "Ligera, muy seca y muy fría", "why": "Sus burbujas limpias arrastran la salsa salada y brillante y refrescan cada bocado." },
+          { "kind": "tea", "alcoholFree": true, "name": "Té de jazmín", "style": "Caliente o frío, ligeramente floral", "why": "Su toque floral suaviza lo salado de la soja y la salsa de ostras." },
+          { "kind": "soft", "alcoholFree": true, "name": "Refresco de jengibre y lima", "style": "Jengibre fresco, lima y agua con gas", "why": "Recoge el jengibre del salteado y aporta un punto vivo y refrescante." }
+        ]
+      }
     },
     "fr": {
       "slug": "boeuf-saute-au-brocoli",
@@ -95,7 +113,16 @@
         "Placez le steak 20 minutes au congélateur avant de le trancher : il est bien plus facile à couper finement.",
         "Pour une version sans gluten, utilisez du tamari et une sauce d’huître sans gluten.",
         "Pour une version végétarienne, prenez du tofu ferme et une sauce végétarienne aux champignons à la place de la sauce d’huître."
-      ]
+      ],
+      "drinks": {
+        "intro": "Soja, gingembre et bœuf saisi s’accordent avec du fruit et de la fraîcheur, pas avec un vin boisé ou tannique.",
+        "drinks": [
+          { "kind": "redWine", "alcoholFree": false, "name": "Grenache", "style": "Espagne ou sud de la France · fruits mûrs, tanins souples", "why": "Son fruit rouge bien mûr tient tête à la sauce sans heurter le gingembre." },
+          { "kind": "beer", "alcoholFree": false, "name": "Lager de riz bien sèche", "style": "Légère, très sèche, servie glacée", "why": "Ses bulles nettes rincent la sauce salée et nappante et gardent chaque bouchée vive." },
+          { "kind": "tea", "alcoholFree": true, "name": "Thé au jasmin", "style": "Chaud ou glacé, délicatement floral", "why": "Sa note florale adoucit le salé de la sauce soja et de la sauce d’huître." },
+          { "kind": "soft", "alcoholFree": true, "name": "Soda gingembre-citron vert", "style": "Gingembre frais, citron vert et eau gazeuse", "why": "Il reprend le gingembre du sauté et apporte une touche vive et rafraîchissante." }
+        ]
+      }
     },
     "de": {
       "slug": "rindfleisch-mit-brokkoli-aus-dem-wok",
@@ -117,7 +144,16 @@
         "Das Steak vor dem Schneiden 20 Minuten ins Gefrierfach legen: So lässt es sich viel leichter dünn schneiden.",
         "Für eine glutenfreie Variante Tamari und glutenfreie Austernsoße verwenden.",
         "Vegetarisch: festen Tofu und eine vegetarische Pilz-Austernsoße nehmen."
-      ]
+      ],
+      "drinks": {
+        "intro": "Soja, Ingwer und scharf angebratenes Rind mögen saftige Frucht und Frische statt Holz und kräftiger Tannine.",
+        "drinks": [
+          { "kind": "redWine", "alcoholFree": false, "name": "Garnacha", "style": "Spanien · reife Beeren, weiche Tannine", "why": "Ihre reife rote Frucht hält der würzigen Soße stand, ohne sich mit dem Ingwer zu beißen." },
+          { "kind": "beer", "alcoholFree": false, "name": "Knackiges Reis-Lager", "style": "Leicht, sehr trocken, eiskalt", "why": "Die feine Kohlensäure spült die salzige, glänzende Soße weg und hält jeden Bissen frisch." },
+          { "kind": "tea", "alcoholFree": true, "name": "Jasmintee", "style": "Heiß oder auf Eis, zart blumig", "why": "Seine blumige Note mildert das Salzige von Soja- und Austernsoße." },
+          { "kind": "soft", "alcoholFree": true, "name": "Ingwer-Limetten-Limo", "style": "Frischer Ingwer, Limette und Sprudelwasser", "why": "Sie greift den Ingwer aus dem Wok auf und bringt einen spritzigen, kühlen Kick." }
+        ]
+      }
     }
   }
 }

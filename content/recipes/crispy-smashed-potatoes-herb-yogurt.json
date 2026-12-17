@@ -123,7 +123,16 @@
         "Boil the potatoes up to 2 days ahead and keep them in the fridge. Cold potatoes smash more neatly.",
         "Scatter grated parmesan over the potatoes for the last 5 minutes.",
         "For a vegan version, use a plant-based yogurt."
-      ]
+      ],
+      "drinks": {
+        "intro": "Crunchy, salty potatoes and a cool herby dip call for bubbles and crisp, refreshing drinks.",
+        "drinks": [
+          { "kind": "sparkling", "alcoholFree": false, "name": "Cava", "style": "Spain · brut, fine bubbles", "why": "Bubbles and acidity cut through the crisp, golden edges like nothing else." },
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Grüner Veltliner", "style": "Austria · fresh, with a hint of white pepper", "why": "Its herbal, peppery note matches the herbs in the yogurt dip." },
+          { "kind": "sparkling", "alcoholFree": true, "name": "Alcohol-free sparkling wine", "style": "Dry and well chilled", "why": "The same palate-cleansing fizz as cava, without the alcohol." },
+          { "kind": "soft", "alcoholFree": true, "name": "Cloudy lemonade", "style": "Homemade, not too sweet", "why": "Tangy lemon freshens the mouth after each crunchy, salty bite." }
+        ]
+      }
     },
     "es": {
       "slug": "patatas-aplastadas-crujientes-con-yogur-de-hierbas",
@@ -149,7 +158,16 @@
         "Puedes cocer las patatas hasta 2 días antes y guardarlas en la nevera. Frías se aplastan mejor.",
         "Espolvorea parmesano rallado en los últimos 5 minutos.",
         "Para una versión vegana, usa yogur vegetal."
-      ]
+      ],
+      "drinks": {
+        "intro": "Unas patatas crujientes y saladas con una salsa fresca de hierbas piden burbujas y bebidas frescas y vivas.",
+        "drinks": [
+          { "kind": "sparkling", "alcoholFree": false, "name": "Cava", "style": "Brut, burbuja fina", "why": "Las burbujas y la acidez limpian como nada los bordes dorados y crujientes." },
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Grüner Veltliner", "style": "Austria · fresco, con un toque de pimienta blanca", "why": "Su nota herbácea y especiada encaja con las hierbas de la salsa de yogur." },
+          { "kind": "sparkling", "alcoholFree": true, "name": "Espumoso sin alcohol", "style": "Seco y bien frío", "why": "La misma burbuja que limpia el paladar, pero sin alcohol." },
+          { "kind": "soft", "alcoholFree": true, "name": "Limonada casera", "style": "Turbia y poco dulce", "why": "El limón ácido refresca la boca después de cada bocado crujiente y salado." }
+        ]
+      }
     },
     "fr": {
       "slug": "pommes-de-terre-ecrasees-croustillantes-yaourt-herbes",
@@ -175,7 +193,16 @@
         "Faites cuire les pommes de terre jusqu’à 2 jours à l’avance et gardez-les au réfrigérateur. Froides, elles s’écrasent plus proprement.",
         "Parsemez de parmesan râpé pendant les 5 dernières minutes.",
         "Pour une version végane, utilisez un yaourt végétal."
-      ]
+      ],
+      "drinks": {
+        "intro": "Des pommes de terre croustillantes et salées avec une sauce fraîche aux herbes appellent des bulles et des boissons vives.",
+        "drinks": [
+          { "kind": "sparkling", "alcoholFree": false, "name": "Cava", "style": "Espagne · brut, bulles fines", "why": "Les bulles et l’acidité répondent aux bords dorés et croustillants comme rien d’autre." },
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Grüner Veltliner", "style": "Autriche · frais, pointe de poivre blanc", "why": "Sa note herbacée et poivrée s’accorde avec les herbes de la sauce au yaourt." },
+          { "kind": "sparkling", "alcoholFree": true, "name": "Vin effervescent sans alcool", "style": "Sec, servi bien frais", "why": "Les mêmes bulles qui nettoient le palais, sans l’alcool." },
+          { "kind": "soft", "alcoholFree": true, "name": "Citronnade maison", "style": "Trouble et peu sucrée", "why": "Le citron acidulé rafraîchit la bouche après chaque bouchée croustillante et salée." }
+        ]
+      }
     },
     "de": {
       "slug": "knusprige-quetschkartoffeln-mit-kraeuterjoghurt",
@@ -201,7 +228,16 @@
         "Die Kartoffeln bis zu 2 Tage vorher kochen und im Kühlschrank aufbewahren. Kalt lassen sie sich sauberer zerdrücken.",
         "In den letzten 5 Minuten geriebenen Parmesan darüberstreuen.",
         "Für eine vegane Variante Pflanzenjoghurt verwenden."
-      ]
+      ],
+      "drinks": {
+        "intro": "Knusprige, salzige Kartoffeln und ein kühler Kräuterdip verlangen nach Perlen und frischen, spritzigen Getränken.",
+        "drinks": [
+          { "kind": "sparkling", "alcoholFree": false, "name": "Cava", "style": "Spanien · brut, feine Perlage", "why": "Kohlensäure und Säure schneiden durch die knusprigen, goldenen Ränder wie nichts anderes." },
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Grüner Veltliner", "style": "Österreich · frisch, mit einem Hauch weißem Pfeffer", "why": "Seine kräutrige, pfeffrige Note passt zu den Kräutern im Joghurtdip." },
+          { "kind": "sparkling", "alcoholFree": true, "name": "Alkoholfreier Sekt", "style": "Trocken und gut gekühlt", "why": "Dieselbe erfrischende Perlage wie Cava, nur ohne Alkohol." },
+          { "kind": "soft", "alcoholFree": true, "name": "Naturtrübe Zitronenlimonade", "style": "Selbst gemacht, nicht zu süß", "why": "Die säuerliche Zitrone erfrischt nach jedem knusprigen, salzigen Bissen." }
+        ]
+      }
     }
   }
 }

@@ -38,7 +38,16 @@
         "Thick fillets need a few minutes more, thin tail pieces a few minutes less.",
         "Trout works the same way. Cod or other white fish needs only 10–12 minutes.",
         "Not a fan of dill? Use parsley and a tablespoon of chopped capers instead."
-      ]
+      ],
+      "drinks": {
+        "intro": "Lemon, dill and rich salmon want something fresh and bright that won’t bury the fish.",
+        "drinks": [
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Albariño", "style": "Rías Baixas, Spain · citrusy, a little salty", "why": "Its lemony, sea-breeze freshness mirrors the sauce and cuts through the oily fish." },
+          { "kind": "redWine", "alcoholFree": false, "name": "Pinot Noir, lightly chilled", "style": "Light-bodied, soft tannins", "why": "Salmon is one of the few fish that loves red wine, as long as it is light and served cool." },
+          { "kind": "soft", "alcoholFree": true, "name": "Elderflower spritz", "style": "Elderflower cordial topped with sparkling water", "why": "Gentle floral sweetness balances the sharp lemon and the salty butter." },
+          { "kind": "tea", "alcoholFree": true, "name": "Iced green tea", "style": "Unsweetened, brewed and chilled", "why": "A light, grassy bitterness refreshes the palate between buttery bites." }
+        ]
+      }
     },
     "es": {
       "slug": "salmon-al-horno-con-patatas-al-limon-y-eneldo",
@@ -58,7 +67,16 @@
         "Los lomos gruesos necesitan unos minutos más; las piezas finas de la cola, unos minutos menos.",
         "La trucha funciona igual. El bacalao u otro pescado blanco solo necesita 10–12 minutos.",
         "¿No te gusta el eneldo? Usa perejil y una cucharada de alcaparras picadas."
-      ]
+      ],
+      "drinks": {
+        "intro": "El limón, el eneldo y un salmón jugoso piden algo fresco y vivo que no tape el pescado.",
+        "drinks": [
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Albariño", "style": "Rías Baixas · cítrico y con un punto salino", "why": "Su frescura cítrica y marina acompaña a la salsa y equilibra la grasa del salmón." },
+          { "kind": "redWine", "alcoholFree": false, "name": "Pinot noir, un poco fresco", "style": "Ligero, de taninos suaves", "why": "El salmón es de los pocos pescados que se llevan bien con el tinto, siempre que sea ligero y se sirva fresco." },
+          { "kind": "soft", "alcoholFree": true, "name": "Spritz de flor de saúco", "style": "Sirope de flor de saúco con agua con gas", "why": "Su dulzor floral suaviza la acidez del limón y la mantequilla salada." },
+          { "kind": "tea", "alcoholFree": true, "name": "Té verde frío", "style": "Sin azúcar, infusionado y enfriado", "why": "Su ligero amargor herbáceo limpia el paladar entre bocado y bocado." }
+        ]
+      }
     },
     "fr": {
       "slug": "saumon-au-four-pommes-de-terre-citron-aneth",
@@ -78,7 +96,16 @@
         "Les pavés épais demandent quelques minutes de plus, les morceaux fins de la queue quelques minutes de moins.",
         "La truite se prépare de la même façon. Le cabillaud ou un autre poisson blanc ne demande que 10 à 12 minutes.",
         "Vous n’aimez pas l’aneth ? Remplacez-le par du persil et une cuillère à soupe de câpres hachées."
-      ]
+      ],
+      "drinks": {
+        "intro": "Citron, aneth et saumon fondant appellent un verre frais et vif qui ne couvre pas le poisson.",
+        "drinks": [
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Albariño", "style": "Rías Baixas, Espagne · agrumes, note saline", "why": "Sa fraîcheur citronnée et iodée fait écho à la sauce et allège le saumon." },
+          { "kind": "redWine", "alcoholFree": false, "name": "Pinot noir légèrement rafraîchi", "style": "Léger, tanins souples", "why": "Le saumon est l’un des rares poissons qui aiment le rouge, à condition qu’il soit léger et servi frais." },
+          { "kind": "soft", "alcoholFree": true, "name": "Spritz à la fleur de sureau", "style": "Sirop de fleur de sureau allongé d’eau gazeuse", "why": "Sa douceur florale équilibre le citron acidulé et le beurre salé." },
+          { "kind": "tea", "alcoholFree": true, "name": "Thé vert glacé", "style": "Non sucré, infusé puis refroidi", "why": "Sa légère amertume végétale rafraîchit le palais entre deux bouchées." }
+        ]
+      }
     },
     "de": {
       "slug": "ofenlachs-mit-zitronen-dill-kartoffeln",
@@ -98,7 +125,16 @@
         "Dicke Filets brauchen ein paar Minuten länger, dünne Schwanzstücke ein paar Minuten weniger.",
         "Forelle funktioniert genauso. Kabeljau oder anderer Weißfisch braucht nur 10–12 Minuten.",
         "Kein Dill-Fan? Stattdessen Petersilie und einen Esslöffel gehackte Kapern nehmen."
-      ]
+      ],
+      "drinks": {
+        "intro": "Zitrone, Dill und saftiger Lachs brauchen etwas Frisches und Lebendiges, das den Fisch nicht überdeckt.",
+        "drinks": [
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Albariño", "style": "Rías Baixas, Spanien · zitrusfrisch, leicht salzig", "why": "Seine zitronige, meeresfrische Art greift die Soße auf und nimmt dem Lachs die Schwere." },
+          { "kind": "redWine", "alcoholFree": false, "name": "Pinot Noir, leicht gekühlt", "style": "Leicht, mit sanften Tanninen", "why": "Lachs ist einer der wenigen Fische, die Rotwein mögen, solange er leicht ist und kühl auf den Tisch kommt." },
+          { "kind": "soft", "alcoholFree": true, "name": "Holunderblüten-Spritz", "style": "Holunderblütensirup mit Sprudelwasser", "why": "Die blumige Süße gleicht die säuerliche Zitrone und die salzige Butter aus." },
+          { "kind": "tea", "alcoholFree": true, "name": "Eisgekühlter Grüntee", "style": "Ungesüßt, aufgebrüht und kalt gestellt", "why": "Seine feine, grasige Bitterkeit erfrischt zwischen den buttrigen Bissen." }
+        ]
+      }
     }
   }
 }

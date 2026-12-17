@@ -39,7 +39,8 @@ npm run build      # production build (also type-checks)
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL (Settings → API). Turns on accounts, profiles and the studio |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon/public key (Settings → API). Safe in the browser; row level security protects the data |
-| `ANTHROPIC_API_KEY` | Server only, never `NEXT_PUBLIC_`. Turns on "Edit with AI" and "Translate with AI" in the studio |
+| `ANTHROPIC_API_KEY` | Server only, never `NEXT_PUBLIC_`. Turns on "Edit with AI" and "Translate with AI" in the studio, "Change with AI" on recipe pages and AI drink pairings |
+| `AI_QUOTA_SALT` | Optional secret mixed into the daily hash of a visitor's network address for the AI limits. Any random string |
 | `NEXT_PUBLIC_SITE_URL` | Absolute site URL for canonical/hreflang/sitemap. Default `https://forkmundo.com` |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | Set to `true` only on the production domain. Without it every page is `noindex` and robots.txt blocks crawlers |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Set to `forkmundo.com` to load cookie-free Plausible analytics |
@@ -73,7 +74,7 @@ Spanish, French and German show once complete ("Translate with AI" writes them).
 ### Set up Supabase (once)
 
 1. supabase.com → New project (region: Frankfurt / eu-central-1).
-2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos), `0003_profile_media_links.sql` (profile picture, banner and links) and `0004_blog_posts.sql` (blog posts).
+2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos), `0003_profile_media_links.sql` (profile picture, banner and links), `0004_blog_posts.sql` (blog posts) and `0005_ai_quota.sql` (daily AI limits for visitors).
 3. Authentication → URL Configuration: Site URL `https://forkmundo.com` (or the Vercel URL while testing), and add
    `https://forkmundo.vercel.app/**` and `http://localhost:3000/**` to Redirect URLs.
 4. Settings → API: copy the Project URL and the anon public key into Vercel as `NEXT_PUBLIC_SUPABASE_URL` and
@@ -88,6 +89,24 @@ Spanish, French and German show once complete ("Translate with AI" writes them).
 Supabase's built-in email sender only sends a few emails per hour. Before opening sign-ups to the public, add an SMTP
 provider (e.g. Resend) under Authentication → Emails → SMTP settings.
 
+## AI on recipe pages (every visitor)
+
+- **Change with AI** ("Cambiar con IA", "Modifier avec l'IA", "Mit KI anpassen"): a visitor picks quick changes (vegetarian, vegan,
+  gluten-free, dairy-free, spicier, milder, for kids, lighter, more protein, quicker, fewer dishes), marks ingredients to swap or leave
+  out and/or writes a wish. `POST /api/recipe-ai` loads the recipe on the server and asks Claude (`claude-opus-5-5`, effort `medium`)
+  for a full new version in the page's language. The result is saved **only in the visitor's browser** (local storage, per recipe and
+  language) and shown in place of the original, with changed ingredients and steps marked, an "Original / Your version" switch,
+  "Change again" and "Delete my version". The original page, its JSON-LD and SEO never change.
+- **What to drink with it**: four drinks per recipe, at least two without alcohol, with an "All / Alcohol-free" switch.
+  House recipes use the hand-written `drinks` in their JSON (see below). Other recipes get AI pairings from
+  `GET /api/drinks?id&locale&v` (effort `low`), cached in Vercel's Data Cache per recipe, language and recipe version and on the CDN,
+  so each recipe costs one AI call per language until it changes. Loaded only when the reader scrolls near the section.
+- **Limits**: 25 recipe changes per visitor per day and 4 per minute; drink pairings 30 per minute per visitor and 600 new per day per
+  server instance. A visitor is a daily salted SHA-256 of the network address, never the address itself. Counting uses the
+  `ai_quota_take` function from `supabase/migrations/0005_ai_quota.sql` (rows older than 2 days are removed); until that migration
+  is run, counting falls back to memory per server instance. Also set a monthly spend limit in the Anthropic Console.
+- Without `ANTHROPIC_API_KEY` the AI button is hidden and house recipes still show their hand-written drinks.
+
 ## Adding a house recipe
 
 1. Copy an existing file in `content/recipes/` and rename it to `<id>.json` (the `id` field must match).
@@ -96,7 +115,11 @@ provider (e.g. Resend) under Authentication → Emails → SMTP settings.
 4. In steps, write oven temperatures as `{{t:200}}` (°C) and pan sizes as `{{cm:23}}` or `{{cm:23x13}}`.
 5. Keep `description` under ~155 characters (meta description).
 6. Optional `image`: a path under `public/` (e.g. `/images/recipes/<id>.webp`, 1600×1200). Until then a drawn placeholder is shown.
-7. Run `npm run validate`.
+7. Optional `drinks` per language: `{ "intro": "…", "drinks": [{ "kind", "alcoholFree", "name", "style", "why" }] }`, 4 drinks with at
+   least 2 alcohol-free (breakfast and bakes mostly alcohol-free). `kind` is one of `redWine`, `whiteWine`, `roseWine`, `sparkling`, `beer`,
+   `cider`, `cocktail`, `spirit`, `soft`, `tea`, `coffee` and must be the same in every language. Generic drinks only (grape, style, region),
+   never brands or prices. `style` must not repeat the kind, which is shown as a label. Without it, the AI writes the pairing.
+8. Run `npm run validate`.
 
 ## Deploy (Vercel)
 
