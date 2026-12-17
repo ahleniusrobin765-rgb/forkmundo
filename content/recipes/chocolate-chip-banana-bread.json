@@ -124,7 +124,16 @@
         "Freeze overripe bananas in their skins. Thaw, then squeeze them straight into the bowl.",
         "Swap the chocolate for the same weight of chopped walnuts or pecans.",
         "Keep the loaf wrapped at room temperature for up to 3 days, or freeze it in slices."
-      ]
+      ],
+      "drinks": {
+        "intro": "Banana, brown sugar and dark chocolate are best with a hot drink, or a small glass of something sweet after dinner.",
+        "drinks": [
+          { "kind": "coffee", "alcoholFree": true, "name": "Filter coffee", "style": "Medium roast, no sugar needed", "why": "Its gentle bitterness balances the sweet banana and makes the chocolate taste darker." },
+          { "kind": "tea", "alcoholFree": true, "name": "Chai latte", "style": "Spiced black tea with steamed milk", "why": "Cinnamon and cardamom in the chai pick up the cinnamon in the loaf." },
+          { "kind": "tea", "alcoholFree": true, "name": "Rooibos", "style": "South African, caffeine-free", "why": "Its honey and caramel notes echo the brown sugar, perfect with an afternoon slice." },
+          { "kind": "redWine", "alcoholFree": false, "name": "Tawny port", "style": "Fortified, Portugal · nuts and caramel", "why": "After dinner with a warm slice, its toffee notes are a treat with chocolate and banana." }
+        ]
+      }
     },
     "es": {
       "slug": "pan-de-platano-con-pepitas-de-chocolate",
@@ -151,7 +160,16 @@
         "Congela los plátanos demasiado maduros con piel. Descongélalos y exprímelos directamente en el bol.",
         "Cambia el chocolate por el mismo peso de nueces o pacanas picadas.",
         "Se conserva envuelto a temperatura ambiente hasta 3 días, o congelado en rebanadas."
-      ]
+      ],
+      "drinks": {
+        "intro": "El plátano, el azúcar moreno y el chocolate negro van de maravilla con algo caliente, o con una copita dulce después de cenar.",
+        "drinks": [
+          { "kind": "coffee", "alcoholFree": true, "name": "Café de filtro", "style": "Tueste medio, sin azúcar", "why": "Su amargor suave equilibra el dulzor del plátano y realza el chocolate." },
+          { "kind": "tea", "alcoholFree": true, "name": "Chai latte", "style": "Té negro especiado con leche espumada", "why": "La canela y el cardamomo del chai recogen la canela del bizcocho." },
+          { "kind": "tea", "alcoholFree": true, "name": "Rooibos", "style": "Sudafricano, sin teína", "why": "Sus notas de miel y caramelo recuerdan al azúcar moreno; ideal para la merienda." },
+          { "kind": "redWine", "alcoholFree": false, "name": "Oporto tawny", "style": "Vino fortificado de Portugal · frutos secos y caramelo", "why": "Después de cenar, con una porción templada, sus notas de toffee son un capricho junto al chocolate y el plátano." }
+        ]
+      }
     },
     "fr": {
       "slug": "banana-bread-aux-pepites-de-chocolat",
@@ -178,7 +196,16 @@
         "Congelez les bananes trop mûres avec leur peau. Une fois décongelées, pressez-les directement dans le saladier.",
         "Remplacez le chocolat par le même poids de noix ou de noix de pécan concassées.",
         "Il se garde emballé 3 jours à température ambiante, ou au congélateur en tranches."
-      ]
+      ],
+      "drinks": {
+        "intro": "Banane, cassonade et chocolat noir se marient avec une boisson chaude, ou un petit verre de vin doux après le dîner.",
+        "drinks": [
+          { "kind": "coffee", "alcoholFree": true, "name": "Café filtre", "style": "Torréfaction moyenne, sans sucre", "why": "Sa douce amertume équilibre la banane sucrée et fait ressortir le chocolat." },
+          { "kind": "tea", "alcoholFree": true, "name": "Chai latte", "style": "Thé noir épicé et lait mousseux", "why": "La cannelle et la cardamome du chai rappellent la cannelle du cake." },
+          { "kind": "tea", "alcoholFree": true, "name": "Rooibos", "style": "Sud-africain, sans théine", "why": "Ses notes de miel et de caramel font écho à la cassonade, parfait pour le goûter." },
+          { "kind": "redWine", "alcoholFree": false, "name": "Porto tawny", "style": "Vin muté du Portugal · fruits secs et caramel", "why": "Après le dîner, avec une tranche tiède, ses notes de caramel subliment chocolat et banane." }
+        ]
+      }
     },
     "de": {
       "slug": "bananenbrot-mit-schokostueckchen",
@@ -205,7 +232,16 @@
         "Überreife Bananen mit Schale einfrieren. Nach dem Auftauen direkt in die Schüssel drücken.",
         "Statt Schokolade die gleiche Menge gehackte Walnüsse oder Pekannüsse nehmen.",
         "Eingewickelt hält es sich bei Raumtemperatur bis zu 3 Tage, in Scheiben auch gut im Gefrierfach."
-      ]
+      ],
+      "drinks": {
+        "intro": "Banane, brauner Zucker und dunkle Schokolade passen am besten zu etwas Heißem oder abends zu einem kleinen Glas Süßwein.",
+        "drinks": [
+          { "kind": "coffee", "alcoholFree": true, "name": "Filterkaffee", "style": "Mittlere Röstung, ohne Zucker", "why": "Seine sanfte Bitterkeit gleicht die süße Banane aus und lässt die Schokolade dunkler schmecken." },
+          { "kind": "tea", "alcoholFree": true, "name": "Chai Latte", "style": "Gewürzter Schwarztee mit aufgeschäumter Milch", "why": "Zimt und Kardamom im Chai greifen den Zimt im Kuchen auf." },
+          { "kind": "tea", "alcoholFree": true, "name": "Rooibos", "style": "Aus Südafrika, koffeinfrei", "why": "Seine Honig- und Karamellnoten passen zum braunen Zucker, ideal für eine Scheibe am Nachmittag." },
+          { "kind": "redWine", "alcoholFree": false, "name": "Tawny Port", "style": "Gespriteter Wein aus Portugal · Nüsse und Karamell", "why": "Nach dem Abendessen zu einer warmen Scheibe sind seine Toffeenoten ein Genuss mit Schokolade und Banane." }
+        ]
+      }
     }
   }
 }

@@ -40,7 +40,16 @@
         "Shelf-stable gnocchi crisp up best. Fresh chilled gnocchi also work: pat them dry first.",
         "Add a drained can of chickpeas with the tomatoes for extra protein.",
         "Swap the mozzarella for a few spoonfuls of pesto stirred through at the end."
-      ]
+      ],
+      "drinks": {
+        "intro": "Roasted tomatoes, herbs and melted mozzarella suit Italian wines and fresh, slightly bitter drinks.",
+        "drinks": [
+          { "kind": "redWine", "alcoholFree": false, "name": "Sangiovese", "style": "Tuscany · cherry, bright acidity", "why": "Its acidity matches the roasted cherry tomatoes and cuts through the melted cheese." },
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Soave", "style": "Veneto · light, with a hint of almond", "why": "Gentle and fresh, it lets the basil and sweet roasted vegetables shine." },
+          { "kind": "soft", "alcoholFree": true, "name": "Bitter orange soda", "style": "Italian-style, not too sweet", "why": "A bittersweet edge cleans the palate after crisp gnocchi and cheese." },
+          { "kind": "soft", "alcoholFree": true, "name": "Rosemary lemonade", "style": "Lemon, a sprig of rosemary, sparkling water", "why": "Rosemary picks up the herbs on the vegetables, and the lemon keeps it all light." }
+        ]
+      }
     },
     "es": {
       "slug": "noquis-al-horno-con-verduras-asadas",
@@ -60,7 +69,16 @@
         "Los ñoquis envasados de despensa son los que mejor se tuestan. Los frescos refrigerados también sirven: sécalos bien antes.",
         "Añade una lata de garbanzos escurridos junto con los tomates para sumar proteína.",
         "Cambia la mozzarella por unas cucharadas de pesto mezcladas al final."
-      ]
+      ],
+      "drinks": {
+        "intro": "El tomate asado, las hierbas y la mozzarella fundida van bien con vinos italianos y bebidas frescas con un punto amargo.",
+        "drinks": [
+          { "kind": "redWine", "alcoholFree": false, "name": "Sangiovese", "style": "Toscana · cereza, acidez viva", "why": "Su acidez acompaña a los tomates cherry asados y aligera el queso fundido." },
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Soave", "style": "Véneto · ligero, con un toque de almendra", "why": "Suave y fresco, deja brillar la albahaca y el dulzor de las verduras asadas." },
+          { "kind": "soft", "alcoholFree": true, "name": "Refresco de naranja amarga", "style": "Al estilo italiano, poco dulce", "why": "Su punto amargo limpia el paladar después de los ñoquis crujientes y el queso." },
+          { "kind": "soft", "alcoholFree": true, "name": "Limonada de romero", "style": "Limón, una ramita de romero y agua con gas", "why": "El romero recoge las hierbas de las verduras y el limón lo mantiene todo ligero." }
+        ]
+      }
     },
     "fr": {
       "slug": "gnocchis-rotis-aux-legumes",
@@ -80,7 +98,16 @@
         "Les gnocchis sous vide du rayon épicerie sont ceux qui croustillent le mieux. Les gnocchis frais conviennent aussi : séchez-les bien avant.",
         "Ajoutez une boîte de pois chiches égouttés avec les tomates pour plus de protéines.",
         "Remplacez la mozzarella par quelques cuillerées de pesto mélangées à la fin."
-      ]
+      ],
+      "drinks": {
+        "intro": "Tomates rôties, herbes et mozzarella fondue appellent des vins italiens et des boissons fraîches légèrement amères.",
+        "drinks": [
+          { "kind": "redWine", "alcoholFree": false, "name": "Sangiovese", "style": "Toscane · cerise, belle acidité", "why": "Son acidité répond aux tomates cerises rôties et allège le fromage fondu." },
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Soave", "style": "Vénétie · léger, note d’amande", "why": "Doux et frais, il laisse s’exprimer le basilic et les légumes rôtis." },
+          { "kind": "soft", "alcoholFree": true, "name": "Soda à l’orange amère", "style": "À l’italienne, peu sucré", "why": "Son amertume nettoie le palais après les gnocchis croustillants et le fromage." },
+          { "kind": "soft", "alcoholFree": true, "name": "Limonade au romarin", "style": "Citron, un brin de romarin, eau gazeuse", "why": "Le romarin rappelle les herbes des légumes, le citron garde l’ensemble léger." }
+        ]
+      }
     },
     "de": {
       "slug": "gnocchi-vom-blech-mit-ofengemuese",
@@ -100,7 +127,16 @@
         "Vakuumverpackte Gnocchi werden am knusprigsten. Frische Gnocchi aus dem Kühlregal gehen auch: vorher gut trocken tupfen.",
         "Für mehr Eiweiß eine Dose abgetropfte Kichererbsen mit den Tomaten zugeben.",
         "Statt Mozzarella am Ende ein paar Löffel Pesto unterheben."
-      ]
+      ],
+      "drinks": {
+        "intro": "Geröstete Tomaten, Kräuter und geschmolzener Mozzarella passen zu italienischen Weinen und frischen, leicht bitteren Getränken.",
+        "drinks": [
+          { "kind": "redWine", "alcoholFree": false, "name": "Sangiovese", "style": "Toskana · Kirsche, lebendige Säure", "why": "Seine Säure passt zu den gerösteten Kirschtomaten und nimmt dem geschmolzenen Käse die Schwere." },
+          { "kind": "whiteWine", "alcoholFree": false, "name": "Soave", "style": "Venetien · leicht, mit einem Hauch Mandel", "why": "Sanft und frisch lässt er Basilikum und süßes Ofengemüse glänzen." },
+          { "kind": "soft", "alcoholFree": true, "name": "Bittere Orangenlimonade", "style": "Nach italienischer Art, nicht zu süß", "why": "Die bittersüße Note erfrischt den Gaumen nach knusprigen Gnocchi und Käse." },
+          { "kind": "soft", "alcoholFree": true, "name": "Rosmarin-Limonade", "style": "Zitrone, ein Zweig Rosmarin, Sprudelwasser", "why": "Rosmarin greift die Kräuter am Gemüse auf, die Zitrone hält alles leicht." }
+        ]
+      }
     }
   }
 }

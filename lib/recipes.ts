@@ -1,7 +1,9 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { cache as reactCache } from "react";
 import { toRecipe, type DraftRecipe } from "./draft";
+import type { DrinkPairing } from "./drinks";
 import { categories, locales, type Category, type Locale } from "./i18n";
 import { readImage, readLinks, type ProfileLink } from "./profile";
 import { publicSupabase } from "./supabase";
@@ -37,6 +39,8 @@ export type RecipeLocaleContent = {
   /** Steps may contain {{t:200}} (oven temp °C) and {{cm:23}} (pan size) tokens. */
   steps: string[];
   tips: string[];
+  /** Optional hand-written drink pairings. Without them the recipe page asks the AI (see lib/drinks.ts). */
+  drinks?: DrinkPairing;
 };
 
 export type Recipe = {
@@ -187,6 +191,21 @@ export async function getAllRecipes(): Promise<Recipe[]> {
 
 export async function getRecipeBySlug(locale: Locale, slug: string): Promise<Recipe | undefined> {
   return (await loadAll()).find((r) => r.locales[locale]?.slug === slug);
+}
+
+/** Any published recipe by its id, listed or not (cooks' unlisted recipes have pages too). */
+export async function getAnyRecipeById(id: string): Promise<Recipe | undefined> {
+  return (await loadAll()).find((r) => r.id === id);
+}
+
+/**
+ * A short fingerprint of one language of a recipe. It changes whenever the text or ingredients change,
+ * so anything cached for the recipe (AI drink pairings, a visitor's own AI version) is redone.
+ */
+export function recipeVersionKey(r: Recipe, locale: Locale): string {
+  const c = r.locales[locale];
+  const data = JSON.stringify([r.id, r.servings, r.ingredients, c?.title, c?.steps]);
+  return createHash("sha256").update(data).digest("hex").slice(0, 12);
 }
 
 /** A listed recipe by its id (the English slug), e.g. for recipe cards inside blog posts. */

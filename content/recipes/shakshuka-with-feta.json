@@ -44,7 +44,16 @@
         "Prefer firm yolks? Cook for 2–3 minutes longer.",
         "Stir a handful of spinach into the sauce just before adding the eggs.",
         "Make the sauce up to 3 days ahead and keep it in the fridge. Reheat it in the pan, then add the eggs."
-      ]
+      ],
+      "drinks": {
+        "intro": "Shakshuka is brunch food, so think strong coffee, fresh mint tea or a tart spritz, and a mimosa at the weekend.",
+        "drinks": [
+          { "kind": "coffee", "alcoholFree": true, "name": "Cardamom coffee", "style": "Strong coffee brewed with crushed cardamom", "why": "Cardamom suits the cumin and paprika and gives the coffee a warm, spiced edge." },
+          { "kind": "tea", "alcoholFree": true, "name": "Fresh mint tea", "style": "Fresh leaves, hot water, a little sugar if you like", "why": "Cool mint freshens the palate after rich egg yolk and salty feta." },
+          { "kind": "soft", "alcoholFree": true, "name": "Pomegranate spritz", "style": "Pomegranate juice and sparkling water", "why": "Tart pomegranate cuts through the egg and feta and suits the sweet peppers." },
+          { "kind": "cocktail", "alcoholFree": false, "name": "Mimosa", "style": "Sparkling wine and fresh orange juice", "why": "The classic brunch glass: orange and bubbles brighten the rich, spiced sauce." }
+        ]
+      }
     },
     "es": {
       "slug": "shakshuka-con-feta",
@@ -65,7 +74,16 @@
         "¿Prefieres las yemas duras? Cocina 2–3 minutos más.",
         "Añade un puñado de espinacas a la salsa justo antes de poner los huevos.",
         "Puedes preparar la salsa hasta con 3 días de antelación y guardarla en la nevera. Caliéntala en la sartén y añade los huevos."
-      ]
+      ],
+      "drinks": {
+        "intro": "La shakshuka es plato de brunch: piensa en un café intenso, un té de menta fresca o un spritz ácido, y una mimosa si es fin de semana.",
+        "drinks": [
+          { "kind": "coffee", "alcoholFree": true, "name": "Café con cardamomo", "style": "Café intenso preparado con cardamomo machacado", "why": "El cardamomo combina con el comino y el pimentón y da al café un toque cálido y especiado." },
+          { "kind": "tea", "alcoholFree": true, "name": "Té de menta fresca", "style": "Hojas frescas, agua caliente y un poco de azúcar si te gusta", "why": "La menta refresca el paladar después de la yema y el feta salado." },
+          { "kind": "soft", "alcoholFree": true, "name": "Spritz de granada", "style": "Zumo de granada y agua con gas", "why": "La granada ácida contrasta con el huevo y el feta y va bien con el pimiento dulce." },
+          { "kind": "cocktail", "alcoholFree": false, "name": "Mimosa", "style": "Espumoso y zumo de naranja natural", "why": "La copa clásica del brunch: la naranja y las burbujas alegran la salsa especiada." }
+        ]
+      }
     },
     "fr": {
       "slug": "chakchouka-a-la-feta",
@@ -86,7 +104,16 @@
         "Vous préférez les jaunes cuits ? Prolongez la cuisson de 2 à 3 minutes.",
         "Ajoutez une poignée d’épinards dans la sauce juste avant les œufs.",
         "Préparez la sauce jusqu’à 3 jours à l’avance et gardez-la au réfrigérateur. Réchauffez-la dans la poêle, puis ajoutez les œufs."
-      ]
+      ],
+      "drinks": {
+        "intro": "La shakshuka est un plat de brunch : pensez café corsé, thé à la menthe fraîche ou spritz acidulé, et un mimosa le week-end.",
+        "drinks": [
+          { "kind": "coffee", "alcoholFree": true, "name": "Café à la cardamome", "style": "Café corsé infusé avec de la cardamome concassée", "why": "La cardamome s’accorde avec le cumin et le paprika et donne au café une note chaude et épicée." },
+          { "kind": "tea", "alcoholFree": true, "name": "Thé à la menthe fraîche", "style": "Feuilles fraîches, eau chaude, un peu de sucre si vous aimez", "why": "La menthe rafraîchit le palais après le jaune d’œuf et la feta salée." },
+          { "kind": "soft", "alcoholFree": true, "name": "Spritz à la grenade", "style": "Jus de grenade et eau gazeuse", "why": "La grenade acidulée tranche avec l’œuf et la feta et va bien avec les poivrons doux." },
+          { "kind": "cocktail", "alcoholFree": false, "name": "Mimosa", "style": "Vin effervescent et jus d’orange pressé", "why": "Le verre classique du brunch : orange et bulles égaient la sauce riche et épicée." }
+        ]
+      }
     },
     "de": {
       "slug": "shakshuka-mit-feta",
@@ -107,7 +134,16 @@
         "Lieber festes Eigelb? 2–3 Minuten länger garen.",
         "Kurz vor den Eiern eine Handvoll Spinat in die Soße rühren.",
         "Die Soße lässt sich bis zu 3 Tage vorher kochen und im Kühlschrank aufbewahren. In der Pfanne erwärmen, dann die Eier zugeben."
-      ]
+      ],
+      "drinks": {
+        "intro": "Shakshuka ist ein Brunch-Gericht: Denk an starken Kaffee, frischen Minztee oder einen säuerlichen Spritz, am Wochenende auch an einen Mimosa.",
+        "drinks": [
+          { "kind": "coffee", "alcoholFree": true, "name": "Kardamom-Kaffee", "style": "Starker Kaffee, mit zerstoßenem Kardamom aufgebrüht", "why": "Kardamom passt zu Kreuzkümmel und Paprika und gibt dem Kaffee eine warme, würzige Note." },
+          { "kind": "tea", "alcoholFree": true, "name": "Frischer Minztee", "style": "Frische Blätter, heißes Wasser, nach Wunsch etwas Zucker", "why": "Die kühle Minze erfrischt nach cremigem Eigelb und salzigem Feta." },
+          { "kind": "soft", "alcoholFree": true, "name": "Granatapfel-Spritz", "style": "Granatapfelsaft und Sprudelwasser", "why": "Der säuerliche Granatapfel bildet einen Kontrast zu Ei und Feta und passt zur süßen Paprika." },
+          { "kind": "cocktail", "alcoholFree": false, "name": "Mimosa", "style": "Schaumwein und frisch gepresster Orangensaft", "why": "Der Brunch-Klassiker: Orange und Perlage machen die würzige Soße frischer." }
+        ]
+      }
     }
   }
 }

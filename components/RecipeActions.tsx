@@ -16,9 +16,12 @@ export function readSaved(): string[] {
 export function RecipeActions({
   id,
   labels,
+  children,
 }: {
   id: string;
   labels: { jump: string; save: string; saved: string; print: string };
+  /** Extra buttons at the end of the row. */
+  children?: React.ReactNode;
 }) {
   const [saved, setSaved] = useState(false);
 
@@ -44,6 +47,7 @@ export function RecipeActions({
       <button type="button" className="btn ghost" onClick={() => window.print()}>
         {labels.print}
       </button>
+      {children}
     </div>
   );
 }
