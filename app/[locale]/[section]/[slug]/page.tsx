@@ -8,6 +8,7 @@ import { RecipeActions } from "@/components/RecipeActions";
 import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
 import { DrinkPairings } from "@/components/DrinkPairings";
+import { getSavedPairing } from "@/lib/drink-store";
 import {
   ChangeWithAiButton,
   MineBanner,
@@ -402,6 +403,8 @@ export default async function RecipePage({ params }: { params: Params }) {
   const versionKey = recipeVersionKey(recipe, locale);
   // The visitor AI tools need the Anthropic key on the server; without it they are hidden.
   const aiEnabled = Boolean(process.env.ANTHROPIC_API_KEY);
+  // Drinks an earlier visitor already got from the AI are shown straight away, without asking it again.
+  const savedDrinks = c.drinks ? null : await getSavedPairing(recipe.id, locale, versionKey);
 
   return (
     <Shell locale={locale} alternates={recipeAlternates(recipe)} current="recipes">
@@ -497,7 +500,8 @@ export default async function RecipePage({ params }: { params: Params }) {
             recipeId={recipe.id}
             locale={locale}
             versionKey={versionKey}
-            stored={c.drinks ?? null}
+            stored={c.drinks ?? savedDrinks}
+            storedByAi={!c.drinks && Boolean(savedDrinks)}
             aiEnabled={aiEnabled}
           />
         </article>
