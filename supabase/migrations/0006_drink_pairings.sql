@@ -16,7 +16,7 @@ create table if not exists public.drink_pairings (
 -- Anyone may read pairings (they are shown on public pages). Only the site's server writes them, with the
 -- service role key (SUPABASE_SERVICE_ROLE_KEY), which bypasses row level security; there is no write policy.
 alter table public.drink_pairings enable row level security;
-revoke insert, update, delete on public.drink_pairings from anon, authenticated;
+revoke all on public.drink_pairings from anon, authenticated;
 grant select on public.drink_pairings to anon, authenticated;
 drop policy if exists "drink pairings are public" on public.drink_pairings;
 create policy "drink pairings are public" on public.drink_pairings for select using (true);
