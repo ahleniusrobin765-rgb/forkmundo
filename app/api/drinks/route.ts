@@ -1,7 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { unstable_cache } from "next/cache";
+import { revalidateTag, unstable_cache } from "next/cache";
 import { NextResponse } from "next/server";
 import { AiError } from "@/lib/ai";
+import { drinkTag, getSavedPairing, savePairing } from "@/lib/drink-store";
 import type { DrinkPairing } from "@/lib/drinks";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { suggestDrinks } from "@/lib/kitchen-ai";
@@ -10,8 +11,9 @@ import { getAnyRecipeById, recipeVersionKey } from "@/lib/recipes";
 
 /**
  * Drink pairings for recipes without hand-written ones: GET /api/drinks?id=<recipe id>&locale=<lang>&v=<version>.
- * Written by the AI once per recipe, language and version, then kept in the Next.js data cache (it survives
- * deploys on Vercel) and in the CDN. Only real recipes can be asked for, so the number of AI calls is
+ * Written by the AI once per recipe, language and version, then saved in Supabase (table drink_pairings, see
+ * lib/drink-store.ts) so every later visitor gets the same pairing, already in the page's HTML. Also kept in
+ * the Next.js data cache and the CDN. Only real recipes can be asked for, so the number of AI calls is
  * bounded by the number of recipes. Answers { pairing } or { error: code }.
  */
 export const runtime = "nodejs";
@@ -59,9 +61,17 @@ export async function GET(req: Request) {
   const version = recipeVersionKey(recipe, locale);
   const key = `${id}|${locale}|${version}`;
   try {
+    const saved = await getSavedPairing(id, locale, version);
+    if (saved) return NextResponse.json({ pairing: saved, ai: true }, { headers: cacheHeaders });
     let pending = inFlight.get(key);
     if (!pending) {
-      pending = cachedPairing(id, locale, version).finally(() => inFlight.delete(key));
+      pending = cachedPairing(id, locale, version)
+        .then(async (pairing) => {
+          // Keep it for the next visitor and let the recipe page pick it up.
+          if (await savePairing(id, locale, version, pairing)) revalidateTag(drinkTag(id));
+          return pairing;
+        })
+        .finally(() => inFlight.delete(key));
       inFlight.set(key, pending);
     }
     const pairing = await pending;

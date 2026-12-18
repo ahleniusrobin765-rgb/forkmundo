@@ -3,8 +3,8 @@
 /**
  * "What to drink with it": four drinks that suit the dish, at least two of them without alcohol.
  * Hand-written pairings (house recipes) are rendered on the server. For other recipes the pairings
- * are fetched from /api/drinks when the section comes near the screen; the AI writes them once per
- * recipe and language and the site keeps them.
+ * are written by the AI once per recipe and language and saved; later visitors get the saved ones in the
+ * page itself. Only when none is saved yet are they fetched from /api/drinks as the section nears the screen.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { readPairing, type DrinkPairing } from "@/lib/drinks";
@@ -26,17 +26,20 @@ export function DrinkPairings({
   locale,
   versionKey,
   stored,
+  storedByAi = false,
   aiEnabled,
 }: {
   recipeId: string;
   locale: Locale;
   versionKey: string;
   stored: DrinkPairing | null;
+  /** True when `stored` was written by the AI for an earlier visitor (shows the AI note). */
+  storedByAi?: boolean;
   aiEnabled: boolean;
 }) {
   const t = kitchenDict(locale).drinks;
   const [state, setState] = useState<State>(
-    stored ? { kind: "ready", pairing: stored, ai: false } : aiEnabled ? { kind: "idle" } : { kind: "off" },
+    stored ? { kind: "ready", pairing: stored, ai: storedByAi } : aiEnabled ? { kind: "idle" } : { kind: "off" },
   );
   const [zeroOnly, setZeroOnly] = useState(false);
   const section = useRef<HTMLElement>(null);
