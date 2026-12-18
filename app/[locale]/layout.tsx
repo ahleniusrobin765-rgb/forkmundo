@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE_NAME, SITE_URL, getDict, htmlLang, isLocale, locales } from "@/lib/i18n";
 import "../globals.css";
 
@@ -47,6 +48,7 @@ export default async function LocaleLayout({
     <html lang={htmlLang[locale]}>
       <body>
         {children}
+        <Analytics />
         {plausibleDomain ? (
           <Script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js" strategy="afterInteractive" />
         ) : null}
