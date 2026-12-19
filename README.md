@@ -104,7 +104,7 @@ provider (e.g. Resend) under Authentication → Emails → SMTP settings.
   (`drink_pairings`, from `supabase/migrations/0006_drink_pairings.sql`, written only with `SUPABASE_SERVICE_ROLE_KEY`) per recipe,
   language and recipe version, and every later visitor gets it straight in the page, with no waiting and no new AI call. A changed
   recipe gets a new pairing. Without the migration or the key, pairings are kept in Vercel's Data Cache and the CDN only.
-- **Limits**: 25 recipe changes per visitor per day and 4 per minute; drink pairings 30 per minute per visitor and 600 new per day per
+- **Limits**: recipe changes per day: 3 per network address when not logged in, 5 per account when logged in (editors unlimited), and 4 per minute; drink pairings 30 per minute per visitor and 600 new per day per
   server instance. A visitor is a daily salted SHA-256 of the network address, never the address itself. Counting uses the
   `ai_quota_take` function from `supabase/migrations/0005_ai_quota.sql` (rows older than 2 days are removed); until that migration
   is run, counting falls back to memory per server instance. Also set a monthly spend limit in the Anthropic Console.

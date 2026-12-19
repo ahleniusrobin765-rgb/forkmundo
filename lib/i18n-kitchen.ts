@@ -32,7 +32,9 @@ export type KitchenDict = {
   cancel: string;
   declinedTitle: string;
   tryAgain: string;
-  errors: { limit: string; busy: string; failed: string; unavailable: string; network: string };
+  /** Link shown with errors.limitGuest. */
+  logIn: string;
+  errors: { limit: string; limitGuest: string; busy: string; failed: string; unavailable: string; network: string };
   mineBadge: string;
   original: string;
   mine: string;
@@ -101,8 +103,10 @@ const en: KitchenDict = {
   cancel: "Cancel",
   declinedTitle: "That change didn’t work",
   tryAgain: "Try something else",
+  logIn: "Log in",
   errors: {
     limit: "You’ve used today’s AI changes. Come back tomorrow for more.",
+    limitGuest: "You’ve used your 3 free AI changes for today. Log in to get 5 a day.",
     busy: "The AI kitchen is very busy right now. Please try again in a minute.",
     failed: "Something went wrong while rewriting the recipe. Please try again.",
     unavailable: "AI changes aren’t available right now.",
@@ -188,8 +192,10 @@ const es: KitchenDict = {
   cancel: "Cancelar",
   declinedTitle: "Ese cambio no ha funcionado",
   tryAgain: "Probar otra cosa",
+  logIn: "Iniciar sesión",
   errors: {
     limit: "Ya has usado los cambios con IA de hoy. Vuelve mañana para hacer más.",
+    limitGuest: "Ya has usado tus 3 cambios con IA gratis de hoy. Inicia sesión para tener 5 al día.",
     busy: "La cocina de la IA está muy ocupada ahora mismo. Inténtalo de nuevo en un minuto.",
     failed: "Algo ha fallado al reescribir la receta. Inténtalo de nuevo.",
     unavailable: "Los cambios con IA no están disponibles ahora mismo.",
@@ -276,8 +282,10 @@ const fr: KitchenDict = {
   cancel: "Annuler",
   declinedTitle: "Cette modification n’a pas pu être faite",
   tryAgain: "Essayer autre chose",
+  logIn: "Se connecter",
   errors: {
     limit: "Vous avez utilisé toutes vos modifications par IA du jour. Revenez demain.",
+    limitGuest: "Vous avez utilisé vos 3 modifications par IA gratuites du jour. Connectez-vous pour en avoir 5 par jour.",
     busy: "La cuisine de l’IA est très occupée en ce moment. Réessayez dans une minute.",
     failed: "Un problème est survenu pendant la réécriture. Veuillez réessayer.",
     unavailable: "Les modifications par IA ne sont pas disponibles pour le moment.",
@@ -363,8 +371,10 @@ const de: KitchenDict = {
   cancel: "Abbrechen",
   declinedTitle: "Diese Änderung hat nicht geklappt",
   tryAgain: "Etwas anderes versuchen",
+  logIn: "Anmelden",
   errors: {
     limit: "Du hast deine KI-Änderungen für heute aufgebraucht. Morgen geht es weiter.",
+    limitGuest: "Du hast deine 3 kostenlosen KI-Änderungen für heute genutzt. Melde dich an, dann bekommst du 5 pro Tag.",
     busy: "Die KI-Küche ist gerade sehr beschäftigt. Versuch es in einer Minute noch einmal.",
     failed: "Beim Umschreiben ist etwas schiefgegangen. Bitte versuch es noch einmal.",
     unavailable: "KI-Änderungen sind gerade nicht verfügbar.",
