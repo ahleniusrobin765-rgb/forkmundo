@@ -15,6 +15,7 @@ import { kitchenDict, type KitchenDict } from "@/lib/i18n-kitchen";
 import { Sparkle } from "./KitchenIcons";
 import { RecipeChanger } from "./RecipeChanger";
 import { RecipeInteractive } from "./RecipeInteractive";
+import { AddToListButton, setLiveIngredients, type ShopRecipeSource } from "./ShopBits";
 
 export type MyVersion = {
   /** The recipe's version key when this was written; a different key means the recipe has changed since. */
@@ -280,12 +281,17 @@ export function MineBanner() {
 export function VersionedInteractive({
   labels,
   stepLabels,
+  shop,
 }: {
   labels: React.ComponentProps<typeof RecipeInteractive>["labels"];
   /** "Step 1", "Step 2", … for at least as many steps as any version can have. */
   stepLabels: string[];
+  /** Recipe address and shopping-list address, for "Add to shopping list". */
+  shop?: { href: string; listHref: string };
 }) {
-  const { current, locale, stamp, aiEnabled, openChanger, t, showMine } = useRecipeVersion();
+  const { current, locale, stamp, aiEnabled, openChanger, t, showMine, recipeId } = useRecipeVersion();
+  const onState = useCallback((servings: number, ticked: number[]) => setLiveIngredients(recipeId, servings, ticked), [recipeId]);
+  const source = useShopSource(shop?.href ?? "");
   return (
     <RecipeInteractive
       key={stamp}
@@ -297,17 +303,45 @@ export function VersionedInteractive({
       changedLabel={t.changedTag}
       stepLabels={current.steps.map((_, i) => stepLabels[i] ?? String(i + 1))}
       labels={labels}
+      onState={onState}
       panelFooter={
-        aiEnabled ? (
-          <button type="button" className="swap-hint no-print" onClick={() => openChanger("ingredients")}>
-            <Sparkle size={15} />
-            <span>{t.swapHint}</span>
-            <span aria-hidden="true">→</span>
-          </button>
-        ) : null
+        <>
+          {shop ? <AddToListButton source={source} listHref={shop.listHref} variant="panel" /> : null}
+          {aiEnabled ? (
+            <button type="button" className="swap-hint no-print" onClick={() => openChanger("ingredients")}>
+              <Sparkle size={15} />
+              <span>{t.swapHint}</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          ) : null}
+        </>
       }
     />
   );
+}
+
+/** The version on screen, as the shopping list needs it. */
+function useShopSource(href: string): ShopRecipeSource {
+  const { current, locale, recipeId, showMine } = useRecipeVersion();
+  return useMemo(
+    () => ({
+      recipeId,
+      locale,
+      title: current.title,
+      href,
+      servings: current.servings,
+      ingredients: current.ingredients.map((i) =>
+        i.kind === "item" ? { kind: "item" as const, qty: i.qty, unit: i.unit, name: i.name } : { kind: "group" as const, name: i.name },
+      ),
+      mine: showMine,
+    }),
+    [current, locale, recipeId, showMine, href],
+  );
+}
+
+/** "Add to shopping list" in the row of buttons under the title. */
+export function ShopButton({ href, listHref }: { href: string; listHref: string }) {
+  return <AddToListButton source={useShopSource(href)} listHref={listHref} />;
 }
 
 export function VersionTips({ title }: { title: string }) {

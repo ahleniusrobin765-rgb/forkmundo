@@ -11,6 +11,7 @@ import { DrinkPairings } from "@/components/DrinkPairings";
 import { getSavedPairing } from "@/lib/drink-store";
 import {
   ChangeWithAiButton,
+  ShopButton,
   MineBanner,
   MinePill,
   RecipeVersionProvider,
@@ -449,6 +450,7 @@ export default async function RecipePage({ params }: { params: Params }) {
                 id={recipe.id}
                 labels={{ jump: t.recipe.jump, save: t.recipe.save, saved: t.recipe.saved, print: t.recipe.print }}
               >
+                <ShopButton href={`${recipesPath}/${c.slug}`} listHref={sectionPath(locale, "shopping")} />
                 <ChangeWithAiButton />
               </RecipeActions>
             </div>
@@ -468,6 +470,7 @@ export default async function RecipePage({ params }: { params: Params }) {
 
           <VersionedInteractive
             stepLabels={Array.from({ length: 60 }, (_, i) => t.recipe.step(i + 1))}
+            shop={{ href: `${recipesPath}/${c.slug}`, listHref: sectionPath(locale, "shopping") }}
             labels={{
               servings: t.recipe.servings,
               ingredients: t.recipe.ingredients,

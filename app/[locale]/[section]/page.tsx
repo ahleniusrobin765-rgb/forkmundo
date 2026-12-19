@@ -7,6 +7,7 @@ import { RecipeBrowser } from "@/components/RecipeBrowser";
 import { SavedList } from "@/components/SavedList";
 import { SearchForm } from "@/components/SearchForm";
 import { SearchPage } from "@/components/SearchPage";
+import { ShoppingList } from "@/components/ShoppingList";
 import { Shell } from "@/components/Shell";
 import {
   SITE_NAME,
@@ -49,6 +50,8 @@ function texts(locale: Locale, key: SectionKey) {
       return { title: t.recipes.title, description: t.recipes.intro };
     case "saved":
       return { title: t.saved.title, description: t.saved.intro };
+    case "shopping":
+      return { title: t.shopping.title, description: t.shopping.intro };
     case "about":
       return { title: t.about.title, description: t.about.body[0] };
     case "privacy":
@@ -77,7 +80,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     alternates: sectionAlternates(r.key),
     title,
     description,
-    indexable: r.key !== "saved" && r.key !== "cooks" && r.key !== "search",
+    indexable: r.key !== "saved" && r.key !== "shopping" && r.key !== "cooks" && r.key !== "search",
   });
 }
 
@@ -210,6 +213,20 @@ export default async function SectionPage({ params }: { params: Params }) {
             <p>{description}</p>
           </header>
           <SavedList cards={cards} empty={t.saved.empty} />
+        </div>
+      </Shell>
+    );
+  }
+
+  if (key === "shopping") {
+    return (
+      <Shell locale={locale} alternates={alternates} current="shopping">
+        <div className="wrap shop-wrap">
+          <header className="page-head">
+            <h1>{title}</h1>
+            <p>{description}</p>
+          </header>
+          <ShoppingList locale={locale} aiEnabled={Boolean(process.env.ANTHROPIC_API_KEY)} />
         </div>
       </Shell>
     );

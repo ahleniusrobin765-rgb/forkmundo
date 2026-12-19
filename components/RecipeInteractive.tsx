@@ -34,6 +34,7 @@ export function RecipeInteractive({
   changedSteps,
   changedLabel,
   panelFooter,
+  onState,
 }: {
   locale: Locale;
   baseServings: number;
@@ -48,6 +49,8 @@ export function RecipeInteractive({
   changedLabel?: string;
   /** Shown under the ingredient list. */
   panelFooter?: React.ReactNode;
+  /** Told the servings on screen and which ingredient lines are ticked (by index), e.g. for the shopping list. */
+  onState?: (servings: number, ticked: number[]) => void;
 }) {
   const [servings, setServings] = useState(baseServings);
   const [system, setSystem] = useState<UnitSystem>("metric");
@@ -70,6 +73,10 @@ export function RecipeInteractive({
   };
 
   const scale = servings / baseServings;
+
+  useEffect(() => {
+    onState?.(servings, [...checked]);
+  }, [onState, servings, checked]);
 
   const lines = useMemo(
     () =>

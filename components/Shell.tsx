@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getDict, languageNames, locales, sectionPath, type Locale, type SectionKey } from "@/lib/i18n";
 import { LogoMark } from "./Logo";
 import { SearchForm } from "./SearchForm";
+import { ShopNavLink, Toaster } from "./ShopBits";
 
 export type Alternates = Partial<Record<Locale, string>>;
 
@@ -55,6 +56,7 @@ export function Shell({
             >
               {t.nav.studio}
             </Link>
+            <ShopNavLink locale={locale} href={sectionPath(locale, "shopping")} current={current === "shopping"} />
             <details className="lang">
               <summary aria-label={t.footer.language}>{locale}</summary>
               <ul>
@@ -71,6 +73,7 @@ export function Shell({
         </div>
       </header>
       <main id="main" tabIndex={-1}>{children}</main>
+      <Toaster />
       <footer className="site-footer">
         <div className="wrap">
           <div>
@@ -84,6 +87,7 @@ export function Shell({
             <Link href={sectionPath(locale, "recipes")}>{t.nav.recipes}</Link>
             <Link href={sectionPath(locale, "cooks")}>{t.cooks.title}</Link>
             <Link href={sectionPath(locale, "blog")}>{t.nav.blog}</Link>
+            <Link href={sectionPath(locale, "shopping")}>{t.shopping.title}</Link>
             <Link href={`/${locale}/studio`} rel="nofollow">
               {t.nav.studio}
             </Link>
