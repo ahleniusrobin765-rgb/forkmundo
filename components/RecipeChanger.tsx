@@ -3,11 +3,12 @@
 /** The "Make this recipe yours" dialog: quick changes, ingredients to swap or leave out, and a free-text wish. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { adaptPresets, ADAPT_LIMITS, type AdaptPreset, type AdaptResponse, type RecipeVersion } from "@/lib/adapt";
+import { browserSupabase } from "@/lib/supabase";
 import { formatAmount } from "@/lib/units";
 import { CloseIcon, RemoveIcon, SimmeringPot, Sparkle, SwapIcon } from "./KitchenIcons";
 import { useRecipeVersion } from "./RecipeVersion";
 
-type Phase = { kind: "form"; error?: string } | { kind: "working" } | { kind: "declined"; message: string };
+type Phase = { kind: "form"; error?: string; logIn?: boolean } | { kind: "working" } | { kind: "declined"; message: string };
 type Pick = "swap" | "remove";
 
 /** The version as the server expects it back (no "changed" flags, no summary). */
@@ -122,9 +123,16 @@ export function RecipeChanger({
     abort.current = controller;
     setPhase({ kind: "working" });
     try {
+      // Logged-in cooks get more changes a day, so send their login along when there is one.
+      const session = await browserSupabase()
+        ?.auth.getSession()
+        .then(({ data }) => data.session)
+        .catch(() => null);
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (session) headers.Authorization = `Bearer ${session.access_token}`;
       const res = await fetch("/api/recipe-ai", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         signal: controller.signal,
         body: JSON.stringify({
           recipeId,
@@ -139,7 +147,7 @@ export function RecipeChanger({
       const data = (await res.json().catch(() => ({}))) as AdaptResponse | { ok?: undefined; error?: string };
       if (!res.ok || data.ok === undefined) {
         const code = ("error" in data ? data.error : undefined) as keyof typeof t.errors | undefined;
-        setPhase({ kind: "form", error: (code && t.errors[code]) || t.errors.failed });
+        setPhase({ kind: "form", error: (code && t.errors[code]) || t.errors.failed, logIn: code === "limitGuest" });
         return;
       }
       if (data.ok === false) {
@@ -303,6 +311,14 @@ export function RecipeChanger({
             {phase.kind === "form" && phase.error ? (
               <p className="changer-error" role="alert">
                 {phase.error}
+                {phase.logIn ? (
+                  <>
+                    {" "}
+                    <a href={`/${locale}/studio`} rel="nofollow">
+                      {t.logIn}
+                    </a>
+                  </>
+                ) : null}
               </p>
             ) : null}
 
