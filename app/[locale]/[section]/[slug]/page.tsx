@@ -12,6 +12,7 @@ import { getSavedPairing } from "@/lib/drink-store";
 import {
   ChangeWithAiButton,
   ShopButton,
+  StartCookingButton,
   MineBanner,
   MinePill,
   RecipeVersionProvider,
@@ -450,6 +451,7 @@ export default async function RecipePage({ params }: { params: Params }) {
                 id={recipe.id}
                 labels={{ jump: t.recipe.jump, save: t.recipe.save, saved: t.recipe.saved, print: t.recipe.print }}
               >
+                <StartCookingButton />
                 <ShopButton href={`${recipesPath}/${c.slug}`} listHref={sectionPath(locale, "shopping")} />
                 <ChangeWithAiButton />
               </RecipeActions>

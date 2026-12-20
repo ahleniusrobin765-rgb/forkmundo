@@ -12,7 +12,7 @@ import { drinkKinds, type DrinkPairing } from "./drinks";
 import { getDict, type Locale } from "./i18n";
 import type { Recipe } from "./recipes";
 
-const LANGUAGE: Record<Locale, { name: string; country: string; address: string }> = {
+export const LANGUAGE: Record<Locale, { name: string; country: string; address: string }> = {
   en: { name: "English", country: "the UK and the US", address: 'Address the cook as "you".' },
   es: { name: "Spanish (Spain)", country: "Spain", address: 'Address the cook with "tú".' },
   fr: { name: "French (France)", country: "France", address: 'Address the cook with "vous".' },
