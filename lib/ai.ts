@@ -88,7 +88,7 @@ export function englishView(d: DraftRecipe): EnglishRecipe {
 }
 
 let client: Anthropic | null = null;
-function anthropic(): Anthropic {
+export function anthropic(): Anthropic {
   // Reads ANTHROPIC_API_KEY from the environment.
   client ??= new Anthropic();
   return client;

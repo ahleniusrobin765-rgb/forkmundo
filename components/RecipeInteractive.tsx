@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { LocalizedIngredient } from "@/lib/recipes";
 import { formatAmount, renderStepTokens, type UnitSystem } from "@/lib/units";
@@ -16,6 +16,18 @@ type Labels = {
 };
 
 const UNIT_KEY = "fm:units";
+
+/** Window event that opens cook mode, e.g. from "Start cooking" under the title. */
+export const COOK_EVENT = "fm:cook";
+
+export type CookProps = {
+  open: boolean;
+  onClose: () => void;
+  onOpen: () => void;
+  servings: number;
+  lines: ({ kind: "group"; name: string } | { kind: "item"; amount: string; rest: string })[];
+  steps: string[];
+};
 
 function joinName(amount: string, joiner: string, name: string, locale: Locale) {
   if (!amount) return { amount: "", rest: name };
@@ -35,6 +47,7 @@ export function RecipeInteractive({
   changedLabel,
   panelFooter,
   onState,
+  cook,
 }: {
   locale: Locale;
   baseServings: number;
@@ -51,15 +64,21 @@ export function RecipeInteractive({
   panelFooter?: React.ReactNode;
   /** Told the servings on screen and which ingredient lines are ticked (by index), e.g. for the shopping list. */
   onState?: (servings: number, ticked: number[]) => void;
+  /** Cook mode, opened by the button above the steps (and by the "fm:cook" window event). */
+  cook?: (p: CookProps) => React.ReactNode;
 }) {
   const [servings, setServings] = useState(baseServings);
   const [system, setSystem] = useState<UnitSystem>("metric");
   const [checked, setChecked] = useState<Set<number>>(new Set());
   const [done, setDone] = useState<Set<number>>(new Set());
-  const [cooking, setCooking] = useState(false);
-  const [current, setCurrent] = useState(0);
-  const wakeLock = useRef<{ release: () => Promise<void> } | null>(null);
-  const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const [cookOpen, setCookOpen] = useState(false);
+
+  useEffect(() => {
+    if (!cook) return;
+    const openCook = () => setCookOpen(true);
+    window.addEventListener(COOK_EVENT, openCook);
+    return () => window.removeEventListener(COOK_EVENT, openCook);
+  }, [cook]);
 
   useEffect(() => {
     if (locale !== "en") return;
@@ -90,40 +109,6 @@ export function RecipeInteractive({
 
   const renderedSteps = useMemo(() => steps.map((s) => renderStepTokens(s, locale, system)), [steps, locale, system]);
 
-  const releaseLock = useCallback(async () => {
-    try {
-      await wakeLock.current?.release();
-    } catch {
-      /* ignore */
-    }
-    wakeLock.current = null;
-  }, []);
-
-  const toggleCooking = async () => {
-    if (cooking) {
-      setCooking(false);
-      await releaseLock();
-      return;
-    }
-    setCooking(true);
-    setCurrent(0);
-    stepRefs.current[0]?.scrollIntoView({ behavior: "smooth", block: "center" });
-    try {
-      const nav = navigator as Navigator & { wakeLock?: { request: (t: "screen") => Promise<{ release: () => Promise<void> }> } };
-      if (nav.wakeLock) wakeLock.current = await nav.wakeLock.request("screen");
-    } catch {
-      /* wake lock not available: cook mode still works */
-    }
-  };
-
-  useEffect(() => () => void releaseLock(), [releaseLock]);
-
-  const go = (i: number) => {
-    const next = Math.max(0, Math.min(steps.length - 1, i));
-    setCurrent(next);
-    stepRefs.current[next]?.scrollIntoView({ behavior: "smooth", block: "center" });
-  };
-
   const toggle = (set: Set<number>, i: number) => {
     const n = new Set(set);
     if (n.has(i)) n.delete(i);
@@ -132,7 +117,7 @@ export function RecipeInteractive({
   };
 
   return (
-    <div id="recipe" className={`recipe-body${cooking ? " cooking" : ""}`}>
+    <div id="recipe" className="recipe-body">
       <aside className="panel" aria-labelledby="ing-title">
         <div className="panel-head">
           <h2 id="ing-title">{labels.ingredients}</h2>
@@ -183,28 +168,19 @@ export function RecipeInteractive({
       <section aria-labelledby="steps-title">
         <div className="steps-head">
           <h2 id="steps-title">{labels.steps}</h2>
-          <button type="button" className="btn ghost small no-print" aria-pressed={cooking} onClick={toggleCooking}>
-            {cooking ? labels.cookModeOn : labels.cookMode}
-          </button>
+          {cook ? (
+            <button type="button" className="btn small no-print cook-start" aria-pressed={cookOpen} onClick={() => setCookOpen(true)}>
+              {labels.cookMode} →
+            </button>
+          ) : null}
         </div>
         <ol className="steps">
           {renderedSteps.map((s, i) => (
             <li
               key={i}
-              ref={(el) => {
-                stepRefs.current[i] = el;
-              }}
-              className={
-                [done.has(i) ? "done" : "", cooking && i === current ? "current" : "", changedSteps?.[i] ? "is-changed" : ""]
-                  .join(" ")
-                  .trim() || undefined
-              }
+              className={[done.has(i) ? "done" : "", changedSteps?.[i] ? "is-changed" : ""].join(" ").trim() || undefined}
             >
-              <button
-                type="button"
-                aria-label={stepLabels[i]}
-                onClick={() => (cooking ? go(i) : setDone((d) => toggle(d, i)))}
-              >
+              <button type="button" aria-label={stepLabels[i]} onClick={() => setDone((d) => toggle(d, i))}>
                 <p>
                   {changedSteps?.[i] && changedLabel ? <span className="changed-tag">{changedLabel}</span> : null}
                   {s}
@@ -213,21 +189,17 @@ export function RecipeInteractive({
             </li>
           ))}
         </ol>
-        {cooking ? (
-          <div className="cook-nav">
-            <button type="button" className="btn ghost" onClick={() => go(current - 1)} disabled={current === 0}>
-              ← {stepLabels[Math.max(0, current - 1)]}
-            </button>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => (current === steps.length - 1 ? toggleCooking() : go(current + 1))}
-            >
-              {current === steps.length - 1 ? "✓" : `${stepLabels[current + 1]} →`}
-            </button>
-          </div>
-        ) : null}
       </section>
+      {cook
+        ? cook({
+            open: cookOpen,
+            onClose: () => setCookOpen(false),
+            onOpen: () => setCookOpen(true),
+            servings,
+            lines: lines.map((l) => (l.kind === "group" ? { kind: "group" as const, name: l.name } : { kind: "item" as const, amount: l.amount, rest: l.rest })),
+            steps: renderedSteps,
+          })
+        : null}
     </div>
   );
 }

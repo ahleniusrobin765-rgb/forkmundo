@@ -14,7 +14,9 @@ import type { Locale } from "@/lib/i18n";
 import { kitchenDict, type KitchenDict } from "@/lib/i18n-kitchen";
 import { Sparkle } from "./KitchenIcons";
 import { RecipeChanger } from "./RecipeChanger";
-import { RecipeInteractive } from "./RecipeInteractive";
+import { CookMode } from "./CookMode";
+import { COOK_EVENT, RecipeInteractive } from "./RecipeInteractive";
+import { cookDict } from "@/lib/i18n-cook";
 import { AddToListButton, setLiveIngredients, type ShopRecipeSource } from "./ShopBits";
 
 export type MyVersion = {
@@ -304,6 +306,7 @@ export function VersionedInteractive({
       stepLabels={current.steps.map((_, i) => stepLabels[i] ?? String(i + 1))}
       labels={labels}
       onState={onState}
+      cook={(p) => <CookMode {...p} />}
       panelFooter={
         <>
           {shop ? <AddToListButton source={source} listHref={shop.listHref} variant="panel" /> : null}
@@ -317,6 +320,32 @@ export function VersionedInteractive({
         </>
       }
     />
+  );
+}
+
+/** "Start cooking" in the row of buttons under the title: opens cook mode. */
+export function StartCookingButton() {
+  const { locale } = useRecipeVersion();
+  return (
+    <button
+      type="button"
+      className="btn cook-start no-print"
+      onClick={() => {
+        document.getElementById("recipe")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.dispatchEvent(new Event(COOK_EVENT));
+      }}
+    >
+      <PanIcon /> {cookDict(locale).start}
+    </button>
+  );
+}
+
+function PanIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <path d="M3 11h13a0 0 0 0 1 0 0v1a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-1Z" />
+      <path d="M16 12h5M7 7.5c0-1 1-1.2 1-2.2M11 7.5c0-1 1-1.2 1-2.2" />
+    </svg>
   );
 }
 
