@@ -731,24 +731,42 @@ export function CookMode({
   );
 }
 
-/** An answer: paragraphs and "- " lists, as plain text. */
+/** An answer: paragraphs and "- " lists, as plain text. A list may follow a line of text in the same paragraph. */
 function Answer({ text }: { text: string }) {
-  const blocks = text.split(/\n{2,}/);
+  const isItem = (r: string) => /^\s*[-•*]\s+/.test(r);
+  const parts: ({ kind: "p"; text: string } | { kind: "ul"; items: string[] })[] = [];
+  for (const block of text.split(/\n{2,}/)) {
+    let para: string[] = [];
+    const flush = () => {
+      if (para.length) parts.push({ kind: "p", text: para.join(" ") });
+      para = [];
+    };
+    for (const row of block.split("\n").filter((r) => r.trim())) {
+      if (isItem(row)) {
+        flush();
+        const last = parts[parts.length - 1];
+        const item = row.replace(/^\s*[-•*]\s+/, "");
+        if (last?.kind === "ul") last.items.push(item);
+        else parts.push({ kind: "ul", items: [item] });
+      } else {
+        para.push(row.trim());
+      }
+    }
+    flush();
+  }
   return (
     <div className="cook-answer">
-      {blocks.map((b, i) => {
-        const rows = b.split("\n").filter((r) => r.trim());
-        if (rows.length && rows.every((r) => /^\s*[-•*]\s+/.test(r))) {
-          return (
-            <ul key={i}>
-              {rows.map((r, j) => (
-                <li key={j}>{r.replace(/^\s*[-•*]\s+/, "")}</li>
-              ))}
-            </ul>
-          );
-        }
-        return <p key={i}>{rows.join(" ")}</p>;
-      })}
+      {parts.map((p, i) =>
+        p.kind === "ul" ? (
+          <ul key={i}>
+            {p.items.map((it, j) => (
+              <li key={j}>{it}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={i}>{p.text}</p>
+        ),
+      )}
     </div>
   );
 }
