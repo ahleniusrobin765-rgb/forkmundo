@@ -1,6 +1,6 @@
 import { getDict, type Locale } from "./i18n";
 import { getPosts, postHref, postSummary, type Post, type PostSummary } from "./posts";
-import { getAllRecipes, hasLanguage, summarize, type Recipe, type RecipeSummary } from "./recipes";
+import { getBrowsableRecipes, hasLanguage, summarize, type Recipe, type RecipeSummary } from "./recipes";
 import { cardData, recipeHrefFor } from "./routes";
 
 /**
@@ -64,7 +64,7 @@ function recipeDoc(r: Recipe, locale: Locale): SearchDoc {
 }
 
 const recipeSource: SearchSource = async (locale) =>
-  (await getAllRecipes()).filter((r) => hasLanguage(r, locale)).map((r) => recipeDoc(r, locale));
+  (await getBrowsableRecipes()).filter((r) => hasLanguage(r, locale)).map((r) => recipeDoc(r, locale));
 
 /** Markdown → plain words: drop link targets, images and formatting characters. */
 const plainText = (md: string) => md.replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\]\([^)]*\)/g, " ").replace(/[#>*_`~[\]|-]+/g, " ");

@@ -212,6 +212,17 @@ export async function getAllRecipes(): Promise<Recipe[]> {
   return (await loadAll()).filter((r) => r.listed !== false);
 }
 
+/**
+ * The recipes shown in lists: home, explore, all recipes, search and "You might also like". A recipe without a
+ * photo is left out until it gets one; its own page still works. With no photos at all (a preview without a
+ * database) everything is shown.
+ */
+export async function getBrowsableRecipes(): Promise<Recipe[]> {
+  const all = await getAllRecipes();
+  const withPhoto = all.filter((r) => r.image);
+  return withPhoto.length ? withPhoto : all;
+}
+
 export async function getRecipeBySlug(locale: Locale, slug: string): Promise<Recipe | undefined> {
   return (await loadAll()).find((r) => r.locales[locale]?.slug === slug);
 }
@@ -287,8 +298,11 @@ export function summarize(r: Recipe, locale: Locale): RecipeSummary {
   };
 }
 
-export async function getSummaries(locale: Locale): Promise<RecipeSummary[]> {
-  return (await getAllRecipes()).filter((r) => hasLanguage(r, locale)).map((r) => summarize(r, locale));
+export async function getSummaries(
+  locale: Locale,
+  { withoutPhoto = false }: { withoutPhoto?: boolean } = {},
+): Promise<RecipeSummary[]> {
+  return (await (withoutPhoto ? getAllRecipes() : getBrowsableRecipes())).filter((r) => hasLanguage(r, locale)).map((r) => summarize(r, locale));
 }
 
 export function localizeIngredients(r: Recipe, locale: Locale): LocalizedIngredient[] {
@@ -300,7 +314,7 @@ export function localizeIngredients(r: Recipe, locale: Locale): LocalizedIngredi
 }
 
 export async function relatedRecipes(r: Recipe, locale: Locale, count = 3): Promise<RecipeSummary[]> {
-  const others = (await getAllRecipes()).filter((o) => o.id !== r.id && hasLanguage(o, locale));
+  const others = (await getBrowsableRecipes()).filter((o) => o.id !== r.id && hasLanguage(o, locale));
   const same = others.filter((o) => o.category === r.category);
   const rest = others.filter((o) => o.category !== r.category);
   return [...same, ...rest].slice(0, count).map((o) => summarize(o, locale));
