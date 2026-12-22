@@ -24,6 +24,20 @@ Separate project from Tuggi: no shared code, content, images, analytics or links
 Every page has canonical + hreflang (en, es, fr, de, x-default → en) in `<head>` and in `/sitemap.xml`.
 Recipe pages carry schema.org `Recipe` and `BreadcrumbList` JSON-LD.
 
+## Explore page
+
+`/en/explore` (`/es/explorar`, `/fr/explorer`, `/de/entdecken`) is the way into the whole collection; the home page keeps what is new, search and
+the blog. Everything is worked out from the recipes (`lib/explore.ts`), so a new recipe turns up in the right places by itself:
+
+- **Top 10 lists**: fastest, most protein, fewest calories and so on, from the recipe's own times, nutrition and ingredients. A list needs ten recipes to show.
+- **Around the world**: countries and regions, read from the English `cuisine` text (`lib/countries.ts`; add a row there for a new country).
+  Countries with fewer than 3 recipes are `noindex`.
+- **Collections**: Christmas (first in the row from 15 November to 6 January), 30 minutes, street food, curries, … matched on the English title and keywords, or on `diets`.
+- **Popular this week / Most saved**: need `supabase/migrations/0007_recipe_activity.sql`. The site counts recipes being opened (1 point), cooked (3)
+  and saved (5) through `POST /api/activity`, once per visitor and day. Until ten recipes have been counted, the lists stay hidden.
+
+Texts and page addresses are in `lib/i18n-explore.ts`. Changing a slug breaks existing links to that page.
+
 ## Run locally
 
 ```bash
@@ -75,7 +89,7 @@ Spanish, French and German show once complete ("Translate with AI" writes them).
 ### Set up Supabase (once)
 
 1. supabase.com → New project (region: Frankfurt / eu-central-1).
-2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos), `0003_profile_media_links.sql` (profile picture, banner and links), `0004_blog_posts.sql` (blog posts) `0005_ai_quota.sql` (daily AI limits for visitors) and `0006_drink_pairings.sql` (saved drink pairings).
+2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos), `0003_profile_media_links.sql` (profile picture, banner and links), `0004_blog_posts.sql` (blog posts) `0005_ai_quota.sql` (daily AI limits for visitors), `0006_drink_pairings.sql` (saved drink pairings) and `0007_recipe_activity.sql` (counts for the popular lists).
 3. Authentication → URL Configuration: Site URL `https://forkmundo.com` (or the Vercel URL while testing), and add
    `https://forkmundo.vercel.app/**` and `http://localhost:3000/**` to Redirect URLs.
 4. Settings → API: copy the Project URL and the anon public key into Vercel as `NEXT_PUBLIC_SUPABASE_URL` and
