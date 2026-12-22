@@ -1,0 +1,193 @@
+/**
+ * Countries and regions for the "Around the world" part of the explore page.
+ *
+ * A recipe's place is read from its English cuisine text ("Italian", "Indian-inspired", "Mexican (Tex Mex)"),
+ * so nothing has to be filled in when a recipe is written. A cuisine that names no country here ("Middle Eastern")
+ * is placed in a region only, and one that names neither ("International") is left out.
+ * Slugs come from the names below, so changing a name changes the page's address.
+ */
+import type { Locale } from "./i18n";
+
+export const regions = ["europe", "asia", "mena", "africa", "americas", "oceania"] as const;
+export type Region = (typeof regions)[number];
+
+export type Place = {
+  id: string;
+  region: Region;
+  name: Record<Locale, string>;
+  /** "from Italy" in each language, for titles such as "Recipes from Italy". */
+  from: Record<Locale, string>;
+};
+
+/**
+ * id, region, English cuisine words, then the name in en, es, fr, de.
+ * "Name|from …" gives the "from" form where it is not simply from / de / de / aus + name.
+ */
+type Row = [string, Region, string, string, string, string, string];
+const rows: Row[] = [
+  ["italy", "europe", "italian|sicilian|roman", "Italy", "Italia", "Italie|d’Italie", "Italien"],
+  ["france", "europe", "french|provencal", "France", "Francia", "France", "Frankreich"],
+  ["spain", "europe", "spanish|basque|catalan", "Spain", "España", "Espagne|d’Espagne", "Spanien"],
+  ["portugal", "europe", "portuguese", "Portugal", "Portugal", "Portugal|du Portugal", "Portugal"],
+  ["greece", "europe", "greek", "Greece", "Grecia", "Grèce", "Griechenland"],
+  ["united-kingdom", "europe", "british|english|scottish|welsh", "United Kingdom|from the United Kingdom", "Reino Unido|del Reino Unido", "Royaume-Uni|du Royaume-Uni", "Großbritannien"],
+  ["ireland", "europe", "irish", "Ireland", "Irlanda", "Irlande|d’Irlande", "Irland"],
+  ["germany", "europe", "german|bavarian|swabian", "Germany", "Alemania", "Allemagne|d’Allemagne", "Deutschland"],
+  ["austria", "europe", "austrian|viennese", "Austria", "Austria", "Autriche|d’Autriche", "Österreich"],
+  ["switzerland", "europe", "swiss", "Switzerland", "Suiza", "Suisse", "Schweiz|aus der Schweiz"],
+  ["belgium", "europe", "belgian", "Belgium", "Bélgica", "Belgique", "Belgien"],
+  ["netherlands", "europe", "dutch", "Netherlands|from the Netherlands", "Países Bajos|de los Países Bajos", "Pays-Bas|des Pays-Bas", "Niederlande|aus den Niederlanden"],
+  ["sweden", "europe", "swedish", "Sweden", "Suecia", "Suède", "Schweden"],
+  ["norway", "europe", "norwegian", "Norway", "Noruega", "Norvège", "Norwegen"],
+  ["denmark", "europe", "danish", "Denmark", "Dinamarca", "Danemark|du Danemark", "Dänemark"],
+  ["finland", "europe", "finnish", "Finland", "Finlandia", "Finlande", "Finnland"],
+  ["iceland", "europe", "icelandic", "Iceland", "Islandia", "Islande|d’Islande", "Island"],
+  ["poland", "europe", "polish", "Poland", "Polonia", "Pologne", "Polen"],
+  ["czechia", "europe", "czech", "Czechia", "Chequia", "Tchéquie", "Tschechien"],
+  ["hungary", "europe", "hungarian", "Hungary", "Hungría", "Hongrie", "Ungarn"],
+  ["romania", "europe", "romanian", "Romania", "Rumanía", "Roumanie", "Rumänien"],
+  ["bulgaria", "europe", "bulgarian", "Bulgaria", "Bulgaria", "Bulgarie", "Bulgarien"],
+  ["croatia", "europe", "croatian", "Croatia", "Croacia", "Croatie", "Kroatien"],
+  ["serbia", "europe", "serbian", "Serbia", "Serbia", "Serbie", "Serbien"],
+  ["ukraine", "europe", "ukrainian", "Ukraine", "Ucrania", "Ukraine|d’Ukraine", "Ukraine|aus der Ukraine"],
+  ["russia", "europe", "russian", "Russia", "Rusia", "Russie", "Russland"],
+  ["georgia", "europe", "georgian", "Georgia", "Georgia", "Géorgie", "Georgien"],
+  ["india", "asia", "indian|goan|punjabi|bengali", "India", "India", "Inde|d’Inde", "Indien"],
+  ["pakistan", "asia", "pakistani", "Pakistan", "Pakistán", "Pakistan|du Pakistan", "Pakistan"],
+  ["bangladesh", "asia", "bangladeshi", "Bangladesh", "Bangladés", "Bangladesh|du Bangladesh", "Bangladesch"],
+  ["sri-lanka", "asia", "sri lankan", "Sri Lanka", "Sri Lanka", "Sri Lanka|du Sri Lanka", "Sri Lanka"],
+  ["nepal", "asia", "nepali|nepalese", "Nepal", "Nepal", "Népal|du Népal", "Nepal"],
+  ["china", "asia", "chinese|sichuan|cantonese", "China", "China", "Chine", "China"],
+  ["taiwan", "asia", "taiwanese", "Taiwan", "Taiwán", "Taïwan", "Taiwan"],
+  ["japan", "asia", "japanese", "Japan", "Japón", "Japon|du Japon", "Japan"],
+  ["south-korea", "asia", "korean", "Korea", "Corea", "Corée", "Korea"],
+  ["thailand", "asia", "thai", "Thailand", "Tailandia", "Thaïlande", "Thailand"],
+  ["vietnam", "asia", "vietnamese", "Vietnam", "Vietnam", "Vietnam|du Vietnam", "Vietnam"],
+  ["cambodia", "asia", "cambodian|khmer", "Cambodia", "Camboya", "Cambodge|du Cambodge", "Kambodscha"],
+  ["laos", "asia", "laotian|lao", "Laos", "Laos", "Laos|du Laos", "Laos"],
+  ["myanmar", "asia", "burmese", "Myanmar", "Birmania", "Birmanie", "Myanmar"],
+  ["indonesia", "asia", "indonesian|balinese", "Indonesia", "Indonesia", "Indonésie|d’Indonésie", "Indonesien"],
+  ["malaysia", "asia", "malaysian", "Malaysia", "Malasia", "Malaisie", "Malaysia"],
+  ["singapore", "asia", "singaporean|singapore", "Singapore", "Singapur", "Singapour", "Singapur"],
+  ["philippines", "asia", "filipino|philippine", "Philippines|from the Philippines", "Filipinas", "Philippines|des Philippines", "Philippinen|aus den Philippinen"],
+  ["uzbekistan", "asia", "uzbek", "Uzbekistan", "Uzbekistán", "Ouzbékistan|d’Ouzbékistan", "Usbekistan"],
+  ["afghanistan", "asia", "afghan", "Afghanistan", "Afganistán", "Afghanistan|d’Afghanistan", "Afghanistan"],
+  ["turkey", "mena", "turkish", "Turkey", "Turquía", "Turquie", "Türkei|aus der Türkei"],
+  ["lebanon", "mena", "lebanese", "Lebanon", "Líbano|del Líbano", "Liban|du Liban", "Libanon|aus dem Libanon"],
+  ["syria", "mena", "syrian", "Syria", "Siria", "Syrie", "Syrien"],
+  ["israel", "mena", "israeli", "Israel", "Israel", "Israël|d’Israël", "Israel"],
+  ["palestine", "mena", "palestinian", "Palestine", "Palestina", "Palestine", "Palästina"],
+  ["jordan", "mena", "jordanian", "Jordan", "Jordania", "Jordanie", "Jordanien"],
+  ["iran", "mena", "persian|iranian", "Iran", "Irán", "Iran|d’Iran", "Iran|aus dem Iran"],
+  ["iraq", "mena", "iraqi", "Iraq", "Irak", "Irak|d’Irak", "Irak|aus dem Irak"],
+  ["egypt", "mena", "egyptian", "Egypt", "Egipto", "Égypte|d’Égypte", "Ägypten"],
+  ["morocco", "mena", "moroccan", "Morocco", "Marruecos", "Maroc|du Maroc", "Marokko"],
+  ["tunisia", "mena", "tunisian", "Tunisia", "Túnez", "Tunisie", "Tunesien"],
+  ["algeria", "mena", "algerian", "Algeria", "Argelia", "Algérie|d’Algérie", "Algerien"],
+  ["ethiopia", "africa", "ethiopian", "Ethiopia", "Etiopía", "Éthiopie|d’Éthiopie", "Äthiopien"],
+  ["nigeria", "africa", "nigerian", "Nigeria", "Nigeria", "Nigeria|du Nigeria", "Nigeria"],
+  ["ghana", "africa", "ghanaian", "Ghana", "Ghana", "Ghana|du Ghana", "Ghana"],
+  ["senegal", "africa", "senegalese", "Senegal", "Senegal", "Sénégal|du Sénégal", "Senegal|aus dem Senegal"],
+  ["kenya", "africa", "kenyan", "Kenya", "Kenia", "Kenya|du Kenya", "Kenia"],
+  ["south-africa", "africa", "south african", "South Africa", "Sudáfrica", "Afrique du Sud|d’Afrique du Sud", "Südafrika"],
+  ["united-states", "americas", "american|tex mex|cajun|creole", "United States|from the United States", "Estados Unidos", "États-Unis|des États-Unis", "USA|aus den USA"],
+  ["canada", "americas", "canadian", "Canada", "Canadá", "Canada|du Canada", "Kanada"],
+  ["mexico", "americas", "mexican", "Mexico", "México", "Mexique|du Mexique", "Mexiko"],
+  ["cuba", "americas", "cuban", "Cuba", "Cuba", "Cuba", "Kuba"],
+  ["jamaica", "americas", "jamaican", "Jamaica", "Jamaica", "Jamaïque", "Jamaika"],
+  ["puerto-rico", "americas", "puerto rican", "Puerto Rico", "Puerto Rico", "Porto Rico", "Puerto Rico"],
+  ["dominican-republic", "americas", "dominican", "Dominican Republic|from the Dominican Republic", "República Dominicana|de la República Dominicana", "République dominicaine|de République dominicaine", "Dominikanische Republik|aus der Dominikanischen Republik"],
+  ["colombia", "americas", "colombian", "Colombia", "Colombia", "Colombie", "Kolumbien"],
+  ["venezuela", "americas", "venezuelan", "Venezuela", "Venezuela", "Venezuela|du Venezuela", "Venezuela"],
+  ["ecuador", "americas", "ecuadorian", "Ecuador", "Ecuador", "Équateur|d’Équateur", "Ecuador"],
+  ["peru", "americas", "peruvian", "Peru", "Perú", "Pérou|du Pérou", "Peru"],
+  ["bolivia", "americas", "bolivian", "Bolivia", "Bolivia", "Bolivie", "Bolivien"],
+  ["brazil", "americas", "brazilian", "Brazil", "Brasil", "Brésil|du Brésil", "Brasilien"],
+  ["chile", "americas", "chilean", "Chile", "Chile", "Chili|du Chili", "Chile"],
+  ["argentina", "americas", "argentine|argentinian", "Argentina", "Argentina", "Argentine|d’Argentine", "Argentinien"],
+  ["uruguay", "americas", "uruguayan", "Uruguay", "Uruguay", "Uruguay|d’Uruguay", "Uruguay"],
+  ["australia", "oceania", "australian", "Australia", "Australia", "Australie|d’Australie", "Australien"],
+  ["new-zealand", "oceania", "new zealand", "New Zealand", "Nueva Zelanda", "Nouvelle-Zélande", "Neuseeland"],
+];
+
+const FROM: Record<Locale, string> = { en: "from", es: "de", fr: "de", de: "aus" };
+
+function names(cells: [string, string, string, string]): Pick<Place, "name" | "from"> {
+  const split = (l: Locale, cell: string) => {
+    const [name, from] = cell.split("|");
+    return { name, from: from ?? `${FROM[l]} ${name}` };
+  };
+  const [en, es, fr, de] = [split("en", cells[0]), split("es", cells[1]), split("fr", cells[2]), split("de", cells[3])];
+  return {
+    name: { en: en.name, es: es.name, fr: fr.name, de: de.name },
+    from: { en: en.from, es: es.from, fr: fr.from, de: de.from },
+  };
+}
+
+export const countries: Place[] = rows.map(([id, region, , ...cells]) => ({ id, region, ...names(cells) }));
+
+export const regionPlaces: Record<Region, Place> = {
+  europe: { id: "europe", region: "europe", ...names(["Europe", "Europa", "Europe|d’Europe", "Europa"]) },
+  asia: { id: "asia", region: "asia", ...names(["Asia", "Asia", "Asie|d’Asie", "Asien"]) },
+  mena: {
+    id: "mena",
+    region: "mena",
+    ...names([
+      "Middle East & North Africa|from the Middle East and North Africa",
+      "Oriente Medio y norte de África",
+      "Moyen-Orient et Maghreb|du Moyen-Orient et du Maghreb",
+      "Naher Osten & Nordafrika|aus dem Nahen Osten und Nordafrika",
+    ]),
+  },
+  africa: {
+    id: "africa",
+    region: "africa",
+    ...names([
+      "Sub-Saharan Africa",
+      "África subsahariana|del África subsahariana",
+      "Afrique subsaharienne|d’Afrique subsaharienne",
+      "Subsahara-Afrika",
+    ]),
+  },
+  americas: {
+    id: "americas",
+    region: "americas",
+    ...names(["The Americas|from the Americas", "América", "Amériques|des Amériques", "Amerika"]),
+  },
+  oceania: { id: "oceania", region: "oceania", ...names(["Oceania", "Oceanía", "Océanie|d’Océanie", "Ozeanien"]) },
+};
+
+const countryMatchers = rows.map(([id, , words], i) => ({ id, i, re: new RegExp(`\\b(?:${words})\\b`) }));
+
+/** Cuisine words that place a recipe in a region without naming a country. */
+const regionMatchers: [Region, RegExp][] = [
+  ["mena", /\b(?:middle eastern|north african|levantine|arab|arabic|maghrebi)\b/],
+  ["africa", /\b(?:west african|east african|central african|african)\b/],
+  ["europe", /\b(?:european|nordic|scandinavian|mediterranean|balkan)\b/],
+  ["americas", /\b(?:caribbean|latin american|south american|central american)\b/],
+  ["asia", /\b(?:asian)\b/],
+  ["oceania", /\b(?:polynesian|pacific)\b/],
+];
+
+const plain = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z]+/g, " ")
+    .trim();
+
+/** Where a dish comes from. When a cuisine names two countries ("Chinese-American"), the first one counts. */
+export function placeOf(cuisineEn: string): { country: string | null; region: Region | null } {
+  const text = plain(cuisineEn);
+  // "Latin American" and the like name a region, not the United States.
+  const regional = regionMatchers.find(([, re]) => re.test(text));
+  let best: { at: number; i: number } | null = null;
+  const forCountries = text.replace(/\b(?:latin|south|central|north) american\b/g, " ");
+  for (const m of countryMatchers) {
+    const at = forCountries.search(m.re);
+    if (at >= 0 && (!best || at < best.at)) best = { at, i: m.i };
+  }
+  if (best) return { country: countries[best.i].id, region: countries[best.i].region };
+  return { country: null, region: regional ? regional[0] : null };
+}

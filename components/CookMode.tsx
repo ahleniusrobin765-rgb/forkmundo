@@ -9,6 +9,7 @@
  * Progress is kept in this browser per recipe and language.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { reportActivity } from "@/lib/activity-kinds";
 import { COOK_LIMITS, clock, findTimers, stepQuestionKind, type CookChatResponse } from "@/lib/cook";
 import { cookDict } from "@/lib/i18n-cook";
 import { browserSupabase } from "@/lib/supabase";
@@ -154,6 +155,10 @@ export function CookMode({
 
   const scroller = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
+  useEffect(() => {
+    if (open) reportActivity(recipeId, "cook");
+  }, [open, recipeId]);
+
   useEffect(() => {
     if (!open || peek || finished) return;
     const el = stepRefs.current[step];

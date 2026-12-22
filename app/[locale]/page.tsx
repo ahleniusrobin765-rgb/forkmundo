@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { ExploreTiles } from "@/components/Explore";
 import { JsonLd } from "@/components/JsonLd";
 import { PostCard } from "@/components/PostCard";
 import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
 import { SearchForm } from "@/components/SearchForm";
 import { Shell } from "@/components/Shell";
-import { SITE_NAME, SITE_URL, categories, getDict, isLocale, sectionPath } from "@/lib/i18n";
+import { SITE_NAME, SITE_URL, getDict, isLocale, sectionPath } from "@/lib/i18n";
+import { exploreHref, getCollections, getTopLists } from "@/lib/explore";
+import { exploreDict } from "@/lib/i18n-explore";
 import { getPosts, postHref, postSummary } from "@/lib/posts";
 import { getSummaries } from "@/lib/recipes";
 import { cardData, homeAlternates, pageMetadata, recipeHrefFor } from "@/lib/routes";
@@ -38,9 +41,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const quick = all.filter((r) => r.quick).slice(0, 4);
   const heroPicks = all.slice(0, 4);
   const recipesPath = sectionPath(locale, "recipes");
-  const counts = categories
-    .map((c) => ({ key: c, label: t.categories[c], n: all.filter((r) => r.category === c).length }))
-    .filter((c) => c.n > 0);
+  const x = exploreDict(locale);
+  const [tops, collections] = await Promise.all([getTopLists(locale), getCollections(locale)]);
+  // A taste of the explore page: two top lists and two collections. "Quick" already has its own row here.
+  const teasers = [...tops.slice(0, 2), ...collections.filter((c) => c.target.id !== "quick").slice(0, 2)];
+  const quickList = collections.find((c) => c.target.id === "quick");
 
   return (
     <Shell locale={locale} alternates={homeAlternates()} current="home">
@@ -123,12 +128,23 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <section className="section wrap">
           <div className="section-head">
             <h2>{t.home.quick}</h2>
+            {quickList ? <Link href={exploreHref(locale, quickList.target)}>{t.recipes.count(quickList.cards.length)} →</Link> : null}
           </div>
           <div className="grid">
             {quick.map((r) => (
               <RecipeCard key={r.id} {...cardData(locale, r)} badge="≤ 30 min" />
             ))}
           </div>
+        </section>
+      ) : null}
+
+      {teasers.length ? (
+        <section className="section wrap">
+          <div className="section-head">
+            <h2>{x.homeTitle}</h2>
+            <Link href={sectionPath(locale, "explore")}>{x.homeLink} →</Link>
+          </div>
+          <ExploreTiles lists={teasers} locale={locale} />
         </section>
       ) : null}
 
@@ -151,19 +167,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </section>
       ) : null}
-
-      <section className="section wrap">
-        <div className="section-head">
-          <h2>{t.home.browse}</h2>
-        </div>
-        <div className="cat-grid">
-          {counts.map((c) => (
-            <Link key={c.key} href={`${recipesPath}#${c.key}`} className="cat-tile">
-              {c.label} <span>{c.n}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       <section className="section wrap">
         <div className="promises">

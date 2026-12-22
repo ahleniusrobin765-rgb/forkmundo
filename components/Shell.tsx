@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getDict, languageNames, locales, sectionPath, type Locale, type SectionKey } from "@/lib/i18n";
+import { exploreDict } from "@/lib/i18n-explore";
 import { LogoMark } from "./Logo";
 import { SearchForm } from "./SearchForm";
 import { ShopNavLink, Toaster } from "./ShopBits";
@@ -35,18 +36,21 @@ export function Shell({
             <Link href={sectionPath(locale, "recipes")} aria-current={current === "recipes" ? "page" : undefined}>
               {t.nav.recipes}
             </Link>
-            <Link href={sectionPath(locale, "blog")} aria-current={current === "blog" ? "page" : undefined}>
+            <Link href={sectionPath(locale, "explore")} aria-current={current === "explore" ? "page" : undefined}>
+              {exploreDict(locale).nav}
+            </Link>
+            <Link
+              href={sectionPath(locale, "blog")}
+              className="hide-sm"
+              aria-current={current === "blog" ? "page" : undefined}
+            >
               {t.nav.blog}
             </Link>
             <Link href={sectionPath(locale, "saved")} aria-current={current === "saved" ? "page" : undefined}>
-              {t.nav.saved}
-            </Link>
-            <Link
-              href={sectionPath(locale, "about")}
-              className="hide-sm"
-              aria-current={current === "about" ? "page" : undefined}
-            >
-              {t.nav.about}
+              <span className="nav-saved-text">{t.nav.saved}</span>
+              <svg className="nav-saved-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+                <path d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.1-8.5 11.1Z" />
+              </svg>
             </Link>
             <Link
               href={`/${locale}/studio`}
@@ -85,6 +89,7 @@ export function Shell({
           </div>
           <nav aria-label="Footer">
             <Link href={sectionPath(locale, "recipes")}>{t.nav.recipes}</Link>
+            <Link href={sectionPath(locale, "explore")}>{exploreDict(locale).nav}</Link>
             <Link href={sectionPath(locale, "cooks")}>{t.cooks.title}</Link>
             <Link href={sectionPath(locale, "blog")}>{t.nav.blog}</Link>
             <Link href={sectionPath(locale, "shopping")}>{t.shopping.title}</Link>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { ExplorePage } from "@/components/Explore";
 import { JsonLd } from "@/components/JsonLd";
 import { PostCard } from "@/components/PostCard";
 import { RecipeBrowser } from "@/components/RecipeBrowser";
@@ -21,6 +22,7 @@ import {
   type Locale,
   type SectionKey,
 } from "@/lib/i18n";
+import { exploreDict } from "@/lib/i18n-explore";
 import { blogAlternates, getPosts, postHref, postSummary } from "@/lib/posts";
 import { getCooks, getSummaries } from "@/lib/recipes";
 import { CookAvatar } from "@/components/CookProfileBits";
@@ -62,6 +64,8 @@ function texts(locale: Locale, key: SectionKey) {
       return { title: t.search.title, description: t.search.intro };
     case "blog":
       return { title: t.blog.title, description: t.blog.intro };
+    case "explore":
+      return { title: exploreDict(locale).title, description: exploreDict(locale).intro };
   }
 }
 
@@ -92,6 +96,8 @@ export default async function SectionPage({ params }: { params: Params }) {
   const t = getDict(locale);
   const { title, description } = texts(locale, key);
   const alternates = sectionAlternates(key);
+
+  if (key === "explore") return <ExplorePage locale={locale} />;
 
   if (key === "recipes") {
     const summaries = await getSummaries(locale);

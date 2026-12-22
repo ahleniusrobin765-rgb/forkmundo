@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { reportActivity } from "@/lib/activity-kinds";
 
 export const SAVED_KEY = "fm:saved";
 
@@ -34,6 +35,7 @@ export function RecipeActions({
     const next = list.includes(id) ? list.filter((x) => x !== id) : [id, ...list];
     window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
     setSaved(next.includes(id));
+    if (next.includes(id)) reportActivity(id, "save");
   };
 
   return (

@@ -142,20 +142,43 @@ function toAuthor(p: ProfileRow): Author | null {
 const missingColumn = (e: { message?: string; code?: string } | null) =>
   Boolean(e && (e.code === "42703" || e.code === "PGRST204" || /column .* does not exist/i.test(e.message ?? "")));
 
+/**
+ * Recipes fetched per request. Next.js does not cache an answer over 2 MB, and without the cache every page and
+ * API call would download all recipes again; one page of 50 is about 0.7 MB. Oldest first, so a new recipe only
+ * changes the last page.
+ */
+const STUDIO_PAGE = 50;
+
 /** Published studio recipes from Supabase. Empty when Supabase is not configured or unreachable. */
 const loadStudio = reactCache(async (): Promise<Recipe[]> => {
   const db = publicSupabase();
   if (!db) return [];
-  const query = (cols: string) =>
-    db.from("recipes").select(`id, data, author:profiles!inner(${cols})`).eq("status", "published");
-  let { data, error } = await query("username, display_name, role, bio, avatar_url");
-  if (missingColumn(error)) ({ data, error } = await query("username, display_name, role, bio"));
-  if (error) {
-    console.error("Could not load studio recipes:", error.message);
-    return [];
+  type Row = { id: string; data: DraftRecipe; author: ProfileRow };
+  const page = (cols: string, from: number) =>
+    db
+      .from("recipes")
+      .select(`id, data, author:profiles!inner(${cols})`)
+      .eq("status", "published")
+      .order("created_at")
+      .order("id")
+      .range(from, from + STUDIO_PAGE - 1);
+  const rows: Row[] = [];
+  let cols = "username, display_name, role, bio, avatar_url";
+  for (;;) {
+    let { data, error } = await page(cols, rows.length);
+    if (missingColumn(error) && cols.includes("avatar_url")) {
+      cols = "username, display_name, role, bio";
+      ({ data, error } = await page(cols, rows.length));
+    }
+    if (error) {
+      console.error("Could not load studio recipes:", error.message);
+      return [];
+    }
+    rows.push(...((data ?? []) as unknown as Row[]));
+    if ((data?.length ?? 0) < STUDIO_PAGE) break;
   }
   const out: Recipe[] = [];
-  for (const row of (data ?? []) as unknown as { id: string; data: DraftRecipe; author: ProfileRow }[]) {
+  for (const row of rows) {
     const author = toAuthor(row.author);
     const recipe = toRecipe({ ...row.data, id: row.id });
     if (!author || !recipe) continue;

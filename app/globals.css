@@ -169,6 +169,10 @@ main:focus {
   color: var(--ink);
 }
 
+.nav-saved-icon {
+  display: none;
+}
+
 .lang {
   position: relative;
 }
@@ -220,15 +224,43 @@ main:focus {
   .site-header .wrap {
     gap: 8px;
   }
-  .nav a {
-    padding: 8px 8px;
-    font-size: 0.9rem;
+  .nav {
+    gap: 2px;
   }
-  .nav .hide-sm {
-    display: none;
+  .nav a {
+    padding: 8px 6px;
+    font-size: 0.88rem;
+  }
+  .nav .basket-link {
+    width: 34px;
+  }
+  .nav svg {
+    flex: none;
+    max-width: none;
+  }
+  .lang summary {
+    padding: 7px 9px;
   }
   .logo span {
     display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav .hide-sm {
+    display: none;
+  }
+  /* A heart instead of the word, so the menu fits on small phones in every language. */
+  .nav .nav-saved-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nav .nav-saved-icon {
+    display: block;
   }
 }
 
@@ -4417,5 +4449,372 @@ html.has-dialog {
   .cook,
   .cook-float {
     display: none !important;
+  }
+}
+
+/* ---------- Explore ---------- */
+.explore-head {
+  padding-bottom: 0;
+}
+
+.explore-head .chips {
+  margin: 20px 0 0;
+}
+
+.explore-section {
+  margin-top: 56px;
+  /* The sticky header must not cover the heading after a jump. */
+  scroll-margin-top: 88px;
+}
+
+.explore-section > h2 {
+  margin-bottom: 4px;
+}
+
+.section-text {
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+
+.top-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 20px;
+}
+
+.top-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.top-card h3 {
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+}
+
+.top-card h3 a {
+  text-decoration: none;
+}
+
+.top-card h3 a:hover,
+.top-card li a:hover .top-name,
+.region h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.top-card ol {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.top-card li a {
+  display: grid;
+  grid-template-columns: 22px 60px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 7px 0;
+  text-decoration: none;
+}
+
+.top-num {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--tomato);
+  text-align: center;
+}
+
+.top-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.top-thumb > *,
+.country-face > *,
+.tile-media > *,
+.rank-media > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.top-name {
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.top-name small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.top-more {
+  margin-top: auto;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--tomato);
+  text-decoration: none;
+}
+
+.region {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 8px 32px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.region h3 {
+  margin: 0;
+  padding-top: 8px;
+}
+
+.region h3 a {
+  text-decoration: none;
+}
+
+.region h3 small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.88rem;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.region ul,
+.country-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.country-row {
+  margin-bottom: 28px;
+}
+
+.country-row small {
+  color: var(--muted);
+}
+
+.country {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 16px 5px 5px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.country:hover {
+  border-color: var(--ink);
+}
+
+.country-face {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.country small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 45%), 1fr));
+  gap: 24px 20px;
+}
+
+.tile {
+  display: block;
+  text-decoration: none;
+}
+
+.tile-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.tile strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.tile:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tile small {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.rank-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 900px;
+}
+
+.rank-list li {
+  border-top: 1px solid var(--line);
+}
+
+.rank-list li > a {
+  display: grid;
+  grid-template-columns: 52px 168px 1fr auto;
+  gap: 22px;
+  align-items: center;
+  padding: 18px 0;
+  text-decoration: none;
+}
+
+.rank-num {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--tomato);
+  text-align: center;
+}
+
+.rank-media {
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.rank-text strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.rank-list li > a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rank-desc {
+  display: block;
+  margin: 4px 0 8px;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.rank-stat {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .cat-tile {
+    gap: 8px;
+    padding: 16px 14px;
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 760px) {
+  /* Top lists are swiped sideways, so the rest of the page is not a long way down. */
+  .top-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(300px, 84%);
+    gap: 12px;
+    margin: 0 -20px;
+    padding: 0 20px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 20px;
+  }
+  .top-card {
+    padding: 18px 18px 16px;
+    scroll-snap-align: start;
+  }
+  .top-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .region {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .region h3 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 0;
+  }
+  .tile-grid {
+    gap: 20px 14px;
+  }
+  .rank-list li > a {
+    grid-template-columns: 30px 92px 1fr;
+    gap: 4px 14px;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    padding: 16px 0;
+  }
+  .rank-num,
+  .rank-media {
+    grid-row: 1 / span 2;
+  }
+  .rank-num {
+    font-size: 1.8rem;
+    padding-top: 2px;
+  }
+  .rank-text strong {
+    font-size: 1.1rem;
+  }
+  .rank-desc {
+    display: none;
+  }
+  .rank-text .card-meta {
+    margin-top: 4px;
+  }
+  .rank-stat {
+    grid-column: 3;
+    font-size: 0.92rem;
   }
 }

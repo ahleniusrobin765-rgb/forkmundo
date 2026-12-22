@@ -24,6 +24,7 @@ export const sections = {
   cooks: { en: "cooks", es: "cocineros", fr: "cuisiniers", de: "koeche" },
   search: { en: "search", es: "buscar", fr: "recherche", de: "suche" },
   blog: { en: "blog", es: "blog", fr: "blog", de: "blog" },
+  explore: { en: "explore", es: "explorar", fr: "explorer", de: "entdecken" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type SectionKey = keyof typeof sections;
@@ -64,14 +65,13 @@ type Dict = {
   tagline: string;
   metaDescription: string;
   skipToContent: string;
-  nav: { recipes: string; saved: string; about: string; studio: string; search: string; blog: string };
+  nav: { recipes: string; saved: string; studio: string; search: string; blog: string };
   home: {
     heroTitle: string;
     heroText: string;
     heroCta: string;
     latest: string;
     quick: string;
-    browse: string;
     promiseTitle: string;
     promises: { title: string; text: string }[];
   };
@@ -152,7 +152,7 @@ const dicts: Record<Locale, Dict> = {
     skipToContent: "Skip to content",
     metaDescription:
       "Tested everyday recipes from around the world: quick dinners, one-pan meals, vegetarian favourites and easy baking, in metric or US measurements.",
-    nav: { recipes: "Recipes", saved: "Saved", about: "About", studio: "Studio", search: "Search", blog: "Blog" },
+    nav: { recipes: "Recipes", saved: "Saved", studio: "Studio", search: "Search", blog: "Blog" },
     home: {
       heroTitle: "Easy recipes for any night of the week",
       heroText:
@@ -160,7 +160,6 @@ const dicts: Record<Locale, Dict> = {
       heroCta: "Browse all recipes",
       latest: "New recipes",
       quick: "Ready in 30 minutes or less",
-      browse: "Browse by category",
       promiseTitle: "How we write our recipes",
       promises: [
         { title: "Straight to the recipe", text: "No life stories. Ingredients and steps come first." },
@@ -258,7 +257,7 @@ const dicts: Record<Locale, Dict> = {
       body: [
         "Forkmundo does not use advertising or tracking cookies and you do not need an account.",
         "Saved recipes, your shopping list and your unit preference are stored only in your own browser (local storage). To sort the shopping list into store sections, or when you change it with AI, the item names (never who you are) are sent to our AI provider, Anthropic.",
-        "We may use privacy-friendly, cookie-free visitor statistics that count page views without identifying you.",
+        "We may use privacy-friendly, cookie-free visitor statistics that count page views without identifying you. For our “most popular” lists we also count how often each recipe is opened, cooked and saved. To count each visitor only once a day we use a one-way code made from the network address; it changes every day, is deleted after a few days and is never linked to the counts.",
         "Forkmundo accounts are optional. If you create one to write recipes, we store your email address, your profile and your recipes in our database (Supabase, EU). Your login is kept in your browser’s local storage, not in a cookie.",
         "When you use “Change with AI” on a recipe, the recipe and what you asked for are sent to our AI provider, Anthropic, to write your version. Your version is saved only in your own browser. To prevent abuse we count AI requests: per network address if you are not logged in (3 a day), stored only as a one-way code that changes every day and is deleted after a few days, or per account if you are logged in (5 a day).",
       ],
@@ -275,7 +274,7 @@ const dicts: Record<Locale, Dict> = {
     skipToContent: "Saltar al contenido",
     metaDescription:
       "Recetas probadas de todo el mundo para el día a día: cenas rápidas, platos en una sola bandeja, opciones vegetarianas y repostería fácil, con pasos claros.",
-    nav: { recipes: "Recetas", saved: "Guardadas", about: "Nosotros", studio: "Estudio", search: "Buscar", blog: "Blog" },
+    nav: { recipes: "Recetas", saved: "Guardadas", studio: "Estudio", search: "Buscar", blog: "Blog" },
     home: {
       heroTitle: "Recetas fáciles para cualquier día de la semana",
       heroText:
@@ -283,7 +282,6 @@ const dicts: Record<Locale, Dict> = {
       heroCta: "Ver todas las recetas",
       latest: "Recetas nuevas",
       quick: "Listas en 30 minutos o menos",
-      browse: "Explorar por categoría",
       promiseTitle: "Cómo escribimos nuestras recetas",
       promises: [
         { title: "Directo a la receta", text: "Sin historias largas. Primero los ingredientes y los pasos." },
@@ -381,7 +379,7 @@ const dicts: Record<Locale, Dict> = {
       body: [
         "Forkmundo no utiliza cookies publicitarias ni de seguimiento y no necesitas una cuenta.",
         "Las recetas guardadas y tu lista de la compra se almacenan solo en tu navegador (almacenamiento local). Para ordenar la lista por secciones, o cuando la cambias con IA, los nombres de los productos (nunca quién eres) se envían a nuestro proveedor de IA, Anthropic.",
-        "Podemos usar estadísticas de visitas sin cookies que cuentan páginas vistas sin identificarte.",
+        "Podemos usar estadísticas de visitas sin cookies que cuentan páginas vistas sin identificarte. Para nuestras listas de recetas populares también contamos cuántas veces se abre, se cocina y se guarda cada receta. Para contar a cada visitante una sola vez al día usamos un código irreversible creado a partir de la dirección de red, que cambia cada día, se borra a los pocos días y nunca se vincula a los recuentos.",
         "Las cuentas de Forkmundo son opcionales. Si creas una para escribir recetas, guardamos tu correo, tu perfil y tus recetas en nuestra base de datos (Supabase, UE). Tu sesión se guarda en el almacenamiento local de tu navegador, no en una cookie.",
         "Cuando usas «Cambiar con IA» en una receta, la receta y lo que pides se envían a nuestro proveedor de IA, Anthropic, para escribir tu versión. Tu versión se guarda solo en tu navegador. Para evitar abusos contamos las peticiones a la IA: por dirección de red si no has iniciado sesión (3 al día), guardada solo como un código irreversible que cambia cada día y se borra a los pocos días, o por cuenta si has iniciado sesión (5 al día).",
       ],
@@ -398,7 +396,7 @@ const dicts: Record<Locale, Dict> = {
     skipToContent: "Aller au contenu",
     metaDescription:
       "Recettes du quotidien testées, venues du monde entier : dîners rapides, plats sur une plaque, idées végétariennes et pâtisserie facile, étape par étape.",
-    nav: { recipes: "Recettes", saved: "Favoris", about: "À propos", studio: "Studio", search: "Rechercher", blog: "Blog" },
+    nav: { recipes: "Recettes", saved: "Favoris", studio: "Studio", search: "Rechercher", blog: "Blog" },
     home: {
       heroTitle: "Des recettes faciles pour tous les soirs de la semaine",
       heroText:
@@ -406,7 +404,6 @@ const dicts: Record<Locale, Dict> = {
       heroCta: "Voir toutes les recettes",
       latest: "Nouvelles recettes",
       quick: "Prêtes en 30 minutes ou moins",
-      browse: "Parcourir par catégorie",
       promiseTitle: "Notre façon d’écrire les recettes",
       promises: [
         { title: "Directement à la recette", text: "Pas de longs récits. Les ingrédients et les étapes d’abord." },
@@ -504,7 +501,7 @@ const dicts: Record<Locale, Dict> = {
       body: [
         "Forkmundo n’utilise pas de cookies publicitaires ni de traçage, et aucun compte n’est nécessaire.",
         "Vos recettes favorites et votre liste de courses sont enregistrées uniquement dans votre navigateur (stockage local). Pour trier la liste par rayon, ou quand vous la modifiez avec l’IA, les noms des articles (jamais votre identité) sont envoyés à notre fournisseur d’IA, Anthropic.",
-        "Nous pouvons utiliser des statistiques de visite sans cookies, qui comptent les pages vues sans vous identifier.",
+        "Nous pouvons utiliser des statistiques de visite sans cookies, qui comptent les pages vues sans vous identifier. Pour nos listes de recettes populaires, nous comptons aussi combien de fois chaque recette est ouverte, cuisinée et enregistrée. Pour ne compter chaque visiteur qu’une fois par jour, nous utilisons un code irréversible créé à partir de l’adresse réseau ; il change chaque jour, est supprimé au bout de quelques jours et n’est jamais associé aux totaux.",
         "Les comptes Forkmundo sont facultatifs. Si vous en créez un pour écrire des recettes, nous enregistrons votre adresse e-mail, votre profil et vos recettes dans notre base de données (Supabase, UE). Votre connexion est conservée dans le stockage local de votre navigateur, pas dans un cookie.",
         "Lorsque vous utilisez « Modifier avec l’IA » sur une recette, la recette et votre demande sont envoyées à notre fournisseur d’IA, Anthropic, pour rédiger votre version. Votre version est enregistrée uniquement dans votre navigateur. Pour éviter les abus, nous comptons les demandes à l’IA : par adresse réseau si vous n’êtes pas connecté (3 par jour), conservée seulement sous forme de code irréversible qui change chaque jour et est supprimé au bout de quelques jours, ou par compte si vous êtes connecté (5 par jour).",
       ],
@@ -526,7 +523,7 @@ const dicts: Record<Locale, Dict> = {
     skipToContent: "Zum Inhalt springen",
     metaDescription:
       "Erprobte Alltagsrezepte aus aller Welt: schnelle Abendessen, Gerichte vom Blech, vegetarische Lieblinge und einfaches Backen, mit klaren Schritten.",
-    nav: { recipes: "Rezepte", saved: "Merkliste", about: "Über uns", studio: "Studio", search: "Suchen", blog: "Blog" },
+    nav: { recipes: "Rezepte", saved: "Merkliste", studio: "Studio", search: "Suchen", blog: "Blog" },
     home: {
       heroTitle: "Einfache Rezepte für jeden Tag der Woche",
       heroText:
@@ -534,7 +531,6 @@ const dicts: Record<Locale, Dict> = {
       heroCta: "Alle Rezepte ansehen",
       latest: "Neue Rezepte",
       quick: "In 30 Minuten oder weniger fertig",
-      browse: "Nach Kategorie stöbern",
       promiseTitle: "So schreiben wir unsere Rezepte",
       promises: [
         { title: "Direkt zum Rezept", text: "Keine langen Geschichten. Zutaten und Schritte zuerst." },
@@ -632,7 +628,7 @@ const dicts: Record<Locale, Dict> = {
       body: [
         "Forkmundo verwendet keine Werbe- oder Tracking-Cookies, und du brauchst kein Konto.",
         "Gemerkte Rezepte und deine Einkaufsliste werden nur in deinem eigenen Browser (lokaler Speicher) gespeichert. Zum Sortieren der Liste nach Abteilungen oder wenn du sie mit KI anpasst, werden die Artikelnamen (nie, wer du bist) an unseren KI-Anbieter Anthropic gesendet.",
-        "Wir nutzen eventuell datenschutzfreundliche Besucherstatistiken ohne Cookies, die Seitenaufrufe zählen, ohne dich zu identifizieren.",
+        "Wir nutzen eventuell datenschutzfreundliche Besucherstatistiken ohne Cookies, die Seitenaufrufe zählen, ohne dich zu identifizieren. Für unsere Beliebtheitslisten zählen wir außerdem, wie oft jedes Rezept geöffnet, gekocht und gemerkt wird. Damit jeder Besuch nur einmal am Tag zählt, nutzen wir einen nicht umkehrbaren Code aus der Netzwerkadresse; er ändert sich täglich, wird nach wenigen Tagen gelöscht und nie mit den Zahlen verknüpft.",
         "Ein Forkmundo-Konto ist freiwillig. Wenn du eines anlegst, um Rezepte zu schreiben, speichern wir deine E-Mail-Adresse, dein Profil und deine Rezepte in unserer Datenbank (Supabase, EU). Deine Anmeldung wird im lokalen Speicher deines Browsers abgelegt, nicht in einem Cookie.",
         "Wenn du bei einem Rezept „Mit KI anpassen“ nutzt, werden das Rezept und dein Wunsch an unseren KI-Anbieter Anthropic gesendet, um deine Version zu schreiben. Deine Version wird nur in deinem Browser gespeichert. Um Missbrauch zu verhindern, zählen wir KI-Anfragen: ohne Anmeldung pro Netzwerkadresse (3 pro Tag), gespeichert nur als nicht umkehrbarer Code, der sich täglich ändert und nach wenigen Tagen gelöscht wird, mit Anmeldung pro Konto (5 pro Tag).",
       ],

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CookAvatar, CookBanner, CookLinks } from "@/components/CookProfileBits";
+import { CountView } from "@/components/CountView";
+import { ExploreListPage } from "@/components/Explore";
 import { JsonLd } from "@/components/JsonLd";
 import { PostArt, PostCard } from "@/components/PostCard";
 import { RecipeActions } from "@/components/RecipeActions";
@@ -23,6 +25,7 @@ import {
   VersionTitle,
   VersionedInteractive,
 } from "@/components/RecipeVersion";
+import { exploreAlternates, exploreTargetFor, getExploreList, getExploreParams } from "@/lib/explore";
 import { originalVersion, presetsToHide } from "@/lib/adapt";
 import { Shell } from "@/components/Shell";
 import { SITE_NAME, SITE_URL, getDict, isLocale, locales, sectionPath, sections, type Locale } from "@/lib/i18n";
@@ -50,8 +53,9 @@ export const dynamicParams = true;
 export const revalidate = 300;
 
 export async function generateStaticParams() {
-  const [recipes, posts] = await Promise.all([getAllRecipes(), getAllPosts()]);
+  const [recipes, posts, explore] = await Promise.all([getAllRecipes(), getAllPosts(), getExploreParams()]);
   return locales.flatMap((locale) => [
+    ...explore.filter((e) => e.locale === locale).map(({ slug }) => ({ locale, section: sections.explore[locale], slug })),
     ...recipes
       .filter((r) => r.locales[locale])
       .map((r) => ({ locale, section: sections.recipes[locale], slug: r.locales[locale]!.slug })),
@@ -84,10 +88,30 @@ async function loadPost(params: Params) {
   return post ? { locale, post } : null;
 }
 
+async function loadExplore(params: Params) {
+  const { locale, section, slug } = await params;
+  if (!isLocale(locale) || section !== sections.explore[locale]) return null;
+  const target = exploreTargetFor(locale, slug);
+  return target ? { locale, target } : null;
+}
+
 const cookAlternates = (username: string): Alternates =>
   Object.fromEntries(locales.map((l) => [l, `${sectionPath(l, "cooks")}/${username}`])) as Alternates;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const e = await loadExplore(params);
+  if (e) {
+    const list = await getExploreList(e.locale, e.target);
+    if (!list) return {};
+    return pageMetadata({
+      locale: e.locale,
+      alternates: await exploreAlternates(e.target),
+      title: list.title,
+      description: list.description,
+      indexable: list.indexed,
+      image: list.cards.find((c) => c.recipe.image)?.recipe.image,
+    });
+  }
   const r = await load(params);
   if (!r) {
     const p = await loadPost(params);
@@ -389,6 +413,8 @@ async function PostPage({ locale, post }: { locale: Locale; post: Post }) {
 }
 
 export default async function RecipePage({ params }: { params: Params }) {
+  const e = await loadExplore(params);
+  if (e) return (await ExploreListPage(e)) ?? notFound();
   const r = await load(params);
   if (!r) {
     const p = await loadPost(params);
@@ -411,6 +437,7 @@ export default async function RecipePage({ params }: { params: Params }) {
   return (
     <Shell locale={locale} alternates={recipeAlternates(recipe)} current="recipes">
       <JsonLd data={recipeJsonLd(recipe, locale)} />
+      <CountView id={recipe.id} />
       <RecipeVersionProvider
         recipeId={recipe.id}
         locale={locale}
