@@ -131,7 +131,7 @@ provider (e.g. Resend) under Authentication → Emails → SMTP settings.
 3. Ingredients: `qty` + `unit` (`g`, `kg`, `ml`, `l`, `tsp`, `tbsp`, `pc`, `clove`, `pinch`, `can`, `bunch`, `slice`, or `null`) and a name per language. Use metric; US units are computed for English.
 4. In steps, write oven temperatures as `{{t:200}}` (°C) and pan sizes as `{{cm:23}}` or `{{cm:23x13}}`.
 5. Keep `description` under ~155 characters (meta description).
-6. Optional `image`: a path under `public/` (e.g. `/images/recipes/<id>.webp`, 1600×1200). Until then a drawn placeholder is shown.
+6. Optional `image`: a path under `public/` (e.g. `/images/recipes/<id>.webp`, 1600×1200). Until then the recipe is left out of every list (home, explore, all recipes, search, related) and only its own page works, with a drawn placeholder.
 7. Optional `drinks` per language: `{ "intro": "…", "drinks": [{ "kind", "alcoholFree", "name", "style", "why" }] }`, 4 drinks with at
    least 2 alcohol-free (breakfast and bakes mostly alcohol-free). `kind` is one of `redWine`, `whiteWine`, `roseWine`, `sparkling`, `beer`,
    `cider`, `cocktail`, `spirit`, `soft`, `tea`, `coffee` and must be the same in every language. Generic drinks only (grape, style, region),

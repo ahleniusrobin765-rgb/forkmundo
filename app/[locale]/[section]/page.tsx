@@ -210,7 +210,8 @@ export default async function SectionPage({ params }: { params: Params }) {
   }
 
   if (key === "saved") {
-    const cards = (await getSummaries(locale)).map((s) => cardData(locale, s));
+    // A recipe someone saved stays in their list even if it has no photo.
+    const cards = (await getSummaries(locale, { withoutPhoto: true })).map((s) => cardData(locale, s));
     return (
       <Shell locale={locale} alternates={alternates} current="saved">
         <div className="wrap">

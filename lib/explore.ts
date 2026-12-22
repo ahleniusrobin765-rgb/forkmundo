@@ -10,7 +10,7 @@ import { countries, placeOf, regionPlaces, regions, type Place, type Region } fr
 import { slugify } from "./draft";
 import { getDict, locales, sectionPath, type Locale } from "./i18n";
 import { exploreDict, type CollectionId, type TopId } from "./i18n-explore";
-import { getAllRecipes, hasLanguage, summarize, totalMinutes, type Recipe } from "./recipes";
+import { getBrowsableRecipes, hasLanguage, summarize, totalMinutes, type Recipe } from "./recipes";
 import { cardData, type Alternates } from "./routes";
 
 export type CardData = ReturnType<typeof cardData>;
@@ -144,7 +144,7 @@ export const exploreTargetFor = (locale: Locale, slug: string): ExploreTarget | 
  * parameters) React does not share it, so load it once there and pass it on.
  */
 const load = reactCache(async () => {
-  const [recipes, activity] = await Promise.all([getAllRecipes(), getActivity()]);
+  const [recipes, activity] = await Promise.all([getBrowsableRecipes(), getActivity()]);
   const places = new Map(recipes.map((r) => [r.id, placeOf(r.locales.en?.cuisine ?? "")]));
   return { recipes, activity, places };
 });
