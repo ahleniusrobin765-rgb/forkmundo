@@ -139,19 +139,24 @@ export const exploreTargetFor = (locale: Locale, slug: string): ExploreTarget | 
 
 /* ---------- Contents ---------- */
 
+/**
+ * Everything the pages below are made from. Shared within one page render; outside of one (sitemap, build
+ * parameters) React does not share it, so load it once there and pass it on.
+ */
 const load = reactCache(async () => {
   const [recipes, activity] = await Promise.all([getAllRecipes(), getActivity()]);
   const places = new Map(recipes.map((r) => [r.id, placeOf(r.locales.en?.cuisine ?? "")]));
   return { recipes, activity, places };
 });
 
+type Data = Awaited<ReturnType<typeof load>>;
+
 const card = (r: Recipe, locale: Locale): CardData => cardData(locale, summarize(r, locale));
 
 type Entry = { recipe: Recipe; stat: string | null };
 
 /** The recipes behind one page, in the order they are shown. */
-async function entriesFor(target: ExploreTarget, locale: Locale): Promise<Entry[]> {
-  const { recipes, activity, places } = await load();
+function entriesFor({ recipes, activity, places }: Data, target: ExploreTarget, locale: Locale): Entry[] {
   const mine = recipes.filter((r) => hasLanguage(r, locale));
   if (target.kind === "top") {
     const rule = topRules[target.id];
@@ -176,9 +181,9 @@ const isShown = (target: ExploreTarget, count: number) =>
   count >= (target.kind === "top" ? TOP_SIZE : target.kind === "collection" ? MIN_COLLECTION : 1);
 const isIndexed = (target: ExploreTarget, count: number) => isShown(target, count) && count >= MIN_INDEXED;
 
-async function alternatesWhere(target: ExploreTarget, test: (t: ExploreTarget, n: number) => boolean): Promise<Alternates> {
+function alternatesWhere(data: Data, target: ExploreTarget, test: (t: ExploreTarget, n: number) => boolean): Alternates {
   const out: Alternates = {};
-  for (const l of locales) if (test(target, (await entriesFor(target, l)).length)) out[l] = exploreHref(l, target);
+  for (const l of locales) if (test(target, entriesFor(data, target, l).length)) out[l] = exploreHref(l, target);
   return out;
 }
 
@@ -191,9 +196,8 @@ export type ExploreList = {
   indexed: boolean;
 };
 
-/** One top list, collection, country or region in one language, or null when it has too little in it. */
-export async function getExploreList(locale: Locale, target: ExploreTarget): Promise<ExploreList | null> {
-  const entries = await entriesFor(target, locale);
+function buildList(data: Data, locale: Locale, target: ExploreTarget): ExploreList | null {
+  const entries = entriesFor(data, target, locale);
   if (!isShown(target, entries.length)) return null;
   const t = exploreDict(locale);
   const base = {
@@ -212,17 +216,21 @@ export async function getExploreList(locale: Locale, target: ExploreTarget): Pro
   };
 }
 
-export const exploreAlternates = (target: ExploreTarget) => alternatesWhere(target, isShown);
+/** One top list, collection, country or region in one language, or null when it has too little in it. */
+export const getExploreList = async (locale: Locale, target: ExploreTarget) => buildList(await load(), locale, target);
+
+export const exploreAlternates = async (target: ExploreTarget) => alternatesWhere(await load(), target, isShown);
 
 const present = <T,>(x: T | null): x is T => x !== null;
 
-export async function getTopLists(locale: Locale): Promise<ExploreList[]> {
-  return (await Promise.all(topIds.map((id) => getExploreList(locale, { kind: "top", id })))).filter(present);
-}
+const topLists = (data: Data, locale: Locale) => topIds.map((id) => buildList(data, locale, { kind: "top", id })).filter(present);
+const collections = (data: Data, locale: Locale) =>
+  collectionOrder()
+    .map((id) => buildList(data, locale, { kind: "collection", id }))
+    .filter(present);
 
-export async function getCollections(locale: Locale): Promise<ExploreList[]> {
-  return (await Promise.all(collectionOrder().map((id) => getExploreList(locale, { kind: "collection", id })))).filter(present);
-}
+export const getTopLists = async (locale: Locale) => topLists(await load(), locale);
+export const getCollections = async (locale: Locale) => collections(await load(), locale);
 
 export type RegionGroup = { region: Region; name: string; href: string; count: number; countries: CountryLink[] };
 export type CountryLink = { id: string; name: string; href: string; count: number; image: CardData["recipe"] };
@@ -256,12 +264,15 @@ export async function getWorld(locale: Locale): Promise<RegionGroup[]> {
 }
 
 /** Pages worth building ahead of a visit: the lists and collections. Countries are built on the first visit. */
-export async function getExploreParams(locale: Locale): Promise<string[]> {
-  return [...(await getTopLists(locale)), ...(await getCollections(locale))].map((l) => exploreSlug(l.target, locale));
+export async function getExploreParams(): Promise<{ locale: Locale; slug: string }[]> {
+  const data = await load();
+  return locales.flatMap((locale) =>
+    [...topLists(data, locale), ...collections(data, locale)].map((l) => ({ locale, slug: exploreSlug(l.target, locale) })),
+  );
 }
 
 /** Addresses per language of every explore page that search engines should know. */
 export async function getExploreSitemap(): Promise<Alternates[]> {
-  const all = await Promise.all(allTargets.map((t) => alternatesWhere(t, isIndexed)));
-  return all.filter((a) => Object.keys(a).length > 0);
+  const data = await load();
+  return allTargets.map((t) => alternatesWhere(data, t, isIndexed)).filter((a) => Object.keys(a).length > 0);
 }

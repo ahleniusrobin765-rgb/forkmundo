@@ -48,7 +48,7 @@ function TopCard({ list, locale }: { list: ExploreList; locale: Locale }) {
                 <Photo recipe={c.recipe} />
               </span>
               <span className="top-name">
-                {c.recipe.title}
+                <span className="top-title">{c.recipe.title}</span>
                 {c.stat ? <small>{c.stat}</small> : null}
               </span>
             </Link>

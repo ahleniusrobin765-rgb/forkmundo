@@ -53,14 +53,9 @@ export const dynamicParams = true;
 export const revalidate = 300;
 
 export async function generateStaticParams() {
-  const [recipes, posts] = await Promise.all([getAllRecipes(), getAllPosts()]);
-  const explore = await Promise.all(
-    locales.map(async (locale) =>
-      (await getExploreParams(locale)).map((slug) => ({ locale, section: sections.explore[locale], slug })),
-    ),
-  );
-  return locales.flatMap((locale, i) => [
-    ...explore[i],
+  const [recipes, posts, explore] = await Promise.all([getAllRecipes(), getAllPosts(), getExploreParams()]);
+  return locales.flatMap((locale) => [
+    ...explore.filter((e) => e.locale === locale).map(({ slug }) => ({ locale, section: sections.explore[locale], slug })),
     ...recipes
       .filter((r) => r.locales[locale])
       .map((r) => ({ locale, section: sections.recipes[locale], slug: r.locales[locale]!.slug })),
