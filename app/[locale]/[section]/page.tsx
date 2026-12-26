@@ -22,13 +22,15 @@ import {
   type Locale,
   type SectionKey,
 } from "@/lib/i18n";
-import { exploreDict } from "@/lib/i18n-explore";
+import { categoryHref, exploreDict } from "@/lib/i18n-explore";
+import { fitTitle, sectionSeo } from "@/lib/seo";
 import { blogAlternates, getPosts, postHref, postSummary } from "@/lib/posts";
 import { getCooks, getSummaries } from "@/lib/recipes";
 import { CookAvatar } from "@/components/CookProfileBits";
 import { absolute, cardData, pageMetadata, recipeHrefFor, sectionAlternates } from "@/lib/routes";
 
-export const dynamicParams = false;
+/** Unknown sections get notFound() below, which shows the site's own 404 page. */
+export const dynamicParams = true;
 export const revalidate = 300;
 
 export function generateStaticParams() {
@@ -74,15 +76,17 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, section } = await params;
   const r = resolve(locale, section);
   if (!r) return {};
-  const { title, description } = texts(r.locale, r.key);
+  const own = texts(r.locale, r.key);
+  const { title, description } = sectionSeo[r.key]?.[r.locale] ?? own;
+  const titles = { title: fitTitle(title), shareTitle: title };
   if (r.key === "blog") {
     const hasPosts = (await getPosts(r.locale)).length > 0;
-    return pageMetadata({ locale: r.locale, alternates: await blogAlternates(r.locale), title, description, indexable: hasPosts });
+    return pageMetadata({ locale: r.locale, alternates: await blogAlternates(r.locale), ...titles, description, indexable: hasPosts });
   }
   return pageMetadata({
     locale: r.locale,
     alternates: sectionAlternates(r.key),
-    title,
+    ...titles,
     description,
     indexable: r.key !== "saved" && r.key !== "shopping" && r.key !== "cooks" && r.key !== "search",
   });
@@ -134,11 +138,10 @@ export default async function SectionPage({ params }: { params: Params }) {
   }
 
   if (key === "search") {
-    const recipesPath = sectionPath(locale, "recipes");
     const counts = await getSummaries(locale);
     const browse = categories
       .filter((c) => counts.some((s) => s.category === c))
-      .map((c) => ({ href: `${recipesPath}#${c}`, label: t.categories[c] }));
+      .map((c) => ({ href: categoryHref(locale, c), label: t.categories[c] }));
     return (
       <Shell locale={locale} alternates={alternates} current="search">
         <div className="wrap">

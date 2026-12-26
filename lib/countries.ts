@@ -6,7 +6,7 @@
  * is placed in a region only, and one that names neither ("International") is left out.
  * Slugs come from the names below, so changing a name changes the page's address.
  */
-import type { Locale } from "./i18n";
+import { locales, type Locale } from "./i18n";
 
 export const regions = ["europe", "asia", "mena", "africa", "americas", "oceania"] as const;
 export type Region = (typeof regions)[number];
@@ -109,6 +109,107 @@ const rows: Row[] = [
   ["australia", "oceania", "australian", "Australia", "Australia", "Australie|d’Australie", "Australien"],
   ["new-zealand", "oceania", "new zealand", "New Zealand", "Nueva Zelanda", "Nouvelle-Zélande", "Neuseeland"],
 ];
+
+/**
+ * Country or region id → the word in "Italian recipes", "Recetas italianas", "Recettes italiennes" and
+ * "Italienische Rezepte" (en, es, fr, de), which is how people search. A place without one is called "Recipes from …".
+ */
+const adjectives: Record<string, [string, string, string, string]> = {
+  italy: ["Italian", "italianas", "italiennes", "Italienische"],
+  france: ["French", "francesas", "françaises", "Französische"],
+  spain: ["Spanish", "españolas", "espagnoles", "Spanische"],
+  portugal: ["Portuguese", "portuguesas", "portugaises", "Portugiesische"],
+  greece: ["Greek", "griegas", "grecques", "Griechische"],
+  "united-kingdom": ["British", "británicas", "britanniques", "Britische"],
+  ireland: ["Irish", "irlandesas", "irlandaises", "Irische"],
+  germany: ["German", "alemanas", "allemandes", "Deutsche"],
+  austria: ["Austrian", "austriacas", "autrichiennes", "Österreichische"],
+  switzerland: ["Swiss", "suizas", "suisses", "Schweizer"],
+  belgium: ["Belgian", "belgas", "belges", "Belgische"],
+  netherlands: ["Dutch", "holandesas", "néerlandaises", "Niederländische"],
+  sweden: ["Swedish", "suecas", "suédoises", "Schwedische"],
+  norway: ["Norwegian", "noruegas", "norvégiennes", "Norwegische"],
+  denmark: ["Danish", "danesas", "danoises", "Dänische"],
+  finland: ["Finnish", "finlandesas", "finlandaises", "Finnische"],
+  iceland: ["Icelandic", "islandesas", "islandaises", "Isländische"],
+  poland: ["Polish", "polacas", "polonaises", "Polnische"],
+  czechia: ["Czech", "checas", "tchèques", "Tschechische"],
+  hungary: ["Hungarian", "húngaras", "hongroises", "Ungarische"],
+  romania: ["Romanian", "rumanas", "roumaines", "Rumänische"],
+  bulgaria: ["Bulgarian", "búlgaras", "bulgares", "Bulgarische"],
+  croatia: ["Croatian", "croatas", "croates", "Kroatische"],
+  serbia: ["Serbian", "serbias", "serbes", "Serbische"],
+  ukraine: ["Ukrainian", "ucranianas", "ukrainiennes", "Ukrainische"],
+  russia: ["Russian", "rusas", "russes", "Russische"],
+  georgia: ["Georgian", "georgianas", "géorgiennes", "Georgische"],
+  india: ["Indian", "indias", "indiennes", "Indische"],
+  pakistan: ["Pakistani", "pakistaníes", "pakistanaises", "Pakistanische"],
+  bangladesh: ["Bangladeshi", "bangladesíes", "bangladaises", "Bangladeschische"],
+  "sri-lanka": ["Sri Lankan", "esrilanquesas", "srilankaises", "Sri-lankische"],
+  nepal: ["Nepalese", "nepalíes", "népalaises", "Nepalesische"],
+  china: ["Chinese", "chinas", "chinoises", "Chinesische"],
+  taiwan: ["Taiwanese", "taiwanesas", "taïwanaises", "Taiwanische"],
+  japan: ["Japanese", "japonesas", "japonaises", "Japanische"],
+  "south-korea": ["Korean", "coreanas", "coréennes", "Koreanische"],
+  thailand: ["Thai", "tailandesas", "thaïlandaises", "Thailändische"],
+  vietnam: ["Vietnamese", "vietnamitas", "vietnamiennes", "Vietnamesische"],
+  cambodia: ["Cambodian", "camboyanas", "cambodgiennes", "Kambodschanische"],
+  laos: ["Laotian", "laosianas", "laotiennes", "Laotische"],
+  myanmar: ["Burmese", "birmanas", "birmanes", "Burmesische"],
+  indonesia: ["Indonesian", "indonesias", "indonésiennes", "Indonesische"],
+  malaysia: ["Malaysian", "malasias", "malaisiennes", "Malaysische"],
+  singapore: ["Singaporean", "singapurenses", "singapouriennes", "Singapurische"],
+  philippines: ["Filipino", "filipinas", "philippines", "Philippinische"],
+  uzbekistan: ["Uzbek", "uzbekas", "ouzbèkes", "Usbekische"],
+  afghanistan: ["Afghan", "afganas", "afghanes", "Afghanische"],
+  turkey: ["Turkish", "turcas", "turques", "Türkische"],
+  lebanon: ["Lebanese", "libanesas", "libanaises", "Libanesische"],
+  syria: ["Syrian", "sirias", "syriennes", "Syrische"],
+  israel: ["Israeli", "israelíes", "israéliennes", "Israelische"],
+  palestine: ["Palestinian", "palestinas", "palestiniennes", "Palästinensische"],
+  jordan: ["Jordanian", "jordanas", "jordaniennes", "Jordanische"],
+  iran: ["Persian", "persas", "iraniennes", "Persische"],
+  iraq: ["Iraqi", "iraquíes", "irakiennes", "Irakische"],
+  egypt: ["Egyptian", "egipcias", "égyptiennes", "Ägyptische"],
+  morocco: ["Moroccan", "marroquíes", "marocaines", "Marokkanische"],
+  tunisia: ["Tunisian", "tunecinas", "tunisiennes", "Tunesische"],
+  algeria: ["Algerian", "argelinas", "algériennes", "Algerische"],
+  ethiopia: ["Ethiopian", "etíopes", "éthiopiennes", "Äthiopische"],
+  nigeria: ["Nigerian", "nigerianas", "nigérianes", "Nigerianische"],
+  ghana: ["Ghanaian", "ghanesas", "ghanéennes", "Ghanaische"],
+  senegal: ["Senegalese", "senegalesas", "sénégalaises", "Senegalesische"],
+  kenya: ["Kenyan", "kenianas", "kényanes", "Kenianische"],
+  "south-africa": ["South African", "sudafricanas", "sud-africaines", "Südafrikanische"],
+  "united-states": ["American", "americanas", "américaines", "Amerikanische"],
+  canada: ["Canadian", "canadienses", "canadiennes", "Kanadische"],
+  mexico: ["Mexican", "mexicanas", "mexicaines", "Mexikanische"],
+  cuba: ["Cuban", "cubanas", "cubaines", "Kubanische"],
+  jamaica: ["Jamaican", "jamaicanas", "jamaïcaines", "Jamaikanische"],
+  "puerto-rico": ["Puerto Rican", "puertorriqueñas", "portoricaines", "Puerto-ricanische"],
+  "dominican-republic": ["Dominican", "dominicanas", "dominicaines", "Dominikanische"],
+  colombia: ["Colombian", "colombianas", "colombiennes", "Kolumbianische"],
+  venezuela: ["Venezuelan", "venezolanas", "vénézuéliennes", "Venezolanische"],
+  ecuador: ["Ecuadorian", "ecuatorianas", "équatoriennes", "Ecuadorianische"],
+  peru: ["Peruvian", "peruanas", "péruviennes", "Peruanische"],
+  bolivia: ["Bolivian", "bolivianas", "boliviennes", "Bolivianische"],
+  brazil: ["Brazilian", "brasileñas", "brésiliennes", "Brasilianische"],
+  chile: ["Chilean", "chilenas", "chiliennes", "Chilenische"],
+  argentina: ["Argentinian", "argentinas", "argentines", "Argentinische"],
+  uruguay: ["Uruguayan", "uruguayas", "uruguayennes", "Uruguayische"],
+  australia: ["Australian", "australianas", "australiennes", "Australische"],
+  "new-zealand": ["New Zealand", "neozelandesas", "néo-zélandaises", "Neuseeländische"],
+  europe: ["European", "europeas", "européennes", "Europäische"],
+  asia: ["Asian", "asiáticas", "asiatiques", "Asiatische"],
+  africa: ["African", "africanas", "africaines", "Afrikanische"],
+};
+
+/** Heading of a country's or region's page. */
+export function placeTitle(place: Place, locale: Locale): string | null {
+  const row = adjectives[place.id];
+  if (!row) return null;
+  const word = row[locales.indexOf(locale)];
+  return { en: `${word} recipes`, es: `Recetas ${word}`, fr: `Recettes ${word}`, de: `${word} Rezepte` }[locale];
+}
 
 const FROM: Record<Locale, string> = { en: "from", es: "de", fr: "de", de: "aus" };
 

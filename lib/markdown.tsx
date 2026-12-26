@@ -12,6 +12,7 @@
  */
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
+import { Pic } from "@/components/Pic";
 import { slugify } from "./draft";
 
 export type Block =
@@ -188,8 +189,7 @@ export function Markdown({
           case "img":
             return (
               <figure key={k}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={b.src} alt={b.alt} loading="lazy" />
+                <Pic src={b.src} alt={b.alt} sizes="(max-width: 720px) 100vw, 680px" />
                 {b.alt ? <figcaption>{b.alt}</figcaption> : null}
               </figure>
             );

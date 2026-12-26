@@ -1,5 +1,5 @@
 /** Texts for the explore page, its top 10 lists and its collections. Slugs are part of page addresses: keep them stable. */
-import type { Locale } from "./i18n";
+import { sectionPath, type Category, type Locale } from "./i18n";
 
 export type TopId =
   | "popular"
@@ -52,6 +52,7 @@ type ExploreDict = {
   homeTitle: string;
   homeLink: string;
   units: { protein: (n: number) => string; kcal: (n: number) => string; ingredients: (n: number) => string; saves: (n: number) => string };
+  categories: Record<Category, ListText>;
   tops: Record<TopId, ListText>;
   collections: Record<CollectionId, ListText>;
 };
@@ -81,6 +82,16 @@ const dicts: Record<Locale, ExploreDict> = {
       kcal: (n) => `${n} kcal`,
       ingredients: (n) => `${n} ingredients`,
       saves: (n) => `${n} ${n === 1 ? "save" : "saves"}`,
+    },
+    categories: {
+      pasta: { slug: "pasta-recipes", title: "Pasta recipes", short: "Pasta", description: "Pasta for weeknights and weekends, from quick sauces to baked dishes." },
+      chicken: { slug: "chicken-recipes", title: "Chicken recipes", short: "Chicken", description: "Chicken dinners from kitchens around the world: roasted, fried, stewed and grilled." },
+      meat: { slug: "meat-recipes", title: "Meat recipes", short: "Meat", description: "Beef, pork and lamb, from quick pans to slow roasts and stews." },
+      fish: { slug: "fish-and-seafood-recipes", title: "Fish and seafood recipes", short: "Fish & seafood", description: "Fish, prawns and shellfish, cooked on the stove, in the oven or in a stew." },
+      vegetarian: { slug: "vegetarian-recipes", title: "Vegetarian recipes", short: "Vegetarian", description: "Meat-free main dishes with plenty of flavour." },
+      breakfast: { slug: "breakfast-recipes", title: "Breakfast recipes", short: "Breakfast", description: "Sweet and savoury breakfasts and brunch dishes from around the world." },
+      baking: { slug: "baking-recipes", title: "Baking recipes", short: "Baking", description: "Breads, cakes, cookies and pastries, with exact measurements." },
+      sides: { slug: "side-dish-recipes", title: "Side dish recipes", short: "Side dishes", description: "Potatoes, vegetables, salads and breads to serve with dinner." },
     },
     tops: {
       popular: { slug: "popular-this-week", title: "Top 10 most popular recipes this week", short: "Popular this week", description: "What visitors opened, cooked and saved most over the last seven days." },
@@ -130,6 +141,16 @@ const dicts: Record<Locale, ExploreDict> = {
       ingredients: (n) => `${n} ingredientes`,
       saves: (n) => (n === 1 ? "Guardada 1 vez" : `Guardada ${n} veces`),
     },
+    categories: {
+      pasta: { slug: "recetas-de-pasta", title: "Recetas de pasta", short: "Pasta", description: "Pasta para diario y para el fin de semana, de salsas rápidas a platos al horno." },
+      chicken: { slug: "recetas-de-pollo", title: "Recetas de pollo", short: "Pollo", description: "Cenas con pollo de cocinas de todo el mundo: asado, frito, guisado y a la parrilla." },
+      meat: { slug: "recetas-de-carne", title: "Recetas de carne", short: "Carne", description: "Ternera, cerdo y cordero, de salteados rápidos a asados y guisos lentos." },
+      fish: { slug: "recetas-de-pescado-y-marisco", title: "Recetas de pescado y marisco", short: "Pescado y marisco", description: "Pescado, gambas y marisco en la sartén, al horno o en guiso." },
+      vegetarian: { slug: "recetas-vegetarianas", title: "Recetas vegetarianas", short: "Vegetarianas", description: "Platos principales sin carne y con mucho sabor." },
+      breakfast: { slug: "recetas-de-desayuno", title: "Recetas de desayuno", short: "Desayuno", description: "Desayunos y brunch dulces y salados de todo el mundo." },
+      baking: { slug: "recetas-de-reposteria", title: "Recetas de repostería y pan", short: "Repostería", description: "Panes, bizcochos, galletas y masas, con cantidades exactas." },
+      sides: { slug: "recetas-de-guarniciones", title: "Recetas de guarniciones", short: "Guarniciones", description: "Patatas, verduras, ensaladas y panes para acompañar la cena." },
+    },
     tops: {
       popular: { slug: "populares-esta-semana", title: "Top 10 de recetas más populares de la semana", short: "Populares esta semana", description: "Lo que más se ha abierto, cocinado y guardado en los últimos siete días." },
       saved: { slug: "mas-guardadas", title: "Top 10 de recetas más guardadas", short: "Más guardadas", description: "Las recetas que se guardan para volver a cocinarlas." },
@@ -177,6 +198,16 @@ const dicts: Record<Locale, ExploreDict> = {
       kcal: (n) => `${n} kcal`,
       ingredients: (n) => `${n} ingrédients`,
       saves: (n) => `Enregistrée ${n} fois`,
+    },
+    categories: {
+      pasta: { slug: "recettes-de-pates", title: "Recettes de pâtes", short: "Pâtes", description: "Des pâtes pour la semaine et le week-end, des sauces rapides aux plats gratinés." },
+      chicken: { slug: "recettes-de-poulet", title: "Recettes de poulet", short: "Poulet", description: "Des dîners au poulet du monde entier : rôti, frit, mijoté ou grillé." },
+      meat: { slug: "recettes-de-viande", title: "Recettes de viande", short: "Viande", description: "Bœuf, porc et agneau, de la poêlée rapide au rôti et au ragoût mijoté." },
+      fish: { slug: "recettes-de-poisson", title: "Recettes de poisson et fruits de mer", short: "Poisson et fruits de mer", description: "Poissons, crevettes et fruits de mer, à la poêle, au four ou mijotés." },
+      vegetarian: { slug: "recettes-vegetariennes", title: "Recettes végétariennes", short: "Végétarien", description: "Des plats principaux sans viande et pleins de saveurs." },
+      breakfast: { slug: "recettes-de-petit-dejeuner", title: "Recettes de petit-déjeuner", short: "Petit-déjeuner", description: "Petits-déjeuners et brunchs sucrés ou salés du monde entier." },
+      baking: { slug: "recettes-de-patisserie", title: "Recettes de pâtisserie et de pain", short: "Pâtisserie", description: "Pains, gâteaux, biscuits et viennoiseries, avec des quantités précises." },
+      sides: { slug: "recettes-d-accompagnements", title: "Recettes d’accompagnements", short: "Accompagnements", description: "Pommes de terre, légumes, salades et pains à servir au dîner." },
     },
     tops: {
       popular: { slug: "populaires-cette-semaine", title: "Top 10 des recettes les plus populaires de la semaine", short: "Populaires cette semaine", description: "Les recettes les plus ouvertes, cuisinées et enregistrées ces sept derniers jours." },
@@ -226,6 +257,16 @@ const dicts: Record<Locale, ExploreDict> = {
       ingredients: (n) => `${n} Zutaten`,
       saves: (n) => `${n}-mal gemerkt`,
     },
+    categories: {
+      pasta: { slug: "pasta-rezepte", title: "Pasta-Rezepte", short: "Pasta", description: "Pasta für Alltag und Wochenende, von schnellen Saucen bis zum Auflauf." },
+      chicken: { slug: "haehnchen-rezepte", title: "Hähnchen-Rezepte", short: "Hähnchen", description: "Abendessen mit Hähnchen aus aller Welt: gebraten, frittiert, geschmort und gegrillt." },
+      meat: { slug: "fleisch-rezepte", title: "Fleisch-Rezepte", short: "Fleisch", description: "Rind, Schwein und Lamm, von der schnellen Pfanne bis zum Schmorbraten." },
+      fish: { slug: "fisch-rezepte", title: "Rezepte mit Fisch und Meeresfrüchten", short: "Fisch & Meeresfrüchte", description: "Fisch, Garnelen und Meeresfrüchte aus Pfanne, Ofen und Topf." },
+      vegetarian: { slug: "vegetarische-rezepte", title: "Vegetarische Rezepte", short: "Vegetarisch", description: "Fleischlose Hauptgerichte mit viel Geschmack." },
+      breakfast: { slug: "fruehstuecksrezepte", title: "Frühstücksrezepte", short: "Frühstück", description: "Süße und herzhafte Ideen für Frühstück und Brunch aus aller Welt." },
+      baking: { slug: "backrezepte", title: "Backrezepte", short: "Backen", description: "Brote, Kuchen, Kekse und Gebäck mit genauen Mengen." },
+      sides: { slug: "beilagen-rezepte", title: "Beilagen-Rezepte", short: "Beilagen", description: "Kartoffeln, Gemüse, Salate und Brote, die zum Abendessen passen." },
+    },
     tops: {
       popular: { slug: "beliebt-diese-woche", title: "Top 10: die beliebtesten Rezepte der Woche", short: "Beliebt diese Woche", description: "Was in den letzten sieben Tagen am meisten geöffnet, gekocht und gemerkt wurde." },
       saved: { slug: "am-haeufigsten-gemerkt", title: "Top 10: die am häufigsten gemerkten Rezepte", short: "Am häufigsten gemerkt", description: "Die Rezepte, die man sich merkt, um sie wieder zu kochen." },
@@ -252,3 +293,7 @@ const dicts: Record<Locale, ExploreDict> = {
 };
 
 export const exploreDict = (locale: Locale): ExploreDict => dicts[locale];
+
+/** A category's own page, e.g. /en/explore/chicken-recipes. */
+export const categoryHref = (locale: Locale, category: Category): string =>
+  `${sectionPath(locale, "explore")}/${dicts[locale].categories[category].slug}`;

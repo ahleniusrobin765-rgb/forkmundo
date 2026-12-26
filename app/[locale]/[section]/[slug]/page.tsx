@@ -5,6 +5,7 @@ import { CookAvatar, CookBanner, CookLinks } from "@/components/CookProfileBits"
 import { CountView } from "@/components/CountView";
 import { ExploreListPage } from "@/components/Explore";
 import { JsonLd } from "@/components/JsonLd";
+import { Pic } from "@/components/Pic";
 import { PostArt, PostCard } from "@/components/PostCard";
 import { RecipeActions } from "@/components/RecipeActions";
 import { RecipeArt } from "@/components/RecipeArt";
@@ -25,10 +26,10 @@ import {
   VersionTitle,
   VersionedInteractive,
 } from "@/components/RecipeVersion";
-import { exploreAlternates, exploreTargetFor, getExploreList, getExploreParams } from "@/lib/explore";
+import { exploreAlternates, exploreTargetFor, getExploreList, getExploreParams, getListsWith } from "@/lib/explore";
 import { originalVersion, presetsToHide } from "@/lib/adapt";
 import { Shell } from "@/components/Shell";
-import { SITE_NAME, SITE_URL, getDict, isLocale, locales, sectionPath, sections, type Locale } from "@/lib/i18n";
+import { getDict, isLocale, locales, sectionPath, sections, type Locale } from "@/lib/i18n";
 import {
   getAllRecipes,
   getCook,
@@ -42,7 +43,9 @@ import {
   totalMinutes,
   type Recipe,
 } from "@/lib/recipes";
-import { absolute, cardData, pageMetadata, recipeAlternates, type Alternates } from "@/lib/routes";
+import { absolute, authorLd, cardData, cookAlternates, organizationLd, pageMetadata, recipeAlternates } from "@/lib/routes";
+import { describeList, fitTitle, recipeTitle } from "@/lib/seo";
+import { categoryHref, exploreDict } from "@/lib/i18n-explore";
 import { ingredientLine, renderStepTokens } from "@/lib/units";
 import { Markdown, parseMarkdown } from "@/lib/markdown";
 import { getAllPosts, getPostBySlug, getPosts, postAlternates, postHref, postSummary, type Post } from "@/lib/posts";
@@ -95,9 +98,6 @@ async function loadExplore(params: Params) {
   return target ? { locale, target } : null;
 }
 
-const cookAlternates = (username: string): Alternates =>
-  Object.fromEntries(locales.map((l) => [l, `${sectionPath(l, "cooks")}/${username}`])) as Alternates;
-
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const e = await loadExplore(params);
   if (e) {
@@ -106,8 +106,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     return pageMetadata({
       locale: e.locale,
       alternates: await exploreAlternates(e.target),
-      title: list.title,
-      description: list.description,
+      title: fitTitle(list.title),
+      shareTitle: list.title,
+      description: describeList(list.description, list.cards.map((c) => c.recipe.title), e.locale),
       indexable: list.indexed,
       image: list.cards.find((c) => c.recipe.image)?.recipe.image,
     });
@@ -120,7 +121,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       const meta = pageMetadata({
         locale: p.locale,
         alternates: postAlternates(p.post),
-        title: c.title,
+        title: fitTitle(c.title),
+        shareTitle: c.title,
         description: c.description,
         type: "article",
         image: p.post.image || undefined,
@@ -141,8 +143,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     return pageMetadata({
       locale: k.locale,
       alternates: cookAlternates(k.cook.username),
-      title: t.cooks.recipesBy(k.cook.displayName),
-      description: k.cook.bio || t.cooks.recipesBy(k.cook.displayName),
+      title: fitTitle(t.cooks.recipesBy(k.cook.displayName)),
+      shareTitle: t.cooks.recipesBy(k.cook.displayName),
+      description:
+        k.cook.bio ||
+        describeList(
+          `${t.cooks.recipesBy(k.cook.displayName)}.`,
+          (await getRecipesByAuthor(k.cook.username, k.locale)).map((r) => summarize(r, k.locale).title),
+          k.locale,
+        ),
       indexable: k.cook.role === "editor",
     });
   }
@@ -150,7 +159,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return pageMetadata({
     locale: r.locale,
     alternates: recipeAlternates(r.recipe),
-    title: c.title,
+    title: recipeTitle(c.title, r.locale),
+    shareTitle: c.title,
     description: c.description,
     type: "article",
     indexable: r.recipe.listed !== false,
@@ -174,7 +184,7 @@ async function CookPage({ locale, username }: { locale: Locale; username: string
           url,
           ...(cook.joined ? { dateCreated: cook.joined } : {}),
           mainEntity: {
-            "@type": "Person",
+            "@type": cook.username === "forkmundo" ? "Organization" : "Person",
             name: cook.displayName,
             alternateName: cook.username,
             url,
@@ -240,15 +250,10 @@ function recipeJsonLd(recipe: Recipe, locale: (typeof locales)[number]) {
       url,
       inLanguage: locale,
       ...(recipe.image ? { image: [absolute(recipe.image)] } : {}),
-      author: recipe.author
-        ? {
-            "@type": "Person",
-            name: recipe.author.displayName,
-            url: absolute(`${sectionPath(locale, "cooks")}/${recipe.author.username}`),
-          }
-        : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-      publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+      author: authorLd(recipe.author, locale),
+      publisher: organizationLd,
       datePublished: recipe.published,
+      ...(recipe.updated ? { dateModified: recipe.updated } : {}),
       prepTime: iso(recipe.prepMinutes),
       cookTime: iso(recipe.cookMinutes),
       totalTime: iso(totalMinutes(recipe)),
@@ -272,7 +277,7 @@ function recipeJsonLd(recipe: Recipe, locale: (typeof locales)[number]) {
         "@type": "HowToStep",
         position: i + 1,
         text: renderStepTokens(s, locale, "metric"),
-        url: `${url}#recipe`,
+        url: `${url}#step-${i + 1}`,
       })),
     },
     {
@@ -281,7 +286,13 @@ function recipeJsonLd(recipe: Recipe, locale: (typeof locales)[number]) {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: t.recipe.breadcrumbHome, item: absolute(`/${locale}`) },
         { "@type": "ListItem", position: 2, name: t.nav.recipes, item: absolute(sectionPath(locale, "recipes")) },
-        { "@type": "ListItem", position: 3, name: c.title, item: url },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: t.categories[recipe.category],
+          item: absolute(categoryHref(locale, recipe.category)),
+        },
+        { "@type": "ListItem", position: 4, name: c.title, item: url },
       ],
     },
   ];
@@ -317,14 +328,8 @@ async function PostPage({ locale, post }: { locale: Locale; post: Post }) {
             datePublished: post.published,
             dateModified: post.updated,
             ...(post.image ? { image: [absolute(post.image)] } : {}),
-            author: post.author
-              ? {
-                  "@type": "Person",
-                  name: post.author.displayName,
-                  url: absolute(`${sectionPath(locale, "cooks")}/${post.author.username}`),
-                }
-              : { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-            publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+            author: authorLd(post.author, locale),
+            publisher: organizationLd,
           },
           {
             "@context": "https://schema.org",
@@ -364,8 +369,7 @@ async function PostPage({ locale, post }: { locale: Locale; post: Post }) {
         </header>
         <div className="post-media">
           {post.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={post.image} alt={c.title} />
+            <Pic src={post.image} alt={c.title} sizes="(max-width: 1200px) 100vw, 1160px" priority />
           ) : (
             <PostArt id={post.id} hue={post.hue} title={c.title} />
           )}
@@ -426,7 +430,7 @@ export default async function RecipePage({ params }: { params: Params }) {
   const { locale, recipe } = r;
   const t = getDict(locale);
   const c = recipe.locales[locale]!;
-  const related = await relatedRecipes(recipe, locale);
+  const [related, lists] = await Promise.all([relatedRecipes(recipe, locale), getListsWith(recipe, locale)]);
   const recipesPath = sectionPath(locale, "recipes");
   const versionKey = recipeVersionKey(recipe, locale);
   // The visitor AI tools need the Anthropic key on the server; without it they are hidden.
@@ -457,7 +461,7 @@ export default async function RecipePage({ params }: { params: Params }) {
                   <Link href={recipesPath}>{t.nav.recipes}</Link>
                 </li>
                 <li>
-                  <Link href={`${recipesPath}#${recipe.category}`}>{t.categories[recipe.category]}</Link>
+                  <Link href={categoryHref(locale, recipe.category)}>{t.categories[recipe.category]}</Link>
                 </li>
               </ol>
               <MinePill />
@@ -485,8 +489,7 @@ export default async function RecipePage({ params }: { params: Params }) {
             </div>
             <div className="media">
               {recipe.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={recipe.image} alt={c.title} />
+                <Pic src={recipe.image} alt={c.title} sizes="(max-width: 860px) 100vw, 560px" priority />
               ) : (
                 <RecipeArt id={recipe.id} hue={recipe.hue} category={recipe.category} title={c.title} />
               )}
@@ -549,6 +552,23 @@ export default async function RecipePage({ params }: { params: Params }) {
               <RecipeCard key={s.id} {...cardData(locale, s)} />
             ))}
           </div>
+        </section>
+      ) : null}
+      {lists.length ? (
+        <section className="section wrap related">
+          <div className="section-head">
+            <h2>{exploreDict(locale).moreLists}</h2>
+            <Link href={sectionPath(locale, "explore")}>{exploreDict(locale).homeLink} →</Link>
+          </div>
+          <ul className="country-row">
+            {lists.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="chip">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
     </Shell>

@@ -178,6 +178,7 @@ export function RecipeInteractive({
           {renderedSteps.map((s, i) => (
             <li
               key={i}
+              id={`step-${i + 1}`}
               className={[done.has(i) ? "done" : "", changedSteps?.[i] ? "is-changed" : ""].join(" ").trim() || undefined}
             >
               <button type="button" aria-label={stepLabels[i]} onClick={() => setDone((d) => toggle(d, i))}>
