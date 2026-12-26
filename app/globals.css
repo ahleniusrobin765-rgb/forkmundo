@@ -51,6 +51,11 @@ svg {
   max-width: 100%;
 }
 
+/* Photos carry width and height attributes; without this the height would be taken literally. */
+img {
+  height: auto;
+}
+
 h1,
 h2,
 h3 {

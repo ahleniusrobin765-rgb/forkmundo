@@ -11,7 +11,7 @@ import {
   type Locale,
   type SectionKey,
 } from "./i18n";
-import type { Recipe, RecipeSummary } from "./recipes";
+import type { Author, Recipe, RecipeSummary } from "./recipes";
 
 /** URL of the same page per language. A recipe that is not in every language leaves the others out. */
 export type Alternates = Partial<Record<Locale, string>>;
@@ -29,6 +29,8 @@ export const recipeAlternates = (r: Recipe): Alternates =>
     locales.filter((l) => r.locales[l]).map((l) => [l, `/${l}/${sections.recipes[l]}/${r.locales[l]!.slug}`]),
   ) as Alternates;
 
+export const cookAlternates = (username: string): Alternates => byLocale((l) => `/${l}/${sections.cooks[l]}/${username}`);
+
 export function recipeHrefFor(locale: Locale, s: Pick<RecipeSummary, "slug">) {
   return `/${locale}/${sections.recipes[locale]}/${s.slug}`;
 }
@@ -40,19 +42,21 @@ export function pageMetadata({
   locale,
   alternates,
   title,
+  shareTitle = title,
   description,
   type = "website",
   indexable = true,
-  absoluteTitle = false,
   image,
 }: {
   locale: Locale;
   alternates: Alternates;
+  /** The whole <title>, site name included (see fitTitle in lib/seo.ts). */
   title: string;
+  /** Title when shared, where the site name is shown separately. */
+  shareTitle?: string;
   description: string;
   type?: "website" | "article";
   indexable?: boolean;
-  absoluteTitle?: boolean;
   /** Share image; pages without one get the branded card for their language. */
   image?: string;
 }): Metadata {
@@ -67,11 +71,11 @@ export function pageMetadata({
     languages["x-default"] = absolute(alternates[defaultLocale] ?? alternates[present[0]]!);
   }
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: { absolute: title },
     description,
     alternates: { canonical: absolute(self), languages },
     openGraph: {
-      title,
+      title: shareTitle,
       description,
       type,
       url: absolute(self),
@@ -80,9 +84,24 @@ export function pageMetadata({
       alternateLocale: present.filter((l) => l !== locale).map((l) => ogLocale[l]),
       images: [shareImage],
     },
-    twitter: { card: "summary_large_image", title, description, images: [shareImage.url] },
+    twitter: { card: "summary_large_image", title: shareTitle, description, images: [shareImage.url] },
     robots: indexable && ALLOW_INDEXING ? undefined : { index: false, follow: ALLOW_INDEXING },
   };
+}
+
+/** The site itself in structured data. The home page describes it in full under the same @id. */
+export const organizationLd = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
+};
+
+/** The site's own account is the organization, not a person. */
+export function authorLd(author: Author | null | undefined, locale: Locale) {
+  if (!author || author.username === "forkmundo") return organizationLd;
+  return { "@type": "Person", name: author.displayName, url: absolute(cookAlternates(author.username)[locale]!) };
 }
 
 export function cardData(locale: Locale, s: RecipeSummary) {

@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { Pic } from "@/components/Pic";
 import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
 import { Shell } from "@/components/Shell";
 import {
   exploreAlternates,
+  getCategoryLists,
   getCollections,
   getExploreList,
   getTopLists,
@@ -15,14 +17,13 @@ import {
   type ExploreTarget,
 } from "@/lib/explore";
 import { SITE_NAME, categories, getDict, sectionPath, type Locale } from "@/lib/i18n";
-import { exploreDict } from "@/lib/i18n-explore";
+import { categoryHref, exploreDict } from "@/lib/i18n-explore";
 import { getSummaries } from "@/lib/recipes";
 import { absolute, sectionAlternates } from "@/lib/routes";
 
-function Photo({ recipe, alt = "" }: { recipe: CardData["recipe"]; alt?: string }) {
+function Photo({ recipe, sizes, alt = "" }: { recipe: CardData["recipe"]; sizes: string; alt?: string }) {
   return recipe.image ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={recipe.image} alt={alt} loading="lazy" />
+    <Pic src={recipe.image} alt={alt} sizes={sizes} />
   ) : (
     <RecipeArt id={recipe.id} hue={recipe.hue} category={recipe.category} title={alt} />
   );
@@ -45,7 +46,7 @@ function TopCard({ list, locale }: { list: ExploreList; locale: Locale }) {
                 {i + 1}
               </span>
               <span className="top-thumb">
-                <Photo recipe={c.recipe} />
+                <Photo recipe={c.recipe} sizes="80px" />
               </span>
               <span className="top-name">
                 <span className="top-title">{c.recipe.title}</span>
@@ -78,7 +79,7 @@ export function ExploreTiles({ lists, locale }: { lists: ExploreList[]; locale: 
         return (
           <Link key={`${list.target.kind}-${list.target.id}`} href={exploreHref(locale, list.target)} className="tile">
             <span className="tile-media">
-              <Photo recipe={face.recipe} />
+              <Photo recipe={face.recipe} sizes="(max-width: 480px) 45vw, 280px" />
             </span>
             <strong>{list.short}</strong>
             <small>{list.target.kind === "top" ? "Top 10" : t.recipes.count(list.cards.length)}</small>
@@ -127,11 +128,10 @@ export async function ExplorePage({ locale }: { locale: Locale }) {
           description: x.intro,
           inLanguage: locale,
           url: absolute(sectionPath(locale, "explore")),
-          hasPart: [...tops, ...collections].map((l) => ({
-            "@type": "CollectionPage",
-            name: l.title,
-            url: absolute(exploreHref(locale, l.target)),
-          })),
+          hasPart: [
+            ...[...tops, ...collections].map((l) => ({ name: l.title, url: absolute(exploreHref(locale, l.target)) })),
+            ...counts.map((c) => ({ name: x.categories[c.key].title, url: absolute(categoryHref(locale, c.key)) })),
+          ].map((p) => ({ "@type": "CollectionPage", ...p })),
         }}
       />
       <div className="wrap">
@@ -188,7 +188,7 @@ export async function ExplorePage({ locale }: { locale: Locale }) {
                       <li key={c.id}>
                         <Link href={c.href} className="country">
                           <span className="country-face">
-                            <Photo recipe={c.image} />
+                            <Photo recipe={c.image} sizes="48px" />
                           </span>
                           {c.name}
                           <small aria-label={t.recipes.count(c.count)}>{c.count}</small>
@@ -217,7 +217,7 @@ export async function ExplorePage({ locale }: { locale: Locale }) {
           </div>
           <div className="cat-grid">
             {counts.map((c) => (
-              <Link key={c.key} href={`${recipesPath}#${c.key}`} className="cat-tile">
+              <Link key={c.key} href={categoryHref(locale, c.key)} className="cat-tile">
                 {c.label} <span>{c.n}</span>
               </Link>
             ))}
@@ -228,7 +228,7 @@ export async function ExplorePage({ locale }: { locale: Locale }) {
   );
 }
 
-/** /en/explore/<slug>: one top list, collection, country or region. */
+/** /en/explore/<slug>: one top list, collection, category, country or region. */
 export async function ExploreListPage({ locale, target }: { locale: Locale; target: ExploreTarget }) {
   const list = await getExploreList(locale, target);
   if (!list) return null;
@@ -245,7 +245,9 @@ export async function ExploreListPage({ locale, target }: { locale: Locale; targ
       ? (await getTopLists(locale)).filter((l) => l.target.id !== target.id)
       : target.kind === "collection"
         ? (await getCollections(locale)).filter((l) => l.target.id !== target.id)
-        : [];
+        : target.kind === "category"
+          ? (await getCategoryLists(locale)).filter((l) => l.target.id !== target.id)
+          : [];
 
   const crumbs = [
     { name: t.recipe.breadcrumbHome, href: `/${locale}` },
@@ -305,7 +307,7 @@ export async function ExploreListPage({ locale, target }: { locale: Locale; targ
                     {i + 1}
                   </span>
                   <span className="rank-media">
-                    <Photo recipe={c.recipe} />
+                    <Photo recipe={c.recipe} sizes="200px" />
                   </span>
                   <span className="rank-text">
                     <strong>{c.recipe.title}</strong>
@@ -340,7 +342,7 @@ export async function ExploreListPage({ locale, target }: { locale: Locale; targ
               <h2>{x.moreLists}</h2>
               <Link href={explorePath}>{x.homeLink} →</Link>
             </div>
-            <ExploreTiles lists={others.slice(0, 4)} locale={locale} />
+            <ExploreTiles lists={target.kind === "category" ? others : others.slice(0, 4)} locale={locale} />
           </section>
         ) : null}
       </div>

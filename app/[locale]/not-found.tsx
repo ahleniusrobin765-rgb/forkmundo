@@ -1,17 +1,26 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import { NotFoundText, type NotFoundTexts } from "@/components/NotFoundText";
+import { SITE_NAME, getDict, locales, sectionPath } from "@/lib/i18n";
+import { exploreDict } from "@/lib/i18n-explore";
 
-// Rendered inside the locale layout. The locale is not available here, so the text is English
-// with a link back to the recipe index; the middleware sends unknown root paths to a locale first.
+export const metadata: Metadata = { title: { absolute: `404 | ${SITE_NAME}` } };
+
 export default function NotFound() {
-  return (
-    <main className="wrap" style={{ padding: "96px 20px", textAlign: "center" }}>
-      <h1>404</h1>
-      <p>This page doesn&apos;t exist, or it has moved.</p>
-      <p>
-        <Link href="/en/recipes" className="btn">
-          Recipes →
-        </Link>
-      </p>
-    </main>
-  );
+  const texts = Object.fromEntries(
+    locales.map((l) => {
+      const t = getDict(l);
+      return [
+        l,
+        {
+          title: t.notFound.title,
+          text: t.notFound.text,
+          links: [
+            { href: sectionPath(l, "recipes"), label: t.notFound.cta },
+            { href: sectionPath(l, "explore"), label: exploreDict(l).homeLink },
+          ],
+        },
+      ];
+    }),
+  ) as NotFoundTexts;
+  return <NotFoundText texts={texts} />;
 }

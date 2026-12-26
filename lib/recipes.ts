@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { cache as reactCache } from "react";
+import { placeOf } from "./countries";
 import { toRecipe, type DraftRecipe } from "./draft";
 import type { DrinkPairing } from "./drinks";
 import { categories, locales, type Category, type Locale } from "./i18n";
@@ -46,6 +47,8 @@ export type RecipeLocaleContent = {
 export type Recipe = {
   id: string;
   published: string;
+  /** The day a studio recipe was last changed. */
+  updated?: string;
   category: Category;
   diets?: ("vegetarian" | "vegan" | "glutenFree")[];
   quick?: boolean;
@@ -153,11 +156,11 @@ const STUDIO_PAGE = 50;
 const loadStudio = reactCache(async (): Promise<Recipe[]> => {
   const db = publicSupabase();
   if (!db) return [];
-  type Row = { id: string; data: DraftRecipe; author: ProfileRow };
+  type Row = { id: string; data: DraftRecipe; updated_at: string; author: ProfileRow };
   const page = (cols: string, from: number) =>
     db
       .from("recipes")
-      .select(`id, data, author:profiles!inner(${cols})`)
+      .select(`id, data, updated_at, author:profiles!inner(${cols})`)
       .eq("status", "published")
       .order("created_at")
       .order("id")
@@ -182,7 +185,7 @@ const loadStudio = reactCache(async (): Promise<Recipe[]> => {
     const author = toAuthor(row.author);
     const recipe = toRecipe({ ...row.data, id: row.id });
     if (!author || !recipe) continue;
-    out.push({ ...recipe, author, listed: author.role === "editor" });
+    out.push({ ...recipe, updated: row.updated_at.slice(0, 10), author, listed: author.role === "editor" });
   }
   return out;
 });
@@ -281,6 +284,11 @@ export function totalMinutes(r: Recipe): number {
   return r.prepMinutes + r.cookMinutes + (r.restMinutes ?? 0);
 }
 
+/** The latest day any of these recipes was changed (YYYY-MM-DD). */
+export function lastUpdated(recipes: Recipe[]): string | undefined {
+  return recipes.map((r) => r.updated ?? r.published).sort().at(-1);
+}
+
 /** Card data for one language. Only call it for a language the recipe has. */
 export function summarize(r: Recipe, locale: Locale): RecipeSummary {
   const c = r.locales[locale]!;
@@ -313,11 +321,35 @@ export function localizeIngredients(r: Recipe, locale: Locale): LocalizedIngredi
   );
 }
 
-export async function relatedRecipes(r: Recipe, locale: Locale, count = 3): Promise<RecipeSummary[]> {
+const STOP = new Set(["with", "and", "the", "recipe", "easy", "from", "style", "homemade", "dish", "dinner"]);
+const topicWords = (r: Recipe) => {
+  const c = r.locales.en;
+  const text = c ? `${c.title} ${c.keywords.join(" ")}`.toLowerCase() : "";
+  return new Set((text.match(/[a-z]{4,}/g) ?? []).filter((w) => !STOP.has(w)));
+};
+
+/** Settles ties the same way every time, but differently for each recipe, so the links are spread out. */
+const tieBreak = (a: string, b: string) => createHash("md5").update(`${a} ${b}`).digest("hex");
+
+/** The recipes most like this one: same country, same category and words in common. */
+export async function relatedRecipes(r: Recipe, locale: Locale, count = 8): Promise<RecipeSummary[]> {
   const others = (await getBrowsableRecipes()).filter((o) => o.id !== r.id && hasLanguage(o, locale));
-  const same = others.filter((o) => o.category === r.category);
-  const rest = others.filter((o) => o.category !== r.category);
-  return [...same, ...rest].slice(0, count).map((o) => summarize(o, locale));
+  const place = placeOf(r.locales.en?.cuisine ?? "");
+  const words = topicWords(r);
+  const score = (o: Recipe) => {
+    const p = placeOf(o.locales.en?.cuisine ?? "");
+    const shared = [...topicWords(o)].filter((w) => words.has(w)).length;
+    return (
+      (o.category === r.category ? 3 : 0) +
+      (place.country && p.country === place.country ? 3 : place.region && p.region === place.region ? 1 : 0) +
+      Math.min(shared, 3)
+    );
+  };
+  return others
+    .map((o) => ({ o, score: score(o), tie: tieBreak(r.id, o.id) }))
+    .sort((a, b) => b.score - a.score || a.tie.localeCompare(b.tie))
+    .slice(0, count)
+    .map(({ o }) => summarize(o, locale));
 }
 
 /** Ids and per-language slugs used by the house recipes in content/recipes. */

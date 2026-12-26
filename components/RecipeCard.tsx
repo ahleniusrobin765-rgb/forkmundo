@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import type { RecipeSummary } from "@/lib/recipes";
+import { Pic } from "./Pic";
 import { RecipeArt } from "./RecipeArt";
 
 export function recipeHref(locale: Locale, recipesSegment: string, slug: string) {
@@ -24,8 +25,7 @@ export function RecipeCard({
     <Link href={href} className="card">
       <div className="card-media">
         {recipe.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={recipe.image} alt={recipe.title} loading="lazy" />
+          <Pic src={recipe.image} alt={recipe.title} sizes="(max-width: 620px) 100vw, 350px" />
         ) : (
           <RecipeArt id={recipe.id} hue={recipe.hue} category={recipe.category} title={recipe.title} />
         )}

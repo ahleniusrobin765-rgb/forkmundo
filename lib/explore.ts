@@ -6,11 +6,11 @@
  */
 import { cache as reactCache } from "react";
 import { getActivity, type RecipeActivity } from "./activity";
-import { countries, placeOf, regionPlaces, regions, type Place, type Region } from "./countries";
+import { countries, placeOf, placeTitle, regionPlaces, regions, type Place, type Region } from "./countries";
 import { slugify } from "./draft";
-import { getDict, locales, sectionPath, type Locale } from "./i18n";
+import { categories, getDict, locales, sectionPath, type Category, type Locale } from "./i18n";
 import { exploreDict, type CollectionId, type TopId } from "./i18n-explore";
-import { getBrowsableRecipes, hasLanguage, summarize, totalMinutes, type Recipe } from "./recipes";
+import { getBrowsableRecipes, hasLanguage, lastUpdated, summarize, totalMinutes, type Recipe } from "./recipes";
 import { cardData, type Alternates } from "./routes";
 
 export type CardData = ReturnType<typeof cardData>;
@@ -18,13 +18,14 @@ export type RankedCard = CardData & { stat: string | null };
 
 /** A collection smaller than this is not shown at all. A top 10 list needs all ten. */
 const MIN_COLLECTION = 4;
-/** A country with fewer recipes has a page but is kept out of search engines. */
+/** A country or category with fewer recipes has a page but is kept out of search engines. */
 const MIN_INDEXED = 3;
 const TOP_SIZE = 10;
 
 export type ExploreTarget =
   | { kind: "top"; id: TopId }
   | { kind: "collection"; id: CollectionId }
+  | { kind: "category"; id: Category }
   | { kind: "country"; id: string }
   | { kind: "region"; id: Region };
 
@@ -116,6 +117,8 @@ export function exploreSlug(target: ExploreTarget, locale: Locale): string {
       return t.tops[target.id].slug;
     case "collection":
       return t.collections[target.id].slug;
+    case "category":
+      return t.categories[target.id].slug;
     case "country":
       return placeSlug(countries.find((c) => c.id === target.id)!, locale);
     case "region":
@@ -129,6 +132,7 @@ export const exploreHref = (locale: Locale, target: ExploreTarget) =>
 const allTargets: ExploreTarget[] = [
   ...topIds.map((id) => ({ kind: "top", id }) as const),
   ...(["christmas", ...collectionIds] as const).map((id) => ({ kind: "collection", id }) as const),
+  ...categories.map((id) => ({ kind: "category", id }) as const),
   ...countries.map((c) => ({ kind: "country", id: c.id }) as const),
   ...regions.map((id) => ({ kind: "region", id }) as const),
 ];
@@ -155,6 +159,12 @@ const card = (r: Recipe, locale: Locale): CardData => cardData(locale, summarize
 
 type Entry = { recipe: Recipe; stat: string | null };
 
+function belongsTo(r: Recipe, places: Data["places"], target: Exclude<ExploreTarget, { kind: "top" }>): boolean {
+  if (target.kind === "collection") return collectionRules[target.id](r);
+  if (target.kind === "category") return r.category === target.id;
+  return places.get(r.id)?.[target.kind] === target.id;
+}
+
 /** The recipes behind one page, in the order they are shown. */
 function entriesFor({ recipes, activity, places }: Data, target: ExploreTarget, locale: Locale): Entry[] {
   const mine = recipes.filter((r) => hasLanguage(r, locale));
@@ -170,11 +180,7 @@ function entriesFor({ recipes, activity, places }: Data, target: ExploreTarget, 
       .slice(0, TOP_SIZE)
       .map(({ recipe, value }) => ({ recipe, stat: rule.stat(value, locale) }));
   }
-  const belongs =
-    target.kind === "collection"
-      ? collectionRules[target.id]
-      : (r: Recipe) => places.get(r.id)?.[target.kind] === target.id;
-  return mine.filter(belongs).map((recipe) => ({ recipe, stat: null }));
+  return mine.filter((r) => belongsTo(r, places, target)).map((recipe) => ({ recipe, stat: null }));
 }
 
 const isShown = (target: ExploreTarget, count: number) =>
@@ -207,10 +213,11 @@ function buildList(data: Data, locale: Locale, target: ExploreTarget): ExploreLi
   };
   if (target.kind === "top") return { ...base, ...t.tops[target.id] };
   if (target.kind === "collection") return { ...base, ...t.collections[target.id] };
+  if (target.kind === "category") return { ...base, ...t.categories[target.id] };
   const place = target.kind === "country" ? countries.find((c) => c.id === target.id)! : regionPlaces[target.id];
   return {
     ...base,
-    title: t.recipesFrom(place.from[locale]),
+    title: placeTitle(place, locale) ?? t.recipesFrom(place.from[locale]),
     short: place.name[locale],
     description: t.placeIntro(entries.length, place.from[locale]),
   };
@@ -229,8 +236,32 @@ const collections = (data: Data, locale: Locale) =>
     .map((id) => buildList(data, locale, { kind: "collection", id }))
     .filter(present);
 
+const categoryLists = (data: Data, locale: Locale) =>
+  categories.map((id) => buildList(data, locale, { kind: "category", id })).filter(present);
+
 export const getTopLists = async (locale: Locale) => topLists(await load(), locale);
 export const getCollections = async (locale: Locale) => collections(await load(), locale);
+
+export const getCategoryLists = async (locale: Locale) => categoryLists(await load(), locale);
+
+/** The pages a recipe belongs to: its category, its country and the collections it is in. */
+export async function getListsWith(recipe: Recipe, locale: Locale): Promise<{ href: string; label: string }[]> {
+  const data = await load();
+  const t = exploreDict(locale);
+  // Looked up again because a recipe without a photo is not in any list, but still has a country.
+  const places = new Map([[recipe.id, placeOf(recipe.locales.en?.cuisine ?? "")]]);
+  return allTargets.flatMap((target) => {
+    if (target.kind === "top" || target.kind === "region" || !belongsTo(recipe, places, target)) return [];
+    if (!isIndexed(target, entriesFor(data, target, locale).length)) return [];
+    const label =
+      target.kind === "country"
+        ? (placeTitle(countries.find((c) => c.id === target.id)!, locale) ?? "")
+        : target.kind === "category"
+          ? t.categories[target.id].title
+          : t.collections[target.id].title;
+    return label ? [{ href: exploreHref(locale, target), label }] : [];
+  });
+}
 
 export type RegionGroup = { region: Region; name: string; href: string; count: number; countries: CountryLink[] };
 export type CountryLink = { id: string; name: string; href: string; count: number; image: CardData["recipe"] };
@@ -263,16 +294,20 @@ export async function getWorld(locale: Locale): Promise<RegionGroup[]> {
   return groups.filter((g) => g.count > 0).sort((a, b) => b.count - a.count);
 }
 
-/** Pages worth building ahead of a visit: the lists and collections. Countries are built on the first visit. */
+/** Pages worth building ahead of a visit: the lists, collections and categories. Countries are built on the first visit. */
 export async function getExploreParams(): Promise<{ locale: Locale; slug: string }[]> {
   const data = await load();
   return locales.flatMap((locale) =>
-    [...topLists(data, locale), ...collections(data, locale)].map((l) => ({ locale, slug: exploreSlug(l.target, locale) })),
+    [...topLists(data, locale), ...collections(data, locale), ...categoryLists(data, locale)].map((l) => ({ locale, slug: exploreSlug(l.target, locale) })),
   );
 }
 
-/** Addresses per language of every explore page that search engines should know. */
-export async function getExploreSitemap(): Promise<Alternates[]> {
+/** Every explore page that search engines should know, with the day something in it last changed. */
+export async function getExploreSitemap(): Promise<{ alternates: Alternates; updated?: string }[]> {
   const data = await load();
-  return allTargets.map((t) => alternatesWhere(data, t, isIndexed)).filter((a) => Object.keys(a).length > 0);
+  return allTargets.flatMap((target) => {
+    const alternates = alternatesWhere(data, target, isIndexed);
+    if (!Object.keys(alternates).length) return [];
+    return [{ alternates, updated: lastUpdated(entriesFor(data, target, "en").map((e) => e.recipe)) }];
+  });
 }

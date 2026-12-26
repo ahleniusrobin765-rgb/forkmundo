@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ExploreTiles } from "@/components/Explore";
 import { JsonLd } from "@/components/JsonLd";
+import { Pic } from "@/components/Pic";
 import { PostCard } from "@/components/PostCard";
 import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
@@ -13,7 +14,7 @@ import { exploreHref, getCollections, getTopLists } from "@/lib/explore";
 import { exploreDict } from "@/lib/i18n-explore";
 import { getPosts, postHref, postSummary } from "@/lib/posts";
 import { getSummaries } from "@/lib/recipes";
-import { cardData, homeAlternates, pageMetadata, recipeHrefFor } from "@/lib/routes";
+import { cardData, homeAlternates, organizationLd, pageMetadata, recipeHrefFor } from "@/lib/routes";
 
 /** Studio recipes can appear at any time, so pages are rebuilt at most every 5 minutes. */
 export const revalidate = 300;
@@ -26,7 +27,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     locale,
     alternates: homeAlternates(),
     title: `${SITE_NAME}: ${t.tagline}`,
-    absoluteTitle: true,
     description: t.metaDescription,
   });
 }
@@ -53,13 +53,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         data={{
           "@context": "https://schema.org",
           "@graph": [
-            {
-              "@type": "Organization",
-              "@id": `${SITE_URL}/#organization`,
-              name: SITE_NAME,
-              url: SITE_URL,
-              logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png`, width: 512, height: 512 },
-            },
+            organizationLd,
             {
               "@type": "WebSite",
               "@id": `${SITE_URL}/${locale}#website`,
@@ -101,8 +95,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {heroPicks.map((r) => (
               <Link key={r.id} href={recipeHrefFor(locale, r)} tabIndex={-1}>
                 {r.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={r.image} alt="" />
+                  <Pic src={r.image} alt="" sizes="(max-width: 860px) 45vw, 270px" priority />
                 ) : (
                   <RecipeArt id={r.id} hue={r.hue} category={r.category} title={r.title} />
                 )}

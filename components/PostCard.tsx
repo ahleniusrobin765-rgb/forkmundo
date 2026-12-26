@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PostSummary } from "@/lib/posts";
+import { Pic } from "./Pic";
 
 /** Placeholder artwork for a post without a photo: soft stripes in the post's hue. */
 export function PostArt({ id, hue, title }: { id: string; hue: number; title: string }) {
@@ -44,8 +45,7 @@ export function PostCard({
     <Link href={href} className="card post-card">
       <div className="card-media">
         {post.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.image} alt={post.title} loading="lazy" />
+          <Pic src={post.image} alt={post.title} sizes="(max-width: 620px) 100vw, 350px" />
         ) : (
           <PostArt id={post.id} hue={post.hue} title={post.title} />
         )}

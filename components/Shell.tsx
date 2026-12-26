@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { getDict, languageNames, locales, sectionPath, type Locale, type SectionKey } from "@/lib/i18n";
-import { exploreDict } from "@/lib/i18n-explore";
+import { categories, getDict, languageNames, locales, sectionPath, type Locale, type SectionKey } from "@/lib/i18n";
+import { categoryHref, exploreDict } from "@/lib/i18n-explore";
 import { LogoMark } from "./Logo";
 import { SearchForm } from "./SearchForm";
 import { ShopNavLink, Toaster } from "./ShopBits";
@@ -87,6 +87,13 @@ export function Shell({
             </Link>
             <p>{t.footer.made}</p>
           </div>
+          <nav aria-label={exploreDict(locale).categoriesTitle}>
+            {categories.map((c) => (
+              <Link key={c} href={categoryHref(locale, c)} prefetch={false}>
+                {exploreDict(locale).categories[c].title}
+              </Link>
+            ))}
+          </nav>
           <nav aria-label="Footer">
             <Link href={sectionPath(locale, "recipes")}>{t.nav.recipes}</Link>
             <Link href={sectionPath(locale, "explore")}>{exploreDict(locale).nav}</Link>

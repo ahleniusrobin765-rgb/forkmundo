@@ -1,3 +1,4 @@
+import { Pic } from "./Pic";
 import { cookHue, initials, linkKind, linkLabel, type LinkKind, type ProfileLink } from "@/lib/profile";
 
 /** Round profile picture, or the cook's initials on their own colour. */
@@ -22,8 +23,7 @@ export function CookAvatar({
       aria-hidden={src ? undefined : true}
     >
       {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={name} width={size} height={size} />
+        <Pic src={src} alt={name} width={size} height={size} sizes={`${size}px`} priority={size > 100} />
       ) : (
         initials(name)
       )}
@@ -48,8 +48,7 @@ export function CookBanner({ username, src, alt }: { username: string; src?: str
       }
     >
       {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} />
+        <Pic src={src} alt={alt} sizes="(max-width: 1200px) 100vw, 1160px" priority />
       ) : null}
     </div>
   );
