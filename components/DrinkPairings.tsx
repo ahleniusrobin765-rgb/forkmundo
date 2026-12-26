@@ -4,9 +4,10 @@
  * "What to drink with it": four drinks that suit the dish, at least two of them without alcohol.
  * Hand-written pairings (house recipes) are rendered on the server. For other recipes the pairings
  * are written by the AI once per recipe and language and saved; later visitors get the saved ones in the
- * page itself. Only when none is saved yet are they fetched from /api/drinks as the section nears the screen.
+ * page itself. When none is saved yet the section asks first: /api/drinks is only called once the visitor
+ * presses "Suggest drinks to go with it".
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { readPairing, type DrinkPairing } from "@/lib/drinks";
 import type { Locale } from "@/lib/i18n";
 import { kitchenDict } from "@/lib/i18n-kitchen";
@@ -42,13 +43,15 @@ export function DrinkPairings({
     stored ? { kind: "ready", pairing: stored, ai: storedByAi } : aiEnabled ? { kind: "idle" } : { kind: "off" },
   );
   const [zeroOnly, setZeroOnly] = useState(false);
-  const section = useRef<HTMLElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     setZeroOnly(window.localStorage.getItem(FILTER_KEY) === "zero");
   }, []);
 
-  const load = useCallback(async () => {
+  const load = async () => {
+    // The pressed button goes away, so keep keyboard and screen reader users in the section.
+    heading.current?.focus({ preventScroll: true });
     setState({ kind: "loading" });
     try {
       const qs = new URLSearchParams({ id: recipeId, locale, v: versionKey });
@@ -63,24 +66,7 @@ export function DrinkPairings({
     } catch {
       setState({ kind: "error" });
     }
-  }, [recipeId, locale, versionKey]);
-
-  // Fetch AI pairings when the section is about to scroll into view.
-  useEffect(() => {
-    if (state.kind !== "idle" || !section.current) return;
-    const el = section.current;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
-          void load();
-        }
-      },
-      { rootMargin: "600px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [state.kind, load]);
+  };
 
   if (state.kind === "off") return null;
 
@@ -94,12 +80,17 @@ export function DrinkPairings({
   const drinks = pairing ? pairing.drinks.filter((d) => !(hasBoth && zeroOnly) || d.alcoholFree) : [];
 
   return (
-    <section ref={section} className="pairings" aria-labelledby="pairings-title" aria-busy={state.kind === "loading"}>
+    <section className="pairings" aria-labelledby="pairings-title" aria-busy={state.kind === "loading"}>
       <div className="pairings-head">
         <div>
-          <h2 id="pairings-title">{t.title}</h2>
+          <h2 id="pairings-title" ref={heading} tabIndex={-1}>{t.title}</h2>
           {pairing?.intro ? <p className="pairings-intro">{pairing.intro}</p> : null}
-          {state.kind === "loading" || state.kind === "idle" ? <p className="pairings-intro is-loading">{t.loading}</p> : null}
+          {state.kind === "idle" ? <p className="pairings-intro">{t.askHint}</p> : null}
+          {state.kind === "loading" ? (
+            <p className="pairings-intro is-loading" role="status">
+              {t.loading}
+            </p>
+          ) : null}
         </div>
         {hasBoth ? (
           <div className="toggle no-print" role="group" aria-label={t.show}>
@@ -113,7 +104,12 @@ export function DrinkPairings({
         ) : null}
       </div>
 
-      {pairing ? (
+      {state.kind === "idle" ? (
+        <button type="button" className="btn ai-btn" onClick={() => void load()}>
+          <Sparkle size={17} className="ai-btn-icon" />
+          {t.ask}
+        </button>
+      ) : pairing ? (
         <ul className="drink-grid">
           {drinks.map((d) => (
             <li

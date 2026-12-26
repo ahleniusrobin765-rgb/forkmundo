@@ -114,7 +114,7 @@ provider (e.g. Resend) under Authentication → Emails → SMTP settings.
   "Change again" and "Delete my version". The original page, its JSON-LD and SEO never change.
 - **What to drink with it**: four drinks per recipe, at least two without alcohol, with an "All / Alcohol-free" switch.
   House recipes use the hand-written `drinks` in their JSON (see below). Other recipes get AI pairings from
-  `GET /api/drinks?id&locale&v` (effort `low`) the first time anyone scrolls near the section. That pairing is saved in Supabase
+  `GET /api/drinks?id&locale&v` (effort `low`) the first time a visitor presses "Suggest drinks to go with it"; nothing is fetched before that. That pairing is saved in Supabase
   (`drink_pairings`, from `supabase/migrations/0006_drink_pairings.sql`, written only with `SUPABASE_SERVICE_ROLE_KEY`) per recipe,
   language and recipe version, and every later visitor gets it straight in the page, with no waiting and no new AI call. A changed
   recipe gets a new pairing. Without the migration or the key, pairings are kept in Vercel's Data Cache and the CDN only.
