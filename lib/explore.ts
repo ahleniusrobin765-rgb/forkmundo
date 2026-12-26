@@ -244,6 +244,17 @@ export const getCollections = async (locale: Locale) => collections(await load()
 
 export const getCategoryLists = async (locale: Locale) => categoryLists(await load(), locale);
 
+/** Every list with something in it, for search suggestions. Categories and countries come before collections and top 10 lists. */
+export async function getExploreLinks(locale: Locale): Promise<{ href: string; label: string; short: string }[]> {
+  const data = await load();
+  const order: ExploreTarget["kind"][] = ["category", "country", "region", "collection", "top"];
+  return order
+    .flatMap((kind) => allTargets.filter((target) => target.kind === kind))
+    .map((target) => buildList(data, locale, target))
+    .filter(present)
+    .map(({ target, title, short }) => ({ href: exploreHref(locale, target), label: title, short }));
+}
+
 /** The pages a recipe belongs to: its category, its country and the collections it is in. */
 export async function getListsWith(recipe: Recipe, locale: Locale): Promise<{ href: string; label: string }[]> {
   const data = await load();

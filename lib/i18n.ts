@@ -115,6 +115,9 @@ type Dict = {
     results: (n: number, q: string) => string;
     empty: (q: string) => string;
     partial: (q: string) => string;
+    /** Under the field while typing. */
+    suggestions: string;
+    seeAll: (n: number, q: string) => string;
     browse: string;
     loading: string;
     error: string;
@@ -229,6 +232,8 @@ const dicts: Record<Locale, Dict> = {
       results: (n, q) => `${n} ${n === 1 ? "result" : "results"} for “${q}”`,
       empty: (q) => `No recipes match “${q}”. Try a single ingredient or a shorter word.`,
       partial: (q) => `No recipe matches all of “${q}”. These match part of it:`,
+      suggestions: "Suggestions",
+      seeAll: (n, q) => `See all ${n} results for “${q}”`,
       browse: "Or browse a category",
       loading: "Searching…",
       error: "Search is not working right now. Please try again.",
@@ -351,6 +356,8 @@ const dicts: Record<Locale, Dict> = {
       results: (n, q) => `${n} ${n === 1 ? "resultado" : "resultados"} para «${q}»`,
       empty: (q) => `Ninguna receta coincide con «${q}». Prueba con un solo ingrediente o una palabra más corta.`,
       partial: (q) => `Ninguna receta coincide con todo «${q}». Estas coinciden en parte:`,
+      suggestions: "Sugerencias",
+      seeAll: (n, q) => `Ver los ${n} resultados para «${q}»`,
       browse: "O explora una categoría",
       loading: "Buscando…",
       error: "La búsqueda no funciona en este momento. Inténtalo de nuevo.",
@@ -473,6 +480,8 @@ const dicts: Record<Locale, Dict> = {
       results: (n, q) => `${n} ${n === 1 ? "résultat" : "résultats"} pour « ${q} »`,
       empty: (q) => `Aucune recette ne correspond à « ${q} ». Essayez un seul ingrédient ou un mot plus court.`,
       partial: (q) => `Aucune recette ne correspond à tout « ${q} ». Celles-ci y correspondent en partie :`,
+      suggestions: "Suggestions",
+      seeAll: (n, q) => `Voir les ${n} résultats pour « ${q} »`,
       browse: "Ou parcourez une catégorie",
       loading: "Recherche en cours…",
       error: "La recherche ne fonctionne pas pour le moment. Veuillez réessayer.",
@@ -600,6 +609,8 @@ const dicts: Record<Locale, Dict> = {
       results: (n, q) => `${n} ${n === 1 ? "Ergebnis" : "Ergebnisse"} für „${q}“`,
       empty: (q) => `Keine Rezepte zu „${q}“ gefunden. Versuch es mit einer einzelnen Zutat oder einem kürzeren Wort.`,
       partial: (q) => `Kein Rezept passt zu allem in „${q}“. Diese passen teilweise:`,
+      suggestions: "Vorschläge",
+      seeAll: (n, q) => `Alle ${n} Ergebnisse für „${q}“ ansehen`,
       browse: "Oder nach Kategorie stöbern",
       loading: "Suche läuft…",
       error: "Die Suche funktioniert gerade nicht. Bitte versuch es noch einmal.",
