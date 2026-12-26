@@ -3092,6 +3092,10 @@ html.has-dialog {
   margin: 0 0 6px;
 }
 
+.pairings-head h2:focus {
+  outline: none;
+}
+
 .pairings-intro {
   margin: 0;
   max-width: 46em;

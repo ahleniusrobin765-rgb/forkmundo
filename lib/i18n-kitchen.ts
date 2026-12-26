@@ -52,6 +52,9 @@ export type KitchenDict = {
     kinds: Record<DrinkKind, string>;
     zeroBadge: string;
     aiNote: string;
+    /** Button that starts the AI search, and the line above it. */
+    ask: string;
+    askHint: string;
     loading: string;
     error: string;
     retry: string;
@@ -141,6 +144,8 @@ const en: KitchenDict = {
     },
     zeroBadge: "Alcohol-free",
     aiNote: "Suggested by AI",
+    ask: "Suggest drinks to go with it",
+    askHint: "Want something to go with this dish? Get four ideas, with and without alcohol.",
     loading: "Finding drinks that go with this…",
     error: "Drink ideas aren’t available right now.",
     retry: "Try again",
@@ -230,6 +235,8 @@ const es: KitchenDict = {
     },
     zeroBadge: "Sin alcohol",
     aiNote: "Sugerencias de la IA",
+    ask: "Sugerir bebidas",
+    askHint: "¿Te apetece algo para acompañar? Te damos cuatro ideas, con y sin alcohol.",
     loading: "Buscando bebidas que acompañen…",
     error: "Las ideas de bebidas no están disponibles ahora mismo.",
     retry: "Reintentar",
@@ -320,6 +327,8 @@ const fr: KitchenDict = {
     },
     zeroBadge: "Sans alcool",
     aiNote: "Suggestions de l’IA",
+    ask: "Suggérer des boissons",
+    askHint: "Envie d’un accord avec ce plat ? Recevez quatre idées, avec et sans alcool.",
     loading: "Nous cherchons les boissons idéales…",
     error: "Les idées de boissons ne sont pas disponibles pour le moment.",
     retry: "Réessayer",
@@ -409,6 +418,8 @@ const de: KitchenDict = {
     },
     zeroBadge: "Alkoholfrei",
     aiNote: "Vorschläge der KI",
+    ask: "Getränke vorschlagen",
+    askHint: "Lust auf etwas Passendes dazu? Du bekommst vier Ideen, mit und ohne Alkohol.",
     loading: "Wir suchen die passenden Getränke…",
     error: "Getränkeideen sind gerade nicht verfügbar.",
     retry: "Noch einmal versuchen",
