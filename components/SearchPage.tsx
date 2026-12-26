@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getDict, type Locale } from "@/lib/i18n";
-import type { SearchHit } from "@/lib/search";
+import type { SearchHit, SearchPageLink } from "@/lib/search";
 import { PostCard } from "./PostCard";
 import { RecipeCard } from "./RecipeCard";
-import { SearchIcon } from "./SearchForm";
+import { SearchIcon } from "./SearchIcon";
 
 type State =
   | { status: "idle" }
   | { status: "loading"; query: string }
-  | { status: "done"; query: string; total: number; partial: boolean; results: SearchHit[] }
+  | { status: "done"; query: string; total: number; partial: boolean; pages: SearchPageLink[]; results: SearchHit[] }
   | { status: "error"; query: string };
 
 /** Search box with results as you type. The query lives in ?q= so results can be shared and survive reload. */
@@ -40,9 +40,16 @@ export function SearchPage({
       try {
         const res = await fetch(`/api/search?locale=${locale}&q=${encodeURIComponent(trimmed)}`);
         if (!res.ok) throw new Error(String(res.status));
-        const data = (await res.json()) as { total: number; partial?: boolean; results: SearchHit[] };
+        const data = (await res.json()) as { total: number; partial?: boolean; pages?: SearchPageLink[]; results: SearchHit[] };
         if (id === seq.current)
-          setState({ status: "done", query: trimmed, total: data.total, partial: Boolean(data.partial), results: data.results });
+          setState({
+            status: "done",
+            query: trimmed,
+            total: data.total,
+            partial: Boolean(data.partial),
+            pages: data.pages ?? [],
+            results: data.results,
+          });
       } catch {
         if (id === seq.current) setState({ status: "error", query: trimmed });
       }
@@ -104,6 +111,16 @@ export function SearchPage({
           <span>{t.search.button}</span>
         </button>
       </form>
+
+      {state.status === "done" && state.pages.length ? (
+        <nav className="chips search-pages" aria-label={t.search.suggestions}>
+          {state.pages.map((p) => (
+            <Link key={p.href} href={p.href} className="chip">
+              {p.label}
+            </Link>
+          ))}
+        </nav>
+      ) : null}
 
       <div className="search-status" role="status" aria-live="polite">
         {state.status === "loading" ? t.search.loading : null}

@@ -1,3 +1,4 @@
+import { getExploreLinks } from "./explore";
 import { getDict, type Locale } from "./i18n";
 import { getPosts, postHref, postSummary, type Post, type PostSummary } from "./posts";
 import { getBrowsableRecipes, hasLanguage, summarize, type Recipe, type RecipeSummary } from "./recipes";
@@ -112,6 +113,9 @@ export function normalize(s: string): string {
 
 const words = (s: string) => normalize(s).split(" ").filter(Boolean);
 
+/** "Italian recipes" means the same as "italian" here, and few recipes say "recipe" in their own text. */
+const genericWords = new Set(["recipe", "recipes", "receta", "recetas", "recette", "recettes", "rezept", "rezepte"]);
+
 /** True when a and b differ by at most one edit (insert, delete or substitute). */
 function withinOneEdit(a: string, b: string): boolean {
   if (Math.abs(a.length - b.length) > 1) return false;
@@ -189,15 +193,20 @@ function scoreDoc(ix: Indexed, terms: string[], phrase: string, all: boolean): n
 /* ---------- Index cache ---------- */
 
 const TTL_MS = 60_000;
-const cache = new Map<Locale, { at: number; docs: Indexed[] }>();
 
-async function docsFor(locale: Locale): Promise<Indexed[]> {
-  const hit = cache.get(locale);
-  if (hit && Date.now() - hit.at < TTL_MS) return hit.docs;
-  const docs = (await Promise.all(sources.map((s) => s(locale)))).flat().map(index);
-  cache.set(locale, { at: Date.now(), docs });
-  return docs;
+/** Keeps what `load` returns per language for a minute. */
+function cached<T>(load: (locale: Locale) => Promise<T>): (locale: Locale) => Promise<T> {
+  const cache = new Map<Locale, { at: number; value: T }>();
+  return async (locale) => {
+    const hit = cache.get(locale);
+    if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
+    const value = await load(locale);
+    cache.set(locale, { at: Date.now(), value });
+    return value;
+  };
 }
+
+const docsFor = cached(async (locale) => (await Promise.all(sources.map((s) => s(locale)))).flat().map(index));
 
 export const MAX_QUERY_LENGTH = 100;
 
@@ -210,6 +219,8 @@ export async function search(
   let terms = [...new Set(phrase.split(" ").filter(Boolean))];
   const longer = terms.filter((t) => t.length > 1);
   if (longer.length) terms = longer;
+  const telling = terms.filter((t) => !genericWords.has(t));
+  if (telling.length) terms = telling;
   if (!terms.length) return { total: 0, hits: [], partial: false };
 
   const docs = (await docsFor(locale)).filter((ix) => !kind || ix.doc.kind === kind);
@@ -229,4 +240,38 @@ export async function search(
   const partial = !scored.length && terms.length > 1;
   if (partial) scored = rank(false);
   return { total: scored.length, hits: scored.slice(0, limit), partial };
+}
+
+/* ---------- Pages ---------- */
+
+/** A list on the explore page that fits the query: a category, country, region, collection or top 10. */
+export type SearchPageLink = { href: string; label: string };
+
+const tellingWords = (s: string) => words(s).filter((w) => !genericWords.has(w));
+
+const pagesFor = cached(async (locale) =>
+  (await getExploreLinks(locale)).map(({ href, label, short }) => ({ link: { href, label }, words: tellingWords(`${short} ${label}`) })),
+);
+
+/** Lists where every query word starts (or nearly is) a word in the name, best first. */
+export async function searchPages(locale: Locale, query: string, limit = 3): Promise<SearchPageLink[]> {
+  const terms = tellingWords(query.slice(0, MAX_QUERY_LENGTH));
+  if (!terms.length || terms.every((t) => t.length < 2)) return [];
+  // The name itself comes first, so the earlier in it a word is found, the better.
+  const wordScore = (term: string, pageWords: string[]) => {
+    const exact = pageWords.indexOf(term);
+    if (exact >= 0) return 3 - exact * 0.1;
+    const start = pageWords.findIndex((w) => w.startsWith(term));
+    if (start >= 0) return 2 - start * 0.1;
+    return term.length >= 5 && pageWords.some((w) => withinOneEdit(term, w)) ? 0.5 : 0;
+  };
+  return (await pagesFor(locale))
+    .map(({ link, words: pageWords }) => {
+      const scores = terms.map((term) => wordScore(term, pageWords));
+      return { link, score: scores.some((s) => s <= 0) ? 0 : scores.reduce((a, b) => a + b, 0) };
+    })
+    .filter((p) => p.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((p) => p.link);
 }
