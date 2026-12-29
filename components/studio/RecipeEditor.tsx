@@ -12,6 +12,7 @@ import {
   publishProblems,
   readyLanguages,
   slugify,
+  statusLabels,
   units,
   type DraftIngredient,
   type DraftRecipe,
@@ -67,6 +68,7 @@ function Editor({
   const [rowId, setRowId] = useState<string | null>(id);
   const [draft, setDraft] = useState<Draft | null>(id ? null : emptyDraft());
   const [status, setStatus] = useState<RecipeStatus>("draft");
+  const [note, setNote] = useState<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [house, setHouse] = useState<HouseKeys | null>(null);
   const [undo, setUndo] = useState<Draft | null>(null);
@@ -89,13 +91,15 @@ function Editor({
       .catch(() => undefined);
     if (!id) return;
     db.from("recipes")
-      .select("id, status, data")
+      .select("id, status, data, review_note")
       .eq("id", id)
+      .eq("author_id", session.user.id)
       .maybeSingle()
       .then(({ data, error }) => {
         if (error || !data) return setMsg({ kind: "error", text: error?.message ?? "Recipe not found." });
         setDraft({ ...(data.data as Draft), id: data.id });
         setStatus(data.status as RecipeStatus);
+        setNote(data.review_note);
       });
   }, [db, id, session.user.id]);
 
@@ -170,26 +174,34 @@ function Editor({
     const recipeId = rowId ?? slugify(title);
     const data: Draft = { ...draft, id: recipeId };
     if (nextStatus === "published" && status !== "published") data.published = new Date().toISOString().slice(0, 10);
-    const { error } = rowId
-      ? await db.from("recipes").update({ data, status: nextStatus }).eq("id", rowId)
-      : await db.from("recipes").insert({ id: recipeId, data, status: nextStatus });
+    // The database decides: a member's recipe comes back as "pending" instead of "published".
+    const { data: saved, error } = await (rowId
+      ? db.from("recipes").update({ data, status: nextStatus }).eq("id", rowId)
+      : db.from("recipes").insert({ id: recipeId, data, status: nextStatus })
+    )
+      .select("status, review_note")
+      .single();
     setBusy(null);
     if (error) {
       const text = error.code === "23505" ? "Another recipe already has this title. Change the title a little." : error.message;
       return setMsg({ kind: "error", text });
     }
+    const savedStatus = saved.status as RecipeStatus;
     setDraft(data);
-    setStatus(nextStatus);
+    setStatus(savedStatus);
+    setNote(saved.review_note);
     setDirty(false);
     if (!rowId) {
       setRowId(recipeId);
       window.history.replaceState(null, "", `/${locale}/studio/edit?id=${encodeURIComponent(recipeId)}`);
     }
-    if (nextStatus === "published" || status === "published") refreshSite(session);
+    if (savedStatus === "published" || status === "published") refreshSite(session);
     setMsg({
       kind: "ok",
       text:
-        nextStatus === "published"
+        savedStatus === "pending"
+          ? "Sent for approval. It shows on the site once an editor has approved it."
+          : savedStatus === "published"
           ? `Published in ${readyLanguages(data).map((l) => languageNames[l]).join(", ")}. The site updates within a minute.`
           : "Saved as draft.",
     });
@@ -231,7 +243,7 @@ function Editor({
         <Link href={`/${locale}/studio`} className="linklike">
           ← My recipes
         </Link>
-        <span className={`pill ${status}`}>{status === "published" ? "Published" : "Draft"}</span>
+        <span className={`pill ${status}`}>{statusLabels[status]}</span>
         {dirty ? <span className="muted small">Unsaved changes</span> : null}
         <div className="row">
           {publicHref ? (
@@ -248,19 +260,36 @@ function Editor({
                 Save changes
               </button>
             </>
+          ) : status === "pending" ? (
+            <>
+              <button className="btn ghost small" disabled={!!busy} onClick={() => save("draft")}>
+                Withdraw to draft
+              </button>
+              <button className="btn small" disabled={!!busy || problems.length > 0} onClick={() => save("published")}>
+                Save changes
+              </button>
+            </>
           ) : (
             <>
               <button className="btn ghost small" disabled={!!busy} onClick={() => save("draft")}>
                 Save draft
               </button>
               <button className="btn small" disabled={!!busy || problems.length > 0} onClick={() => save("published")}>
-                Publish
+                {isEditor ? "Publish" : "Send for approval"}
               </button>
             </>
           )}
         </div>
       </div>
       {msg ? <p className={msg.kind === "error" ? "error" : "ok"}>{msg.text}</p> : null}
+      {note && status === "draft" ? (
+        <p className="notice review-note">
+          <strong>Sent back by an editor:</strong> {note}
+        </p>
+      ) : null}
+      {profile && !isEditor && status === "published" ? (
+        <p className="notice small">If you change this recipe it leaves the site until an editor has approved the new version.</p>
+      ) : null}
 
       <section className="studio-card ai">
         <h2>Edit with AI</h2>

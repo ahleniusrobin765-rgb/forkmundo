@@ -4,10 +4,11 @@ import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CookAvatar, CookBanner, LinkIcon } from "@/components/CookProfileBits";
-import { localeProblems, publishProblems, slugify, type StudioRecipeRow } from "@/lib/draft";
+import { localeProblems, publishProblems, slugify, statusLabels, type StudioRecipeRow } from "@/lib/draft";
 import { locales, sections, type Locale } from "@/lib/i18n";
 import { MAX_LINKS, cleanUrl, linkKind, readImage, readLinks, type ProfileLink } from "@/lib/profile";
 import { uploadImage } from "./ImageField";
+import { ReviewSection } from "./ReviewSection";
 import { readyPostLanguages, type StudioPostRow } from "@/lib/post-draft";
 import { refreshSite, useSession, type Profile } from "./useSession";
 
@@ -113,7 +114,7 @@ function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Sessi
       profileQuery("id, username, display_name, bio, role, avatar_url, banner_url, links"),
       db
         .from("recipes")
-        .select("id, author_id, status, data, created_at, updated_at")
+        .select("id, author_id, status, data, created_at, updated_at, review_note")
         .eq("author_id", session.user.id)
         .order("updated_at", { ascending: false }),
     ]);
@@ -141,6 +142,7 @@ function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Sessi
   return (
     <div className="studio-grid">
       <section>
+        {profile?.role === "editor" ? <ReviewSection db={db} session={session} /> : null}
         <div className="section-head">
           <h2>My recipes</h2>
           <Link className="btn small" href={`/${locale}/studio/edit`}>
@@ -165,10 +167,15 @@ function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Sessi
                       {en?.title || r.id}
                     </Link>
                     <div className="meta">
-                      <span className={`pill ${r.status}`}>{r.status === "published" ? "Published" : "Draft"}</span>
+                      <span className={`pill ${r.status}`}>{statusLabels[r.status]}</span>
                       <span>Languages: {langs.length ? langs.join(", ").toUpperCase() : "none yet"}</span>
                       {!ready && r.status === "draft" ? <span>Not ready to publish</span> : null}
                     </div>
+                    {r.review_note && r.status === "draft" ? (
+                      <p className="small review-note">
+                        <strong>Sent back by an editor:</strong> {r.review_note}
+                      </p>
+                    ) : null}
                   </div>
                   <div className="row">
                     {r.status === "published" && en?.slug ? (
@@ -405,7 +412,7 @@ function ProfileForm({
         Role: <strong>{profile.role}</strong>
         {profile.role === "editor"
           ? ". Your recipes are listed on the site and you can use the AI tools."
-          : ". Your published recipes show on your profile. Editors also get the AI tools and site listing."}
+          : ". An editor approves your recipes before they show on your profile. Editors also get the AI tools and site listing."}
       </p>
     </form>
   );

@@ -70,9 +70,13 @@ npm run build      # production build (also type-checks)
 - **AI (editors only)**: "Edit with AI" applies a free-text instruction to the English recipe or writes a new one from a brief;
   "Translate with AI" writes the Spanish, French and German versions. Uses Claude (`claude-opus-5-5`) via `ANTHROPIC_API_KEY`.
   If the model declines a request, the API retries it on a fallback model (`fallbacks: "default"`).
-- **Roles**: every new account is a `member`. Members' published recipes show on their profile only and are `noindex`.
+- **Roles**: every new account is a `member`. Members' approved recipes show on their profile only and are `noindex`.
   `editor` recipes are listed on the site, in the sitemap and indexed, and editors can use the AI tools.
   Only the site owner can change a role (in Supabase, see below).
+- **Approval**: a member cannot publish. "Send for approval" puts the recipe in the queue (`pending`), and editors see it under
+  "Waiting for your approval" at the top of the studio, where they approve it or send it back with a note. Changing a published
+  recipe takes it off the site until the new version is approved. Editors publish directly. The rule is a trigger in the database
+  (`supabase/migrations/0008_recipe_review.sql`), so it cannot be bypassed from the browser.
 
 ### Blog
 
@@ -89,7 +93,7 @@ Spanish, French and German show once complete ("Translate with AI" writes them).
 ### Set up Supabase (once)
 
 1. supabase.com → New project (region: Frankfurt / eu-central-1).
-2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos), `0003_profile_media_links.sql` (profile picture, banner and links), `0004_blog_posts.sql` (blog posts) `0005_ai_quota.sql` (daily AI limits for visitors), `0006_drink_pairings.sql` (saved drink pairings) and `0007_recipe_activity.sql` (counts for the popular lists).
+2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos), `0003_profile_media_links.sql` (profile picture, banner and links), `0004_blog_posts.sql` (blog posts) `0005_ai_quota.sql` (daily AI limits for visitors), `0006_drink_pairings.sql` (saved drink pairings) `0007_recipe_activity.sql` (counts for the popular lists) and `0008_recipe_review.sql` (approval of members' recipes).
 3. Authentication → URL Configuration: Site URL `https://forkmundo.com` (or the Vercel URL while testing), and add
    `https://forkmundo.vercel.app/**` and `http://localhost:3000/**` to Redirect URLs.
 4. Settings → API: copy the Project URL and the anon public key into Vercel as `NEXT_PUBLIC_SUPABASE_URL` and
