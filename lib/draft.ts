@@ -18,7 +18,14 @@ export type DraftRecipe = Omit<Recipe, "ingredients" | "locales"> & {
   locales: Partial<Record<Locale, RecipeLocaleContent>>;
 };
 
-export type RecipeStatus = "draft" | "published";
+/** "pending": a member's recipe that waits for an editor's approval (migration 0008). */
+export type RecipeStatus = "draft" | "pending" | "published";
+
+export const statusLabels: Record<RecipeStatus, string> = {
+  draft: "Draft",
+  pending: "Waiting for approval",
+  published: "Published",
+};
 
 export type StudioRecipeRow = {
   id: string;
@@ -27,6 +34,8 @@ export type StudioRecipeRow = {
   data: DraftRecipe;
   created_at: string;
   updated_at: string;
+  /** Why an editor sent the recipe back, if one did. */
+  review_note?: string | null;
 };
 
 export function slugify(text: string): string {
