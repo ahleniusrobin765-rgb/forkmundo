@@ -3,7 +3,7 @@ import { locales, sections, type Locale } from "./i18n";
 import { toPost, readingMinutes, type PostData, type PostLocaleContent } from "./post-draft";
 import type { Author } from "./recipes";
 import { sectionAlternates, type Alternates } from "./routes";
-import { publicSupabase } from "./supabase";
+import { dataTags, publicSupabase } from "./supabase";
 
 export type Post = PostData & { author: Author | null; updated: string };
 
@@ -22,7 +22,7 @@ type ProfileRow = { username: string | null; display_name: string | null; role: 
 
 /** Published blog posts from Supabase, newest first. Empty when Supabase or the posts table is missing. */
 const loadPosts = reactCache(async (): Promise<Post[]> => {
-  const db = publicSupabase();
+  const db = publicSupabase({ revalidate: 3600, tags: [dataTags.posts] });
   if (!db) return [];
   const { data, error } = await db
     .from("posts")

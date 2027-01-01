@@ -29,7 +29,7 @@ export async function getSavedPairing(recipeId: string, locale: Locale, version:
       auth: { persistSession: false, autoRefreshToken: false },
       global: {
         fetch: (input, init) =>
-          fetch(input, { ...init, next: { revalidate: 3600, tags: [drinkTag(recipeId)] } } as RequestInit),
+          fetch(input, { ...init, next: { revalidate: 86400, tags: [drinkTag(recipeId)] } } as RequestInit),
       },
     });
     const { data, error } = await db

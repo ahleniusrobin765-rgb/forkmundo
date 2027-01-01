@@ -102,29 +102,57 @@ function SignIn({ db }: { db: SupabaseClient }) {
   );
 }
 
+type RecipeListRow = Pick<StudioRecipeRow, "id" | "status" | "review_note"> & { slug: string | null } & Record<Locale, string | null>;
+
+type RecipeListItem = Pick<StudioRecipeRow, "id" | "status" | "review_note"> & {
+  slug: string | null;
+  title: string | null;
+  /** False when something is missing before it can be published. */
+  ready: boolean;
+  languages: Locale[];
+};
+
 function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Session; locale: Locale }) {
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [recipes, setRecipes] = useState<StudioRecipeRow[] | null>(null);
+  const [recipes, setRecipes] = useState<RecipeListItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [mediaReady, setMediaReady] = useState(true);
 
   const load = useCallback(async () => {
     const profileQuery = (cols: string) => db.from("profiles").select(cols).eq("id", session.user.id).maybeSingle();
-    const [full, r] = await Promise.all([
+    // Published recipes are many and complete, so only their titles are fetched. The whole text is only needed for
+    // the others, to tell what is missing.
+    const [full, r, unfinished] = await Promise.all([
       profileQuery("id, username, display_name, bio, role, avatar_url, banner_url, links"),
       db
         .from("recipes")
-        .select("id, author_id, status, data, created_at, updated_at, review_note")
+        .select(`id, status, review_note, slug:data->locales->en->>slug, ${locales.map((l) => `${l}:data->locales->${l}->>title`).join(", ")}`)
         .eq("author_id", session.user.id)
         .order("updated_at", { ascending: false }),
+      db.from("recipes").select("id, data").eq("author_id", session.user.id).neq("status", "published"),
     ]);
     // Before migration 0003 the picture/banner/links columns do not exist: load the rest and hide those fields.
     const missing = full.error && (full.error.code === "42703" || /column .* does not exist/i.test(full.error.message));
     const p = missing ? await profileQuery("id, username, display_name, bio, role") : full;
     setMediaReady(!missing);
-    if (p.error || r.error) setError((p.error || r.error)!.message);
+    const failed = p.error || r.error || unfinished.error;
+    if (failed) setError(failed.message);
     setProfile((p.data as unknown as Profile) ?? null);
-    setRecipes((r.data as StudioRecipeRow[]) ?? []);
+    const drafts = new Map(((unfinished.data ?? []) as Pick<StudioRecipeRow, "id" | "data">[]).map((d) => [d.id, d.data]));
+    setRecipes(
+      ((r.data ?? []) as unknown as RecipeListRow[]).map((row) => {
+        const data = drafts.get(row.id);
+        return {
+          id: row.id,
+          status: row.status,
+          review_note: row.review_note,
+          slug: row.slug,
+          title: row.en,
+          ready: !data || publishProblems({ ...data, id: row.id }).length === 0,
+          languages: locales.filter((l) => (data ? localeProblems(data, l).length === 0 : row[l])),
+        };
+      }),
+    );
   }, [db, session.user.id]);
 
   useEffect(() => {
@@ -157,19 +185,17 @@ function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Sessi
         ) : (
           <ul className="studio-list">
             {recipes.map((r) => {
-              const en = r.data.locales.en;
-              const ready = publishProblems({ ...r.data, id: r.id }).length === 0;
-              const langs = locales.filter((l) => localeProblems(r.data, l).length === 0);
+              const langs = r.languages;
               return (
                 <li key={r.id}>
                   <div>
                     <Link href={`/${locale}/studio/edit?id=${encodeURIComponent(r.id)}`} className="title">
-                      {en?.title || r.id}
+                      {r.title || r.id}
                     </Link>
                     <div className="meta">
                       <span className={`pill ${r.status}`}>{statusLabels[r.status]}</span>
                       <span>Languages: {langs.length ? langs.join(", ").toUpperCase() : "none yet"}</span>
-                      {!ready && r.status === "draft" ? <span>Not ready to publish</span> : null}
+                      {!r.ready && r.status === "draft" ? <span>Not ready to publish</span> : null}
                     </div>
                     {r.review_note && r.status === "draft" ? (
                       <p className="small review-note">
@@ -178,15 +204,15 @@ function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Sessi
                     ) : null}
                   </div>
                   <div className="row">
-                    {r.status === "published" && en?.slug ? (
-                      <Link className="btn ghost small" href={`/en/${sections.recipes.en}/${en.slug}`} target="_blank">
+                    {r.status === "published" && r.slug ? (
+                      <Link className="btn ghost small" href={`/en/${sections.recipes.en}/${r.slug}`} target="_blank">
                         View
                       </Link>
                     ) : null}
                     <Link className="btn ghost small" href={`/${locale}/studio/edit?id=${encodeURIComponent(r.id)}`}>
                       Edit
                     </Link>
-                    <button className="btn ghost small" onClick={() => remove(r.id, en?.title ?? "")}>
+                    <button className="btn ghost small" onClick={() => remove(r.id, r.title ?? "")}>
                       Delete
                     </button>
                   </div>

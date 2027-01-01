@@ -7,7 +7,7 @@ import { toRecipe, type DraftRecipe } from "./draft";
 import type { DrinkPairing } from "./drinks";
 import { categories, locales, type Category, type Locale } from "./i18n";
 import { readImage, readLinks, type ProfileLink } from "./profile";
-import { publicSupabase } from "./supabase";
+import { dataTags, publicSupabase } from "./supabase";
 
 export type Unit =
   | "g"
@@ -129,7 +129,7 @@ type ProfileRow = {
   username: string | null;
   display_name: string | null;
   role: "member" | "editor";
-  bio: string | null;
+  bio?: string | null;
   avatar_url?: string | null;
   banner_url?: string | null;
   links?: unknown;
@@ -145,45 +145,91 @@ function toAuthor(p: ProfileRow): Author | null {
 const missingColumn = (e: { message?: string; code?: string } | null) =>
   Boolean(e && (e.code === "42703" || e.code === "PGRST204" || /column .* does not exist/i.test(e.message ?? "")));
 
+/** The list of recipes is asked for this often, in seconds. It is small; publishing also refreshes it at once. */
+const INDEX_SECONDS = 900;
+/** Rows Supabase gives at most per answer. */
+const INDEX_PAGE = 1000;
 /**
  * Recipes fetched per request. Next.js does not cache an answer over 2 MB, and without the cache every page and
- * API call would download all recipes again; one page of 50 is about 0.7 MB. Oldest first, so a new recipe only
- * changes the last page.
+ * API call would download them again; 25 recipes are about 0.35 MB.
  */
-const STUDIO_PAGE = 50;
+const DATA_CHUNK = 25;
+const YEAR = 60 * 60 * 24 * 365;
 
-/** Published studio recipes from Supabase. Empty when Supabase is not configured or unreachable. */
-const loadStudio = reactCache(async (): Promise<Recipe[]> => {
-  const db = publicSupabase();
-  if (!db) return [];
-  type Row = { id: string; data: DraftRecipe; updated_at: string; author: ProfileRow };
+type IndexRow = { id: string; updated_at: string; author: ProfileRow };
+
+/** Id, last change and cook of every published studio recipe, oldest first. Null when it could not be read. */
+async function loadIndex(): Promise<IndexRow[] | null> {
+  const db = publicSupabase({ revalidate: INDEX_SECONDS, tags: [dataTags.recipes] });
+  if (!db) return null;
   const page = (cols: string, from: number) =>
     db
       .from("recipes")
-      .select(`id, data, updated_at, author:profiles!inner(${cols})`)
+      .select(`id, updated_at, author:profiles!inner(${cols})`)
       .eq("status", "published")
       .order("created_at")
       .order("id")
-      .range(from, from + STUDIO_PAGE - 1);
-  const rows: Row[] = [];
-  let cols = "username, display_name, role, bio, avatar_url";
+      .range(from, from + INDEX_PAGE - 1);
+  const rows: IndexRow[] = [];
+  let cols = "username, display_name, role, avatar_url";
   for (;;) {
     let { data, error } = await page(cols, rows.length);
     if (missingColumn(error) && cols.includes("avatar_url")) {
-      cols = "username, display_name, role, bio";
+      cols = "username, display_name, role";
       ({ data, error } = await page(cols, rows.length));
     }
     if (error) {
-      console.error("Could not load studio recipes:", error.message);
-      return [];
+      console.error("Could not load the list of studio recipes:", error.message);
+      return null;
     }
-    rows.push(...((data ?? []) as unknown as Row[]));
-    if ((data?.length ?? 0) < STUDIO_PAGE) break;
+    rows.push(...((data ?? []) as unknown as IndexRow[]));
+    if ((data?.length ?? 0) < INDEX_PAGE) return rows;
+  }
+}
+
+/**
+ * The content of these recipes. The cache key holds when each of them was last changed, so the answer is kept until
+ * one of them changes, and then only this group is downloaded again. It has no cache tag on purpose.
+ */
+async function loadContent(rows: IndexRow[]): Promise<{ id: string; data: DraftRecipe }[] | null> {
+  const version = createHash("sha256")
+    .update(JSON.stringify(rows.map((r) => [r.id, r.updated_at])))
+    .digest("hex")
+    .slice(0, 16);
+  const db = publicSupabase({ revalidate: YEAR, headers: { "x-content-version": version } });
+  if (!db) return null;
+  const { data, error } = await db
+    .from("recipes")
+    .select("id, data")
+    .in("id", rows.map((r) => r.id));
+  if (error) {
+    console.error("Could not load studio recipes:", error.message);
+    return null;
+  }
+  return data as { id: string; data: DraftRecipe }[];
+}
+
+/**
+ * Published studio recipes from Supabase. Empty when Supabase is not configured or unreachable.
+ * All recipes together are several MB and every page needs them, so first comes a small list of what there is and
+ * then only the recipes that have changed since last time (see loadContent).
+ */
+const loadStudio = reactCache(async (): Promise<Recipe[]> => {
+  const index = await loadIndex();
+  if (!index) return [];
+  const chunks: IndexRow[][] = [];
+  for (let i = 0; i < index.length; i += DATA_CHUNK) chunks.push(index.slice(i, i + DATA_CHUNK));
+  const loaded = await Promise.all(chunks.map(loadContent));
+  const content = new Map<string, DraftRecipe>();
+  for (const part of loaded) {
+    if (!part) return [];
+    for (const row of part) content.set(row.id, row.data);
   }
   const out: Recipe[] = [];
-  for (const row of rows) {
+  for (const row of index) {
+    const data = content.get(row.id);
     const author = toAuthor(row.author);
-    const recipe = toRecipe({ ...row.data, id: row.id });
+    const recipe = data && toRecipe({ ...data, id: row.id });
     if (!author || !recipe) continue;
     out.push({ ...recipe, updated: row.updated_at.slice(0, 10), author, listed: author.role === "editor" });
   }
@@ -255,7 +301,7 @@ export async function getRecipesByAuthor(username: string, locale: Locale): Prom
 }
 
 export async function getCook(username: string): Promise<CookProfile | null> {
-  const db = publicSupabase();
+  const db = publicSupabase({ revalidate: 3600, tags: [dataTags.profiles] });
   if (!db) return null;
   const query = (cols: string) => db.from("profiles").select(cols).eq("username", username).maybeSingle();
   let { data, error } = await query("username, display_name, role, bio, avatar_url, banner_url, links, created_at");
@@ -264,7 +310,7 @@ export async function getCook(username: string): Promise<CookProfile | null> {
   const row = data as unknown as ProfileRow;
   const author = toAuthor(row);
   return author
-    ? { ...author, bio: row.bio, banner: readImage(row.banner_url), links: readLinks(row.links), joined: row.created_at ?? null }
+    ? { ...author, bio: row.bio ?? null, banner: readImage(row.banner_url), links: readLinks(row.links), joined: row.created_at ?? null }
     : null;
 }
 
