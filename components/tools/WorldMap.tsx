@@ -3,11 +3,32 @@
 import { useEffect, useRef, useState } from "react";
 import world from "@/assets/world.svg";
 import { Pic } from "@/components/Pic";
-import { placePins, spotOf, viewBox } from "@/lib/map-pins";
+import { MAP_RATIO, placePins, spotOf, viewBox } from "@/lib/map-pins";
 import { isCountry } from "@/lib/countries";
 import { FoodPic } from "./FoodPic";
 
-export type MapDish = { id: string; title: string; image?: string; place: { id: string; name: string } };
+export type MapDish = {
+  id: string;
+  title: string;
+  image?: string;
+  place: { id: string; name: string };
+  /** The country and the edge of its photo in this colour instead of the map's own. */
+  color?: string;
+};
+
+/** The way from country to country as arcs, in pixels. */
+function routeOf(places: string[], width: number): string {
+  const stops = places.flatMap((id) => spotOf(id) ?? []).map((s) => ({ x: s.x * width, y: (s.y * width) / MAP_RATIO }));
+  const at = (n: number) => Math.round(n * 10) / 10;
+  return stops
+    .map((s, i) => {
+      if (!i) return `M${at(s.x)} ${at(s.y)}`;
+      const from = stops[i - 1];
+      const far = Math.hypot(s.x - from.x, s.y - from.y);
+      return `Q${at((from.x + s.x) / 2)} ${at((from.y + s.y) / 2 - Math.min(width * 0.13, 10 + far * 0.3))} ${at(s.x)} ${at(s.y)}`;
+    })
+    .join("");
+}
 
 /**
  * The world with countries lit up. Each lit country gets the photo of its first dish as a pin where there is room,
@@ -45,7 +66,8 @@ export function WorldMap({
   const placed = width ? placePins(dishes.map((d) => d.place.id), width, size, small ? 9 : 13) : [];
   const byPlace = new Map(dishes.map((d) => [d.place.id, d]));
   const withPhoto = new Set(placed.map((p) => p.id));
-  const stops = route ? dishes.flatMap((d) => spotOf(d.place.id) ?? []) : [];
+  const way = route && width ? routeOf(dishes.map((d) => d.place.id), width) : "";
+  const tint = (d: MapDish) => (d.color ? ({ "--lit": d.color, "--pin": d.color } as React.CSSProperties) : undefined);
 
   return (
     <div className="world" ref={box} role="group" aria-label={label}>
@@ -53,23 +75,13 @@ export function WorldMap({
         <use href={`${world.src}#land`} className="world-land" />
         {dishes.map((d) =>
           isCountry(d.place.id) ? (
-            <use key={d.place.id} href={`${world.src}#${d.place.id}`} className={`world-lit${active === d.id ? " on" : ""}`} />
+            <use key={d.place.id} href={`${world.src}#${d.place.id}`} className={`world-lit${active === d.id ? " on" : ""}`} style={tint(d)} />
           ) : null,
         )}
       </svg>
-      {stops.length > 1 ? (
-        <svg className="world-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          {stops.slice(1).map((s, i) => {
-            const from = stops[i];
-            const lift = Math.min(18, 6 + Math.abs(s.x - from.x) * 30);
-            return (
-              <path
-                key={`${i}-${s.x}`}
-                d={`M${from.x * 100} ${from.y * 100}Q${(from.x + s.x) * 50} ${Math.min(from.y, s.y) * 100 - lift} ${s.x * 100} ${s.y * 100}`}
-                vectorEffect="non-scaling-stroke"
-              />
-            );
-          })}
+      {way ? (
+        <svg className="world-route" width={width} height="100%" aria-hidden="true" focusable="false">
+          <path d={way} />
         </svg>
       ) : null}
       {dishes.map((d) => {
@@ -89,7 +101,7 @@ export function WorldMap({
       {width ? (
         <svg className="world-lines" width={width} height="100%" aria-hidden="true" focusable="false">
           {placed.map((p) => (
-            <g key={p.id}>
+            <g key={p.id} style={tint(byPlace.get(p.id)!)}>
               <line x1={p.ax} y1={p.ay} x2={p.x} y2={p.y} />
               <circle cx={p.ax} cy={p.ay} r={small ? 2.5 : 3.5} />
             </g>
@@ -103,7 +115,7 @@ export function WorldMap({
             key={p.id}
             type="button"
             className={`world-pin${active === d.id ? " on" : ""}`}
-            style={{ left: p.x, top: p.y, width: size, height: size }}
+            style={{ left: p.x, top: p.y, width: size, height: size, ...tint(d) }}
             onClick={() => onPick?.(d.id)}
             aria-label={`${d.place.name}: ${d.title}`}
             title={d.place.name}
@@ -112,6 +124,13 @@ export function WorldMap({
           </button>
         );
       })}
+      {way ? (
+        <span key={way} className="world-plane" style={{ offsetPath: `path("${way}")` }} aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">
+            <path d="M22 12c0-.8-.9-1.4-2-1.4h-5.2L9.6 3H7.4l2.6 7.6H5.2L3.6 8.4H2L3 12l-1 3.6h1.6l1.6-2.2H10L7.4 21h2.2l5.2-7.6H20c1.1 0 2-.6 2-1.4Z" />
+          </svg>
+        </span>
+      ) : null}
     </div>
   );
 }

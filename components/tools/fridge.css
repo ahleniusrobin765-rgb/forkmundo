@@ -531,27 +531,6 @@
     0 2px 3px rgb(60 8 2 / 40%);
 }
 
-/* Follows along while the fridge is being filled. */
-.kitchen-go {
-  position: sticky;
-  z-index: 6;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  display: table;
-  margin: 0 auto;
-  padding: 13px 24px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 700;
-  line-height: 1.3;
-  text-decoration: none;
-  box-shadow: 0 8px 24px rgb(40 6 2 / 45%);
-}
-
-.kitchen-go:hover {
-  background: #000;
-}
-
 /* ---------- Dishes ---------- */
 .fridge-results {
   padding-top: 48px;

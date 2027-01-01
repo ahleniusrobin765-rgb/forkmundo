@@ -29,18 +29,36 @@ const PORK_ITEMS = new Set(["pork", "pork-mince", "bacon", "ham", "sausages", "s
 const FISH_ITEMS = new Set([
   ...["white-fish", "whole-fish", "smoked-haddock", "salt-cod", "salmon", "smoked-salmon", "mackerel", "tuna", "sardines", "trout", "herring"],
   ...["prawns", "mussels", "clams", "squid", "octopus", "crab", "scallops", "lobster", "fish-bones", "roe", "anchovies"],
+  ...["fish-sauce", "oyster-sauce", "shrimp-paste", "dashi", "worcestershire"],
 ]);
+
+/** Without these words the first half says nothing: "fresh or dried noodles", "veal or beef shin". */
+const HALF = /(?:^|\s)(?:fresh|dried|smoked|white|red|green|veal|beef|pork|lamb|chicken|frische|getrocknete|rote|grüne|weiße)$/i;
+
+/** "ditalini or small elbow pasta" → "ditalini", where the first half is enough to know what to buy. */
+function firstChoice(name: string, locale: Locale): string {
+  const [, first, rest] = / (?:or|o|u|ou|oder) /.test(name) ? (/^(.*?\S{3}) (?:or|o|u|ou|oder) (.+)$/i.exec(name) ?? []) : [];
+  if (!first || HALF.test(first)) return name;
+  // "Paleta o pierna de cabra": what it comes from is said last.
+  if (locale === "es" || locale === "fr") {
+    const from = / (?:de |d['’])/;
+    if (!from.test(first) && (from.test(` ${rest}`) || !first.includes(" "))) return name;
+  }
+  return first;
+}
 
 /** "Onions, finely chopped" → "onions". German nouns keep their capital. */
 function shortName(line: string, locale: Locale): string {
-  const name = baseName(line);
+  const name = firstChoice(baseName(line), locale);
   return locale === "de" ? name : name.charAt(0).toLocaleLowerCase() + name.slice(1);
 }
 
 function needName(need: Need, locale: Locale): string {
   const own = need.line[locale];
   if (need.item && !(need.item.single && own)) return need.item.name[locale];
-  return own ? shortName(own, locale) : (need.line.en ?? "");
+  const name = own ? shortName(own, locale) : (need.line.en ?? "");
+  // "Sirloin" alone is beef, but the receipt should say so.
+  return locale === "en" && need.item?.id.startsWith("beef") && !/beef|veal|ox/.test(name) ? `beef ${name}` : name;
 }
 
 const amountsOf = (need: Need) => need.amounts.map((a) => `${Math.round(a.qty * 100) / 100}${a.unit && a.unit !== "pc" ? a.unit : ""}`).join(" ");

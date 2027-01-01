@@ -11,6 +11,7 @@ import { SearchPage } from "@/components/SearchPage";
 import { ShoppingList } from "@/components/ShoppingList";
 import { Shell } from "@/components/Shell";
 import { FridgePage } from "@/components/tools/FridgePage";
+import { WeekPage } from "@/components/tools/WeekPage";
 import {
   SITE_NAME,
   categories,
@@ -25,6 +26,7 @@ import {
 } from "@/lib/i18n";
 import { categoryHref, exploreDict } from "@/lib/i18n-explore";
 import { fridgeDict } from "@/lib/i18n-fridge";
+import { weekDict } from "@/lib/i18n-week";
 import { fitTitle, sectionSeo } from "@/lib/seo";
 import { blogAlternates, getPosts, postHref, postSummary } from "@/lib/posts";
 import { getCooks, getSummaries } from "@/lib/recipes";
@@ -70,8 +72,9 @@ function texts(locale: Locale, key: SectionKey) {
       return { title: t.blog.title, description: t.blog.intro };
     case "explore":
       return { title: exploreDict(locale).title, description: exploreDict(locale).intro };
-    case "fridge":
     case "week":
+      return weekDict(locale).seo;
+    case "fridge":
     case "match":
     case "evenings":
       return fridgeDict(locale).seo;
@@ -109,6 +112,7 @@ export default async function SectionPage({ params }: { params: Params }) {
 
   if (key === "explore") return <ExplorePage locale={locale} />;
   if (key === "fridge") return <FridgePage locale={locale} />;
+  if (key === "week") return <WeekPage locale={locale} />;
 
   if (key === "recipes") {
     const summaries = await getSummaries(locale);

@@ -94,6 +94,28 @@ export function readKitchen(data: KitchenData): Kitchen {
   return { dishes, items };
 }
 
+/** Only these dishes, in this order, with nothing in it that they do not use. */
+export function pickDishes(data: KitchenData, ids: string[]): KitchenData {
+  const items: ItemRow[] = [];
+  const places: PlaceRow[] = [];
+  const itemAt = new Map<number, number>();
+  const placeAt = new Map<number, number>([[-1, -1]]);
+  const move = <T>(from: T[], to: T[], at: Map<number, number>, i: number) => {
+    if (!at.has(i)) at.set(i, to.push(from[i]) - 1);
+    return at.get(i)!;
+  };
+  const item = (i: number) => move(data.items, items, itemAt, i);
+  const dishes = ids.flatMap((id) => {
+    const row = data.dishes.find((d) => d[0] === id);
+    if (!row) return [];
+    const copy = [...row] as DishRow;
+    copy[4] = move(data.places, places, placeAt, row[4]);
+    copy[9] = row[9].map(([i, amounts, or]): NeedRow => (or ? [item(i), amounts, or.map(item)] : [item(i), amounts]));
+    return [copy];
+  });
+  return { photos: data.photos, items, places, dishes };
+}
+
 /* ---------- What can I cook? ---------- */
 
 /** What is in the fridge: numbers in the food list, and register ids for things without a drawing. */

@@ -4,3 +4,4 @@
 import dynamic from "next/dynamic";
 
 export const Fridge = dynamic(() => import("./Fridge").then((m) => m.Fridge));
+export const Week = dynamic(() => import("./Week").then((m) => m.Week));

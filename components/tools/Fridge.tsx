@@ -7,9 +7,10 @@ import { SearchIcon } from "@/components/SearchIcon";
 import { fridgeDict } from "@/lib/i18n-fridge";
 import { isCountry } from "@/lib/countries";
 import { getDict, sectionPath, type Locale } from "@/lib/i18n";
-import { cookWith, readKitchen, viewOf, type DishView, type Kitchen, type KitchenData } from "@/lib/kitchen/cook";
+import { cookWith, readKitchen, viewOf, type DishView, type Kitchen } from "@/lib/kitchen/cook";
 import { foodIndex, foods, shelves, startFoods } from "@/lib/kitchen/foods";
 import { FoodPic } from "./FoodPic";
+import { useKitchenData } from "./useKitchen";
 import { WorldMap, type MapDish } from "./WorldMap";
 import "./tools.css";
 import "./fridge.css";
@@ -51,24 +52,12 @@ const plain = (s: string) =>
 export function Fridge({ locale, start }: { locale: Locale; start: DishView[] }) {
   const t = fridgeDict(locale);
   const [ticked, setTicked] = useState<Ticked>(START);
-  const [kitchen, setKitchen] = useState<Kitchen | null>(null);
+  const data = useKitchenData(locale);
+  const kitchen = useMemo(() => (data ? readKitchen(data) : null), [data]);
   const [active, setActive] = useState<string | null>(null);
   const scene = useRef<HTMLElement>(null);
   const results = useRef<HTMLElement>(null);
   const touched = useRef(false);
-
-  useEffect(() => {
-    let gone = false;
-    const load = () =>
-      fetch(`/api/kitchen/${locale}`)
-        .then((r) => (r.ok ? (r.json() as Promise<KitchenData>) : Promise.reject(new Error(String(r.status)))))
-        .then((data) => !gone && setKitchen(readKitchen(data)))
-        .catch(() => setTimeout(() => !gone && load(), 4000));
-    load();
-    return () => {
-      gone = true;
-    };
-  }, [locale]);
 
   const change = useCallback((next: Ticked | ((now: Ticked) => Ticked)) => {
     touched.current = true;
@@ -218,7 +207,7 @@ export function Fridge({ locale, start }: { locale: Locale; start: DishView[] })
         {count && dishes.length ? (
           <a
             href="#dishes"
-            className="kitchen-go"
+            className="tool-go"
             onClick={(e) => {
               e.preventDefault();
               results.current?.scrollIntoView({ block: "start" });
