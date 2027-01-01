@@ -7,14 +7,14 @@ import { ExploreListPage } from "@/components/Explore";
 import { JsonLd } from "@/components/JsonLd";
 import { Pic } from "@/components/Pic";
 import { PostArt, PostCard } from "@/components/PostCard";
-import { RecipeActions } from "@/components/RecipeActions";
+import { PhotoActions, PrintButton } from "@/components/RecipeActions";
 import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
 import { DrinkPairings } from "@/components/DrinkPairings";
 import { getSavedPairing } from "@/lib/drink-store";
 import {
   ChangeWithAiButton,
-  ShopButton,
+  CookDock,
   StartCookingButton,
   MineBanner,
   MinePill,
@@ -44,7 +44,8 @@ import {
   type Recipe,
 } from "@/lib/recipes";
 import { absolute, authorLd, cardData, cookAlternates, organizationLd, pageMetadata, recipeAlternates } from "@/lib/routes";
-import { describeList, fitTitle, recipeTitle } from "@/lib/seo";
+import { describeList, describeRecipe, fitTitle, recipeTitle } from "@/lib/seo";
+import { cookDict } from "@/lib/i18n-cook";
 import { categoryHref, exploreDict } from "@/lib/i18n-explore";
 import { ingredientLine, renderStepTokens } from "@/lib/units";
 import { Markdown, parseMarkdown } from "@/lib/markdown";
@@ -156,12 +157,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     });
   }
   const c = r.recipe.locales[r.locale]!;
+  const t = getDict(r.locale);
   return pageMetadata({
     locale: r.locale,
     alternates: recipeAlternates(r.recipe),
     title: recipeTitle(c.title, r.locale),
     shareTitle: c.title,
-    description: c.description,
+    description: describeRecipe(c.description, t.recipe.minutes(totalMinutes(r.recipe)), r.locale),
     type: "article",
     indexable: r.recipe.listed !== false,
     image: r.recipe.image || undefined,
@@ -248,6 +250,7 @@ function recipeJsonLd(recipe: Recipe, locale: (typeof locales)[number]) {
       name: c.title,
       description: c.description,
       url,
+      mainEntityOfPage: url,
       inLanguage: locale,
       ...(recipe.image ? { image: [absolute(recipe.image)] } : {}),
       author: authorLd(recipe.author, locale),
@@ -257,7 +260,7 @@ function recipeJsonLd(recipe: Recipe, locale: (typeof locales)[number]) {
       prepTime: iso(recipe.prepMinutes),
       cookTime: iso(recipe.cookMinutes),
       totalTime: iso(totalMinutes(recipe)),
-      recipeYield: [String(recipe.servings), `${recipe.servings} ${t.recipe.servings.toLowerCase()}`],
+      recipeYield: [String(recipe.servings), cookDict(locale).servings(recipe.servings)],
       recipeCategory: t.categories[recipe.category],
       recipeCuisine: c.cuisine,
       keywords: c.keywords.join(", "),
@@ -268,7 +271,7 @@ function recipeJsonLd(recipe: Recipe, locale: (typeof locales)[number]) {
         proteinContent: `${recipe.nutrition.protein} g`,
         carbohydrateContent: `${recipe.nutrition.carbs} g`,
         fatContent: `${recipe.nutrition.fat} g`,
-        servingSize: "1",
+        servingSize: cookDict(locale).servings(1),
       },
       recipeIngredient: localizeIngredients(recipe, locale)
         .filter((i) => i.kind === "item")
@@ -476,16 +479,13 @@ export default async function RecipePage({ params }: { params: Params }) {
               ) : null}
               <VersionIntro />
               <VersionFacts
-                labels={{ prep: t.recipe.prep, cook: t.recipe.cook, total: t.recipe.total, servings: t.recipe.servings }}
+                labels={{ prep: t.recipe.prep, cook: t.recipe.cook, total: t.recipe.total }}
               />
-              <RecipeActions
-                id={recipe.id}
-                labels={{ jump: t.recipe.jump, save: t.recipe.save, saved: t.recipe.saved, print: t.recipe.print }}
-              >
+              <div className="actions recipe-actions">
                 <StartCookingButton />
-                <ShopButton href={`${recipesPath}/${c.slug}`} listHref={sectionPath(locale, "shopping")} />
                 <ChangeWithAiButton />
-              </RecipeActions>
+                <PrintButton label={t.recipe.print} />
+              </div>
             </div>
             <div className="media">
               {recipe.image ? (
@@ -493,6 +493,11 @@ export default async function RecipePage({ params }: { params: Params }) {
               ) : (
                 <RecipeArt id={recipe.id} hue={recipe.hue} category={recipe.category} title={c.title} />
               )}
+              <PhotoActions
+                id={recipe.id}
+                title={c.title}
+                labels={{ save: t.recipe.save, saved: t.recipe.saved, share: t.recipe.share, copied: t.recipe.linkCopied }}
+              />
             </div>
           </div>
 
@@ -512,24 +517,19 @@ export default async function RecipePage({ params }: { params: Params }) {
               cookMode: t.recipe.cookMode,
               cookModeOn: t.recipe.cookModeOn,
             }}
-          />
-
-          <div className="recipe-body" style={{ marginTop: 0 }}>
-            <div />
-            <div>
-              <VersionTips title={t.recipe.tips} />
-              <VersionNutrition
-                labels={{
-                  title: t.recipe.nutrition,
-                  perServing: t.recipe.perServing,
-                  kcal: t.recipe.kcal,
-                  protein: t.recipe.protein,
-                  carbs: t.recipe.carbs,
-                  fat: t.recipe.fat,
-                }}
-              />
-            </div>
-          </div>
+          >
+            <VersionTips title={t.recipe.tips} />
+            <VersionNutrition
+              labels={{
+                title: t.recipe.nutrition,
+                perServing: t.recipe.perServing,
+                kcal: t.recipe.kcal,
+                protein: t.recipe.protein,
+                carbs: t.recipe.carbs,
+                fat: t.recipe.fat,
+              }}
+            />
+          </VersionedInteractive>
 
           <DrinkPairings
             recipeId={recipe.id}
@@ -540,6 +540,7 @@ export default async function RecipePage({ params }: { params: Params }) {
             aiEnabled={aiEnabled}
           />
         </article>
+        <CookDock />
       </RecipeVersionProvider>
 
       {related.length ? (
@@ -547,9 +548,9 @@ export default async function RecipePage({ params }: { params: Params }) {
           <div className="section-head">
             <h2>{t.recipe.more}</h2>
           </div>
-          <div className="grid">
+          <div className="grid rail">
             {related.map((s) => (
-              <RecipeCard key={s.id} {...cardData(locale, s)} />
+              <RecipeCard key={s.id} {...cardData(locale, s)} sizes="(max-width: 760px) 240px, 350px" />
             ))}
           </div>
         </section>
@@ -558,7 +559,6 @@ export default async function RecipePage({ params }: { params: Params }) {
         <section className="section wrap related">
           <div className="section-head">
             <h2>{exploreDict(locale).moreLists}</h2>
-            <Link href={sectionPath(locale, "explore")}>{exploreDict(locale).homeLink} →</Link>
           </div>
           <ul className="country-row">
             {lists.map((l) => (

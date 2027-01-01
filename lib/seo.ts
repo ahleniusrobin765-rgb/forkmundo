@@ -32,6 +32,20 @@ export function recipeTitle(title: string, locale: Locale): string {
   return fitTitle(...forms.map((f) => f(title)), ...(short === title ? [] : [title, ...forms.map((f) => f(short))]), title, short);
 }
 
+const readyIn: Record<Locale, (time: string) => string> = {
+  en: (time) => `Ready in ${time}.`,
+  es: (time) => `Lista en ${time}.`,
+  fr: (time) => `Prête en ${time}.`,
+  de: (time) => `Fertig in ${time}.`,
+};
+
+/** A recipe's description, with the time it takes when there is room and the text does not say so already. */
+export function describeRecipe(description: string, time: string, locale: Locale): string {
+  const text = `${description.trim()} ${readyIn[locale](time)}`;
+  if (text.length > MAX_DESCRIPTION || !/[.!?]$/.test(description.trim())) return description;
+  return /\d\s*(?:-\s*)?(?:min|h\b|hour|hora|heure|stunde)/i.test(description) ? description : text;
+}
+
 const examples: Record<Locale, { lead: string; and: string }> = {
   en: { lead: "Try", and: "and" },
   es: { lead: "Prueba:", and: "y" },

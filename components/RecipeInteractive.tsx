@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { Locale } from "@/lib/i18n";
+import { cookDict } from "@/lib/i18n-cook";
 import type { LocalizedIngredient } from "@/lib/recipes";
 import { formatAmount, renderStepTokens, type UnitSystem } from "@/lib/units";
 
@@ -48,6 +49,7 @@ export function RecipeInteractive({
   panelFooter,
   onState,
   cook,
+  after,
 }: {
   locale: Locale;
   baseServings: number;
@@ -66,6 +68,8 @@ export function RecipeInteractive({
   onState?: (servings: number, ticked: number[]) => void;
   /** Cook mode, opened by the button above the steps (and by the "fm:cook" window event). */
   cook?: (p: CookProps) => React.ReactNode;
+  /** Shown under the steps. */
+  after?: React.ReactNode;
 }) {
   const [servings, setServings] = useState(baseServings);
   const [system, setSystem] = useState<UnitSystem>("metric");
@@ -126,7 +130,7 @@ export function RecipeInteractive({
               −
             </button>
             <output aria-live="polite">
-              {servings} {labels.servings.toLowerCase()}
+              {cookDict(locale).servings(servings)}
             </output>
             <button type="button" onClick={() => setServings((s) => Math.min(24, s + 1))} aria-label="+1">
               +
@@ -181,15 +185,18 @@ export function RecipeInteractive({
               id={`step-${i + 1}`}
               className={[done.has(i) ? "done" : "", changedSteps?.[i] ? "is-changed" : ""].join(" ").trim() || undefined}
             >
-              <button type="button" aria-label={stepLabels[i]} onClick={() => setDone((d) => toggle(d, i))}>
-                <p>
-                  {changedSteps?.[i] && changedLabel ? <span className="changed-tag">{changedLabel}</span> : null}
-                  {s}
-                </p>
+              <button type="button" aria-label={stepLabels[i]} aria-pressed={done.has(i)} onClick={() => setDone((d) => toggle(d, i))}>
+                {done.has(i) ? "✓" : i + 1}
               </button>
+              {/* The number is the button; a tap on the text does the same. */}
+              <p onClick={() => setDone((d) => toggle(d, i))}>
+                {changedSteps?.[i] && changedLabel ? <span className="changed-tag">{changedLabel}</span> : null}
+                {s}
+              </p>
             </li>
           ))}
         </ol>
+        {after}
       </section>
       {cook
         ? cook({

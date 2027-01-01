@@ -10,7 +10,6 @@ export type ShopDict = {
   open: string;
   add: string;
   inList: string;
-  panelHint: string;
   addedToast: (title: string) => string;
   removedToast: (title: string) => string;
   openList: string;
@@ -63,7 +62,6 @@ const en: ShopDict = {
   open: "Open shopping list",
   add: "Add to shopping list",
   inList: "On your shopping list",
-  panelHint: "Tick what you already have and it stays off the list.",
   addedToast: (t) => `${t} is on your shopping list`,
   removedToast: (t) => `${t} was taken off your shopping list`,
   openList: "Open list",
@@ -133,7 +131,6 @@ const es: ShopDict = {
   open: "Abrir la lista de la compra",
   add: "Añadir a la lista de la compra",
   inList: "En tu lista de la compra",
-  panelHint: "Marca lo que ya tienes y no entrará en la lista.",
   addedToast: (t) => `${t} está en tu lista de la compra`,
   removedToast: (t) => `${t} se quitó de tu lista de la compra`,
   openList: "Abrir lista",
@@ -203,7 +200,6 @@ const fr: ShopDict = {
   open: "Ouvrir la liste de courses",
   add: "Ajouter à la liste de courses",
   inList: "Dans votre liste de courses",
-  panelHint: "Cochez ce que vous avez déjà : ça n’ira pas dans la liste.",
   addedToast: (t) => `${t} est dans votre liste de courses`,
   removedToast: (t) => `${t} a été retiré de votre liste de courses`,
   openList: "Ouvrir la liste",
@@ -273,7 +269,6 @@ const de: ShopDict = {
   open: "Einkaufsliste öffnen",
   add: "Auf die Einkaufsliste",
   inList: "Auf deiner Einkaufsliste",
-  panelHint: "Hake ab, was du schon hast – das kommt nicht auf die Liste.",
   addedToast: (t) => `${t} steht auf deiner Einkaufsliste`,
   removedToast: (t) => `${t} wurde von der Einkaufsliste genommen`,
   openList: "Liste öffnen",

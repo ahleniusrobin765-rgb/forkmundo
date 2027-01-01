@@ -17,6 +17,7 @@ import { RecipeChanger } from "./RecipeChanger";
 import { CookMode } from "./CookMode";
 import { COOK_EVENT, RecipeInteractive } from "./RecipeInteractive";
 import { cookDict } from "@/lib/i18n-cook";
+import { renderStepTokens } from "@/lib/units";
 import { AddToListButton, setLiveIngredients, type ShopRecipeSource } from "./ShopBits";
 
 export type MyVersion = {
@@ -182,7 +183,7 @@ export function MinePill() {
   );
 }
 
-export function VersionFacts({ labels }: { labels: { prep: string; cook: string; total: string; servings: string } }) {
+export function VersionFacts({ labels }: { labels: { prep: string; cook: string; total: string } }) {
   const { current, t } = useRecipeVersion();
   const total = current.prepMinutes + current.cookMinutes + current.restMinutes;
   return (
@@ -199,25 +200,33 @@ export function VersionFacts({ labels }: { labels: { prep: string; cook: string;
         <dt>{labels.total}</dt>
         <dd>{t.minutes(total)}</dd>
       </div>
-      <div>
-        <dt>{labels.servings}</dt>
-        <dd>{current.servings}</dd>
-      </div>
     </dl>
   );
 }
 
-/** The "Change with AI" button under Save and Print, with a line on what it can do. */
+/** The "Change with AI" button under the title. On phones it is the star in CookDock instead. */
 export function ChangeWithAiButton() {
   const { aiEnabled, openChanger, t } = useRecipeVersion();
   if (!aiEnabled) return null;
   return (
-    <div className="ai-row no-print">
-      <button type="button" className="btn ai-btn" onClick={() => openChanger("start")}>
-        <Sparkle size={17} className="ai-btn-icon" />
-        {t.changeButton}
-      </button>
-      <span className="ai-row-hint">{t.changeHint}</span>
+    <button type="button" className="btn ai-btn no-print" onClick={() => openChanger("start")}>
+      <Sparkle size={17} className="ai-btn-icon" />
+      {t.changeButton}
+    </button>
+  );
+}
+
+/** Bar at the bottom of the screen on phones: "Change with AI" and "Start cooking", always within reach. */
+export function CookDock() {
+  const { aiEnabled, openChanger, t } = useRecipeVersion();
+  return (
+    <div className="cook-dock no-print">
+      {aiEnabled ? (
+        <button type="button" className="cook-dock-ai" aria-label={t.changeButton} title={t.changeButton} onClick={() => openChanger("start")}>
+          <Sparkle size={22} />
+        </button>
+      ) : null}
+      <StartCookingButton />
     </div>
   );
 }
@@ -284,12 +293,15 @@ export function VersionedInteractive({
   labels,
   stepLabels,
   shop,
+  children,
 }: {
   labels: React.ComponentProps<typeof RecipeInteractive>["labels"];
   /** "Step 1", "Step 2", … for at least as many steps as any version can have. */
   stepLabels: string[];
   /** Recipe address and shopping-list address, for "Add to shopping list". */
   shop?: { href: string; listHref: string };
+  /** Shown under the steps: tips and nutrition. */
+  children?: React.ReactNode;
 }) {
   const { current, locale, stamp, aiEnabled, openChanger, t, showMine, recipeId } = useRecipeVersion();
   const onState = useCallback((servings: number, ticked: number[]) => setLiveIngredients(recipeId, servings, ticked), [recipeId]);
@@ -307,9 +319,10 @@ export function VersionedInteractive({
       labels={labels}
       onState={onState}
       cook={(p) => <CookMode {...p} />}
+      after={children}
       panelFooter={
         <>
-          {shop ? <AddToListButton source={source} listHref={shop.listHref} variant="panel" /> : null}
+          {shop ? <AddToListButton source={source} listHref={shop.listHref} /> : null}
           {aiEnabled ? (
             <button type="button" className="swap-hint no-print" onClick={() => openChanger("ingredients")}>
               <Sparkle size={15} />
@@ -331,7 +344,9 @@ export function StartCookingButton() {
       type="button"
       className="btn cook-start no-print"
       onClick={() => {
-        document.getElementById("recipe")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        // Beside the panel on wide screens; on phones the sheet covers the page, which stays where it was.
+        if (window.matchMedia("(min-width: 761px)").matches)
+          document.getElementById("recipe")?.scrollIntoView({ behavior: "smooth", block: "start" });
         window.dispatchEvent(new Event(COOK_EVENT));
       }}
     >
@@ -368,20 +383,15 @@ function useShopSource(href: string): ShopRecipeSource {
   );
 }
 
-/** "Add to shopping list" in the row of buttons under the title. */
-export function ShopButton({ href, listHref }: { href: string; listHref: string }) {
-  return <AddToListButton source={useShopSource(href)} listHref={listHref} />;
-}
-
 export function VersionTips({ title }: { title: string }) {
-  const { current } = useRecipeVersion();
+  const { current, locale } = useRecipeVersion();
   if (!current.tips.length) return null;
   return (
     <section className="tips">
       <h2>{title}</h2>
       <ul>
         {current.tips.map((tip) => (
-          <li key={tip}>{tip}</li>
+          <li key={tip}>{renderStepTokens(tip, locale, "metric")}</li>
         ))}
       </ul>
     </section>

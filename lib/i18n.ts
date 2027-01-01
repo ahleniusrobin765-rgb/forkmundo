@@ -78,7 +78,6 @@ type Dict = {
   recipes: { title: string; intro: string; all: string; count: (n: number) => string; empty: string };
   categories: Record<Category, string>;
   recipe: {
-    jump: string;
     prep: string;
     cook: string;
     total: string;
@@ -95,6 +94,8 @@ type Dict = {
     save: string;
     saved: string;
     print: string;
+    share: string;
+    linkCopied: string;
     cookMode: string;
     cookModeOn: string;
     metric: string;
@@ -188,7 +189,6 @@ const dicts: Record<Locale, Dict> = {
       sides: "Sides",
     },
     recipe: {
-      jump: "Jump to recipe",
       prep: "Prep",
       cook: "Cook",
       total: "Total",
@@ -205,6 +205,8 @@ const dicts: Record<Locale, Dict> = {
       save: "Save",
       saved: "Saved",
       print: "Print",
+      share: "Share",
+      linkCopied: "Link copied",
       cookMode: "Cook mode",
       cookModeOn: "Cook mode on",
       metric: "Metric",
@@ -312,7 +314,6 @@ const dicts: Record<Locale, Dict> = {
       sides: "Guarniciones",
     },
     recipe: {
-      jump: "Ir a la receta",
       prep: "Preparación",
       cook: "Cocción",
       total: "Total",
@@ -329,6 +330,8 @@ const dicts: Record<Locale, Dict> = {
       save: "Guardar",
       saved: "Guardada",
       print: "Imprimir",
+      share: "Compartir",
+      linkCopied: "Enlace copiado",
       cookMode: "Modo cocina",
       cookModeOn: "Modo cocina activado",
       metric: "Métrico",
@@ -436,7 +439,6 @@ const dicts: Record<Locale, Dict> = {
       sides: "Accompagnements",
     },
     recipe: {
-      jump: "Aller à la recette",
       prep: "Préparation",
       cook: "Cuisson",
       total: "Total",
@@ -453,6 +455,8 @@ const dicts: Record<Locale, Dict> = {
       save: "Enregistrer",
       saved: "Enregistrée",
       print: "Imprimer",
+      share: "Partager",
+      linkCopied: "Lien copié",
       cookMode: "Mode cuisine",
       cookModeOn: "Mode cuisine activé",
       metric: "Métrique",
@@ -565,7 +569,6 @@ const dicts: Record<Locale, Dict> = {
       sides: "Beilagen",
     },
     recipe: {
-      jump: "Zum Rezept",
       prep: "Vorbereitung",
       cook: "Garzeit",
       total: "Gesamt",
@@ -582,6 +585,8 @@ const dicts: Record<Locale, Dict> = {
       save: "Merken",
       saved: "Gemerkt",
       print: "Drucken",
+      share: "Teilen",
+      linkCopied: "Link kopiert",
       cookMode: "Kochmodus",
       cookModeOn: "Kochmodus an",
       metric: "Metrisch",
