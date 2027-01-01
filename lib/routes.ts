@@ -12,6 +12,7 @@ import {
   type SectionKey,
 } from "./i18n";
 import type { Author, Recipe, RecipeSummary } from "./recipes";
+import { shareImage } from "./uploads";
 
 /** URL of the same page per language. A recipe that is not in every language leaves the others out. */
 export type Alternates = Partial<Record<Locale, string>>;
@@ -62,8 +63,8 @@ export function pageMetadata({
 }): Metadata {
   const present = alternateLocales(alternates);
   const self = alternates[locale] ?? `/${locale}`;
-  const shareImage = image
-    ? { url: absolute(image) }
+  const shared = image
+    ? { url: absolute(shareImage(image)) }
     : { url: absolute(`/api/og/${locale}`), width: 1200, height: 630, alt: SITE_NAME };
   const languages: Record<string, string> = {};
   if (present.length > 1) {
@@ -82,9 +83,9 @@ export function pageMetadata({
       siteName: SITE_NAME,
       locale: ogLocale[locale],
       alternateLocale: present.filter((l) => l !== locale).map((l) => ogLocale[l]),
-      images: [shareImage],
+      images: [shared],
     },
-    twitter: { card: "summary_large_image", title: shareTitle, description, images: [shareImage.url] },
+    twitter: { card: "summary_large_image", title: shareTitle, description, images: [shared.url] },
     robots: indexable && ALLOW_INDEXING ? undefined : { index: false, follow: ALLOW_INDEXING },
   };
 }
