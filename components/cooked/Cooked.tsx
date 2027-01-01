@@ -73,7 +73,7 @@ export function Cooked({
       </div>
       {button}
       {cards.length ? (
-        <ul className="snaps">
+        <ul className="snaps" tabIndex={0} aria-labelledby="cooked-title">
           {cards.map((e) => (
             <li key={e.id} className={`snap${e.photo ? "" : " is-note"}`}>
               {e.photo ? <Pic src={e.photo} alt={`${title}, ${e.name}`} sizes="(max-width: 760px) 230px, 250px" width={1080} height={1080} /> : null}

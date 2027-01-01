@@ -271,6 +271,17 @@ main:focus {
   }
 }
 
+/* The smallest phones, and pages zoomed in to 400 %. */
+@media (max-width: 340px) {
+  .nav a {
+    padding: 8px 3px;
+    font-size: 0.82rem;
+  }
+  .lang summary {
+    padding: 7px 6px;
+  }
+}
+
 @media (max-width: 900px) {
   .nav .hide-sm {
     display: none;
@@ -460,7 +471,7 @@ main:focus {
 
 @media (max-width: 860px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero-art {
     display: none;
@@ -561,6 +572,15 @@ main:focus {
 @media (max-width: 760px) {
   .cat-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 340px) {
+  .cat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .section-head a:not(.btn) {
+    white-space: normal;
   }
 }
 

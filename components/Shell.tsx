@@ -63,7 +63,7 @@ export function Shell({
             </Link>
             <ShopNavLink locale={locale} href={sectionPath(locale, "shopping")} current={current === "shopping"} />
             <details className="lang">
-              <summary aria-label={t.footer.language}>{locale}</summary>
+              <summary aria-label={`${t.footer.language}: ${locale}`}>{locale}</summary>
               <ul>
                 {locales.map((l) => (
                   <li key={l}>

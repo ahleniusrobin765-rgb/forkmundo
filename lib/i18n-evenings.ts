@@ -379,7 +379,7 @@ const dicts: Record<Locale, EveningsDict> = {
     },
     kind: (from) => `Repas ${from} : entrée, plat, dessert`,
     seoTitle: (from) => `Repas ${from} : menu entrée, plat, dessert`,
-    seoText: (from, dishes) => `${dishes}. Un repas ${from} complet, avec un seul plan heure par heure pour les trois recettes et une liste de courses.`,
+    seoText: (from, dishes) => `${dishes}. Un repas ${from} complet, avec un seul planning pour les trois recettes et une liste de courses.`,
     work: (n) => `${n} minutes de travail le jour même`,
     before: (n) => `${n} minutes la veille`,
     nothingBefore: "Rien à faire la veille",
