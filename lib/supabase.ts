@@ -22,12 +22,30 @@ export function browserSupabase(): SupabaseClient | null {
   return browserClient;
 }
 
-/** Server client without a user: sees only what is public (published recipes, profiles). */
-export function publicSupabase(): SupabaseClient | null {
+/**
+ * Cache tags for what the site reads from Supabase. /api/revalidate clears them when something is published, which
+ * also rebuilds every page that used them.
+ */
+export const dataTags = { recipes: "recipes", posts: "posts", profiles: "profiles" } as const;
+
+/**
+ * Server client without a user: sees only what is public (published recipes, profiles). Answers are kept in the
+ * Next.js data cache for `revalidate` seconds: traffic out of Supabase is limited, so keep it long and use a tag.
+ * `headers` are part of the cache key.
+ */
+export function publicSupabase({
+  revalidate,
+  tags,
+  headers,
+}: {
+  revalidate: number;
+  tags?: string[];
+  headers?: Record<string, string>;
+}): SupabaseClient | null {
   if (!supabaseConfigured) return null;
   return createClient(url!, anonKey!, {
     auth: { persistSession: false, autoRefreshToken: false },
-    global: { fetch: (input, init) => fetch(input, { ...init, next: { revalidate: 300 } } as RequestInit) },
+    global: { headers, fetch: (input, init) => fetch(input, { ...init, next: { revalidate, tags } } as RequestInit) },
   });
 }
 

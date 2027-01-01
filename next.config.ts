@@ -10,9 +10,11 @@ const nextConfig: NextConfig = {
     remotePatterns: supabaseUrl
       ? [{ protocol: "https", hostname: new URL(supabaseUrl).hostname, pathname: "/storage/v1/object/public/**" }]
       : [],
-    // Few sizes keep the number of paid resizes down. A new photo always gets a new address, so cache for long.
+    // Every size of a photo downloads the original (about 500 kB) from Supabase once, and that traffic is limited.
+    // So keep the sizes few. Do not drop 1600: it is the address in <img src>, which search engines have indexed.
+    // A new photo always gets a new address, so cache for long.
     deviceSizes: [640, 828, 1200, 1600],
-    imageSizes: [96, 176, 352, 480],
+    imageSizes: [96, 352],
     minimumCacheTTL: 60 * 60 * 24 * 31,
   },
   async headers() {

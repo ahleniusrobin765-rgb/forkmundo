@@ -1,9 +1,5 @@
 import Image from "next/image";
-
-/** Uploaded photos live here. Only these are resized by next/image (see next.config.ts). */
-const UPLOADS = process.env.NEXT_PUBLIC_SUPABASE_URL
-  ? `${process.env.NEXT_PUBLIC_SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/public/`
-  : null;
+import { isUpload } from "@/lib/uploads";
 
 /**
  * A photo in the size the screen needs. Uploads are 1600 px wide and about 500 kB, so they are served
@@ -27,7 +23,7 @@ export function Pic({
   width?: number;
   height?: number;
 }) {
-  if (UPLOADS && src.startsWith(UPLOADS)) {
+  if (isUpload(src)) {
     return <Image src={src} alt={alt} sizes={sizes} width={width} height={height} priority={priority} />;
   }
   // eslint-disable-next-line @next/next/no-img-element
