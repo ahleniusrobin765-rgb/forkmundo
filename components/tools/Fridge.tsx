@@ -271,12 +271,16 @@ function Group({ title, dishes, locale }: { title: string; dishes: DishView[]; l
   const t = fridgeDict(locale);
   const time = getDict(locale).recipe.minutes;
   const [all, setAll] = useState(false);
+  // A row that is swiped keeps its eye on the dish it showed, so better ones that come in before it would be out of sight.
+  const row = useRef<HTMLUListElement>(null);
+  const first = dishes[0]?.id;
+  useEffect(() => row.current?.scrollTo({ left: 0, behavior: "instant" }), [first]);
   return (
     <section className="dish-group">
       <h2>
         {title} <small>{dishes.length}</small>
       </h2>
-      <ul className={`dish-row${all ? " all" : ""}`}>
+      <ul className={`dish-row${all ? " all" : ""}`} ref={row}>
         {dishes.map((d, i) => (
           <li key={d.id} className={i >= FIRST ? "more" : undefined}>
             <Link href={d.href} className="dish-card">
