@@ -29,7 +29,7 @@ export const sections = {
   fridge: { en: "what-can-i-cook", es: "que-cocino-hoy", fr: "que-cuisiner-ce-soir", de: "was-koche-ich-heute" },
   week: { en: "weekly-meal-plan", es: "menu-semanal", fr: "menu-de-la-semaine", de: "wochenplan" },
   match: { en: "dinner-match", es: "match-de-cena", fr: "match-du-diner", de: "dinner-match" },
-  evenings: { en: "dinner-party-menus", es: "menus-para-cenas", fr: "menus-de-reception", de: "dinner-party-menues" },
+  evenings: { en: "dinner-party-menus", es: "cenas-con-amigos", fr: "menus-pour-recevoir", de: "3-gaenge-menues" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type SectionKey = keyof typeof sections;

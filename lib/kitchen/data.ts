@@ -67,8 +67,11 @@ const amountsOf = (need: Need) => need.amounts.map((a) => `${Math.round(a.qty * 
 const isCooked = (r: Recipe) => r.category !== "baking";
 
 export async function getKitchenData(locale: Locale): Promise<KitchenData> {
-  const recipes = (await getBrowsableRecipes()).filter((r) => isCooked(r) && hasLanguage(r, locale)).slice(0, MAX_DISHES);
+  return kitchenOf((await getBrowsableRecipes()).filter((r) => isCooked(r) && hasLanguage(r, locale)).slice(0, MAX_DISHES), locale);
+}
 
+/** These recipes as kitchen data. All of them must have this language. */
+export function kitchenOf(recipes: Recipe[], locale: Locale): KitchenData {
   const items: ItemRow[] = [];
   const itemIndex = new Map<string, number>();
   const indexOf = (key: string, row: () => ItemRow) => {

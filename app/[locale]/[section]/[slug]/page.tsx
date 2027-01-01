@@ -29,6 +29,8 @@ import {
 import { exploreAlternates, exploreTargetFor, getExploreList, getExploreParams, getListsWith } from "@/lib/explore";
 import { originalVersion, presetsToHide } from "@/lib/adapt";
 import { Shell } from "@/components/Shell";
+import { EveningPage } from "@/components/tools/EveningPage";
+import { dishNames, eveningAlternates, getEvening, getEvenings } from "@/lib/evening-pages";
 import { getDict, isLocale, locales, sectionPath, sections, type Locale } from "@/lib/i18n";
 import {
   getAllRecipes,
@@ -46,6 +48,7 @@ import {
 import { absolute, authorLd, cardData, cookAlternates, organizationLd, pageMetadata, recipeAlternates } from "@/lib/routes";
 import { describeList, describeRecipe, fitTitle, recipeTitle } from "@/lib/seo";
 import { cookDict } from "@/lib/i18n-cook";
+import { eveningsDict } from "@/lib/i18n-evenings";
 import { categoryHref, exploreDict } from "@/lib/i18n-explore";
 import { ingredientLine, renderStepTokens } from "@/lib/units";
 import { Markdown, parseMarkdown } from "@/lib/markdown";
@@ -58,7 +61,9 @@ export const revalidate = 300;
 
 export async function generateStaticParams() {
   const [recipes, posts, explore] = await Promise.all([getAllRecipes(), getAllPosts(), getExploreParams()]);
-  return locales.flatMap((locale) => [
+  const evenings = await Promise.all(locales.map(getEvenings));
+  return locales.flatMap((locale, i) => [
+    ...evenings[i].map(({ evening }) => ({ locale, section: sections.evenings[locale], slug: evening.slug[locale] })),
     ...explore.filter((e) => e.locale === locale).map(({ slug }) => ({ locale, section: sections.explore[locale], slug })),
     ...recipes
       .filter((r) => r.locales[locale])
@@ -99,7 +104,28 @@ async function loadExplore(params: Params) {
   return target ? { locale, target } : null;
 }
 
+async function loadEvening(params: Params) {
+  const { locale, section, slug } = await params;
+  if (!isLocale(locale) || section !== sections.evenings[locale]) return null;
+  const served = await getEvening(locale, slug);
+  return served ? { locale, served } : null;
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const n = await loadEvening(params);
+  if (n) {
+    const { evening, recipes } = n.served;
+    const t = eveningsDict(n.locale);
+    const own = t.evenings[evening.id];
+    return pageMetadata({
+      locale: n.locale,
+      alternates: await eveningAlternates(evening),
+      title: fitTitle(t.seoTitle(own.from)),
+      shareTitle: own.title,
+      description: t.seoText(own.from, dishNames(evening, n.locale).join(", ")),
+      image: recipes[1].image,
+    });
+  }
   const e = await loadExplore(params);
   if (e) {
     const list = await getExploreList(e.locale, e.target);
@@ -420,6 +446,8 @@ async function PostPage({ locale, post }: { locale: Locale; post: Post }) {
 }
 
 export default async function RecipePage({ params }: { params: Params }) {
+  const n = await loadEvening(params);
+  if (n) return <EveningPage {...n} />;
   const e = await loadExplore(params);
   if (e) return (await ExploreListPage(e)) ?? notFound();
   const r = await load(params);
