@@ -10,6 +10,7 @@ import { SearchForm } from "@/components/SearchForm";
 import { SearchPage } from "@/components/SearchPage";
 import { ShoppingList } from "@/components/ShoppingList";
 import { Shell } from "@/components/Shell";
+import { FridgePage } from "@/components/tools/FridgePage";
 import {
   SITE_NAME,
   categories,
@@ -23,6 +24,7 @@ import {
   type SectionKey,
 } from "@/lib/i18n";
 import { categoryHref, exploreDict } from "@/lib/i18n-explore";
+import { fridgeDict } from "@/lib/i18n-fridge";
 import { fitTitle, sectionSeo } from "@/lib/seo";
 import { blogAlternates, getPosts, postHref, postSummary } from "@/lib/posts";
 import { getCooks, getSummaries } from "@/lib/recipes";
@@ -68,9 +70,13 @@ function texts(locale: Locale, key: SectionKey) {
       return { title: t.blog.title, description: t.blog.intro };
     case "explore":
       return { title: exploreDict(locale).title, description: exploreDict(locale).intro };
+    case "fridge":
+    case "week":
+    case "match":
+    case "evenings":
+      return fridgeDict(locale).seo;
   }
 }
-
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, section } = await params;
@@ -102,6 +108,7 @@ export default async function SectionPage({ params }: { params: Params }) {
   const alternates = sectionAlternates(key);
 
   if (key === "explore") return <ExplorePage locale={locale} />;
+  if (key === "fridge") return <FridgePage locale={locale} />;
 
   if (key === "recipes") {
     const summaries = await getSummaries(locale);

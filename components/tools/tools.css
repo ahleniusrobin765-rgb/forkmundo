@@ -1,0 +1,154 @@
+/* Shared by the fridge, the week, the match and the evenings. */
+.food-pic {
+  overflow: visible;
+}
+
+/* ---------- The world map ---------- */
+.world {
+  position: relative;
+  --pin: #fff6e3;
+}
+
+.world-map {
+  width: 100%;
+  height: auto;
+}
+
+.world-land {
+  fill: var(--land, #b91c0f);
+}
+
+.world-lit {
+  fill: var(--lit, var(--saffron));
+  stroke: var(--sea, var(--tomato));
+  stroke-width: 7;
+  animation: light-up 0.5s ease-out both;
+}
+
+.world-lit.on {
+  fill: var(--pin);
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0;
+  }
+}
+
+.world-lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.world-lines line {
+  stroke: var(--pin);
+  stroke-width: 1.5;
+  opacity: 0.75;
+}
+
+.world-lines circle {
+  fill: var(--pin);
+}
+
+.world-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.world-pin {
+  position: absolute;
+  padding: 0;
+  border: 3px solid var(--pin);
+  border-radius: 50%;
+  background: var(--pin);
+  overflow: hidden;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 3px 10px rgb(60 8 2 / 35%);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s;
+  animation: pin-in 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.world-pin img,
+.world-pin .food-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.world-pin.on,
+.world-pin:hover {
+  transform: translate(-50%, -50%) scale(1.22);
+  z-index: 3;
+}
+
+.world-pin.on {
+  border-color: var(--saffron);
+}
+
+@keyframes pin-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+}
+
+.world-dot {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.world-dot::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: var(--pin);
+}
+
+.world-dot:hover::after {
+  inset: 7px;
+}
+
+@media (max-width: 700px) {
+  .world-pin {
+    border-width: 2px;
+  }
+
+  .world-dot::after {
+    inset: 11.5px;
+  }
+}
+
+/* ---------- How it works ---------- */
+.tool-how {
+  padding-top: 24px;
+  padding-bottom: 72px;
+}
+
+.tool-how p {
+  max-width: 44em;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-lit,
+  .world-pin {
+    animation: none;
+  }
+}

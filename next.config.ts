@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   images: {
     // Only our own uploads, so nobody else can use the site to resize their photos.
     remotePatterns: supabaseUrl
-      ? [{ protocol: "https", hostname: new URL(supabaseUrl).hostname, pathname: "/storage/v1/object/public/**" }]
+      ? [new URL("/storage/v1/object/public/**", supabaseUrl)]
       : [],
     // Few sizes keep the number of paid resizes down. A new photo always gets a new address, so cache for long.
     deviceSizes: [640, 828, 1200, 1600],

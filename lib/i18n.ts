@@ -25,6 +25,11 @@ export const sections = {
   search: { en: "search", es: "buscar", fr: "recherche", de: "suche" },
   blog: { en: "blog", es: "blog", fr: "blog", de: "blog" },
   explore: { en: "explore", es: "explorar", fr: "explorer", de: "entdecken" },
+  /** The four tools (see lib/tools.ts). */
+  fridge: { en: "what-can-i-cook", es: "que-cocino-hoy", fr: "que-cuisiner-ce-soir", de: "was-koche-ich-heute" },
+  week: { en: "weekly-meal-plan", es: "menu-semanal", fr: "menu-de-la-semaine", de: "wochenplan" },
+  match: { en: "dinner-match", es: "match-de-cena", fr: "match-du-diner", de: "dinner-match" },
+  evenings: { en: "dinner-party-menus", es: "menus-para-cenas", fr: "menus-de-reception", de: "dinner-party-menues" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type SectionKey = keyof typeof sections;
