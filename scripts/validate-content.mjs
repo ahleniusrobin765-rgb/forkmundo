@@ -1,8 +1,9 @@
 // Checks every recipe file: all four languages present, unique slugs per language,
 // same number of steps in every language, no unknown units, description length for SEO,
-// and the optional hand-written drink pairings.
+// the optional hand-written drink pairings, and the plans of the dinner party menus.
 import fs from "node:fs";
 import path from "node:path";
+import { evenings, problemsOf } from "../lib/evenings.ts";
 
 const dir = path.join(process.cwd(), "content", "recipes");
 const locales = ["en", "es", "fr", "de"];
@@ -53,6 +54,12 @@ function checkDrinks(d, en, l, p) {
     const e = en.drinks[i];
     if (x.kind !== e.kind || x.alcoholFree !== e.alcoholFree) p(`${l} drinks[${i}]: kind or alcoholFree differs from en`);
   });
+}
+
+// One cook, one plan: nothing at the same time, every step of every recipe, and ready when it is served.
+for (const e of evenings) {
+  for (const problem of problemsOf(e)) problems.push(`evening ${e.id}: ${problem}`);
+  for (const kind of ["cities", "patterns"]) if (!fs.existsSync(path.join("assets", kind, `${e.city}.svg`))) problems.push(`evening ${e.id}: no drawing in assets/${kind}`);
 }
 
 if (problems.length) {

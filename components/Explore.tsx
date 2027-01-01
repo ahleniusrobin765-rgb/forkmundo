@@ -4,6 +4,8 @@ import { Pic } from "@/components/Pic";
 import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
 import { Shell } from "@/components/Shell";
+import { EveningBanner } from "@/components/tools/EveningBanner";
+import { ToolCards } from "@/components/tools/ToolCards";
 import {
   exploreAlternates,
   getCategoryLists,
@@ -20,6 +22,7 @@ import { SITE_NAME, categories, getDict, sectionPath, type Locale } from "@/lib/
 import { categoryHref, exploreDict } from "@/lib/i18n-explore";
 import { getSummaries } from "@/lib/recipes";
 import { absolute, sectionAlternates } from "@/lib/routes";
+import { toolLinks } from "@/lib/tools";
 
 function Photo({ recipe, sizes, alt = "" }: { recipe: CardData["recipe"]; sizes: string; alt?: string }) {
   return recipe.image ? (
@@ -129,6 +132,7 @@ export async function ExplorePage({ locale }: { locale: Locale }) {
           inLanguage: locale,
           url: absolute(sectionPath(locale, "explore")),
           hasPart: [
+            ...toolLinks(locale).map((l) => ({ name: l.name, url: absolute(l.href) })),
             ...[...tops, ...collections].map((l) => ({ name: l.title, url: absolute(exploreHref(locale, l.target)) })),
             ...counts.map((c) => ({ name: x.categories[c.key].title, url: absolute(categoryHref(locale, c.key)) })),
           ].map((p) => ({ "@type": "CollectionPage", ...p })),
@@ -159,6 +163,7 @@ export async function ExplorePage({ locale }: { locale: Locale }) {
             </a>
           </nav>
         </header>
+        <ToolCards locale={locale} />
 
         {tops.length ? (
           <section id="top" className="explore-section">
@@ -329,6 +334,8 @@ export async function ExploreListPage({ locale, target }: { locale: Locale; targ
             ))}
           </div>
         )}
+
+        {target.kind === "country" ? <EveningBanner locale={locale} country={target.id} /> : null}
 
         {target.kind === "country" && countryNav ? (
           <section className="section">

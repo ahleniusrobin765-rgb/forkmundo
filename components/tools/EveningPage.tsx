@@ -8,7 +8,7 @@ import { SITE_NAME, getDict, sectionPath, type Locale } from "@/lib/i18n";
 import { eveningsDict } from "@/lib/i18n-evenings";
 import { shopDict } from "@/lib/i18n-shop";
 import { weekDict } from "@/lib/i18n-week";
-import { absolute } from "@/lib/routes";
+import { absolute, cardHref } from "@/lib/routes";
 import { Evening, Posters } from "./lazy";
 
 /** One dinner party menu: three courses, one timeline and one shopping list. */
@@ -35,6 +35,7 @@ export async function EveningPage({ locale, served }: { locale: Locale; served: 
           description: t.seoText(own.from, dishNames(evening, locale).join(", ")),
           inLanguage: locale,
           url,
+          image: absolute(cardHref(locale, evening.id)),
           breadcrumb: {
             "@type": "BreadcrumbList",
             itemListElement: [

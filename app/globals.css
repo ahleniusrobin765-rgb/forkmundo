@@ -148,6 +148,7 @@ main:focus {
 }
 
 .logo svg {
+  flex: none;
   width: 32px;
   height: 32px;
 }
@@ -248,6 +249,25 @@ main:focus {
   }
   .logo span {
     display: none;
+  }
+}
+
+/* Small phones and long words: "Entdecken" must not squeeze the logo. */
+@media (max-width: 384px) {
+  .site-header .wrap {
+    gap: 4px;
+  }
+  .nav {
+    gap: 0;
+  }
+  .nav a {
+    padding: 8px 4px;
+  }
+  .nav .basket-link {
+    width: 30px;
+  }
+  .lang summary {
+    padding: 7px 8px;
   }
 }
 
@@ -1178,11 +1198,16 @@ main:focus {
 }
 
 .empty {
+  margin: 1em 0;
   padding: 40px;
   border: 2px dashed var(--line);
   border-radius: var(--radius);
   text-align: center;
   color: var(--muted);
+}
+
+.empty .btn {
+  margin-top: 8px;
 }
 
 /* ---------- Print ---------- */

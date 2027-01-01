@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { skyStyle } from "@/lib/sky";
 import "./tools.css";
 import "./poster.css";
 
@@ -14,9 +15,6 @@ export type PosterProps = {
   art: string;
   pattern: string;
 };
-
-/** The colours of an evening, for everything below it. */
-export const skyStyle = (sky: string[], pattern: string) => ({ "--sky-1": sky[0], "--sky-2": sky[1], "--sky-3": sky[2], "--pattern": `url(${pattern})` }) as React.CSSProperties;
 
 /** A dinner party menu as an old travel poster. */
 export function Poster({ href, city, country, dishes, sky, art, pattern }: PosterProps) {

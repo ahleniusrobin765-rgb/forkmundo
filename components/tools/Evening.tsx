@@ -10,8 +10,8 @@ import type { EveningUi } from "@/lib/i18n-evenings";
 import { readKitchen } from "@/lib/kitchen/cook";
 import { bagGroups, bagOf, type BagGroup, type BagLine } from "@/lib/kitchen/week";
 import { addRecipe, formatParts, readShop, writeShop, type ShopIngredient } from "@/lib/shop";
+import { skyStyle } from "@/lib/sky";
 import type { UnitSystem } from "@/lib/units";
-import { skyStyle } from "./Poster";
 import "./tools.css";
 import "./poster.css";
 import "./evenings.css";
@@ -94,8 +94,10 @@ export function Evening({
   const [h12, setH12] = useState(false);
   /** Minutes from the first course, or null before the page knows what time it is. */
   const [now, setNow] = useState<number | null>(null);
+  /** The line that says what time it is, and whether it is on the screen. */
+  const [nowLine, setNowLine] = useState<HTMLLIElement | null>(null);
+  const [nowSeen, setNowSeen] = useState(false);
   const touched = useRef(false);
-  const nowLine = useRef<HTMLLIElement>(null);
 
   const change = (next: (s: State) => State) => {
     touched.current = true;
@@ -128,6 +130,13 @@ export function Evening({
     const timer = setInterval(look, 20_000);
     return () => clearInterval(timer);
   }, [state.time]);
+
+  useEffect(() => {
+    if (!nowLine) return;
+    const eye = new IntersectionObserver(([e]) => setNowSeen(e.isIntersecting));
+    eye.observe(nowLine);
+    return () => eye.disconnect();
+  }, [nowLine]);
 
   /* ---------- The plan ---------- */
   const before = data.steps.flatMap((step, n) => (step.at === null ? [{ step, n }] : []));
@@ -345,7 +354,7 @@ export function Evening({
                     </li>
                   ) : null,
                   i === nextRow ? (
-                    <li key="now" className="beat-now no-print" ref={nowLine}>
+                    <li key="now" className="beat-now no-print" ref={setNowLine}>
                       <span>
                         {ui.now} {at(now!)}
                       </span>
@@ -373,8 +382,8 @@ export function Evening({
             <svg width="44" height="44" viewBox="0 0 44 44" className="evening-moon no-print" aria-hidden="true" focusable="false">
               <path d="M29 4.5A19 19 0 1 0 40 29 16 16 0 0 1 29 4.5Z" />
             </svg>
-            {live ? (
-              <button type="button" className="tool-go no-print" onClick={() => nowLine.current?.scrollIntoView({ block: "center", behavior: "smooth" })}>
+            {nowLine && !nowSeen ? (
+              <button type="button" className="tool-go no-print" onClick={() => nowLine.scrollIntoView({ block: "center", behavior: "smooth" })}>
                 {ui.toNow}
               </button>
             ) : (

@@ -59,7 +59,7 @@ function stepAmount(amount: string, dir: 1 | -1): string | null {
   return (comma ? s.replace(".", ",") : s) + m[2];
 }
 
-export function ShoppingList({ locale, aiEnabled }: { locale: Locale; aiEnabled: boolean }) {
+export function ShoppingList({ locale, aiEnabled, plan }: { locale: Locale; aiEnabled: boolean; plan: { href: string; name: string } }) {
   const t = shopDict(locale);
   const mounted = useMounted();
   const shop = useShop();
@@ -133,7 +133,12 @@ export function ShoppingList({ locale, aiEnabled }: { locale: Locale; aiEnabled:
         {aiEnabled ? <AiBox t={t} locale={locale} lines={lines} aisleOf={aisleOf} system={system} /> : null}
 
         {empty ? (
-          <p className="empty">{t.empty}</p>
+          <div className="empty">
+            <p>{t.empty}</p>
+            <Link href={plan.href} className="btn ghost">
+              {plan.name} →
+            </Link>
+          </div>
         ) : (
           <>
             <p className="shop-left" aria-live="polite">

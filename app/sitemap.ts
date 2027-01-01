@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { defaultLocale } from "@/lib/i18n";
+import { eveningAlternates } from "@/lib/evening-pages";
+import { evenings } from "@/lib/evenings";
 import { getExploreSitemap } from "@/lib/explore";
 import { blogAlternates, getAllPosts, postAlternates } from "@/lib/posts";
 import { getAllRecipes, getCooks, lastUpdated } from "@/lib/recipes";
@@ -12,6 +14,7 @@ import {
   sectionAlternates,
   type Alternates,
 } from "@/lib/routes";
+import { tools } from "@/lib/tools";
 
 function entries(alt: Alternates, lastModified?: string, priority = 0.6, image?: string): MetadataRoute.Sitemap {
   const present = alternateLocales(alt);
@@ -32,11 +35,14 @@ export const revalidate = 300;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [recipes, posts, explore, cooks] = await Promise.all([getAllRecipes(), getAllPosts(), getExploreSitemap(), getCooks()]);
   const newest = lastUpdated(recipes);
+  const menus = (await Promise.all(evenings.map(eveningAlternates))).filter((alternates) => Object.keys(alternates).length);
   const newestPost = posts.map((p) => p.updated).sort().at(-1);
   return [
     ...entries(homeAlternates(), newest, 1),
     ...entries(sectionAlternates("recipes"), newest, 0.9),
     ...entries(sectionAlternates("explore"), newest, 0.9),
+    ...tools.flatMap((key) => entries(sectionAlternates(key), newest, 0.9)),
+    ...menus.flatMap((alternates) => entries(alternates, undefined, 0.8)),
     ...explore.flatMap((e) => entries(e.alternates, e.updated, 0.7)),
     ...recipes.flatMap((r) => entries(recipeAlternates(r), r.updated ?? r.published, 0.8, r.image)),
     ...(posts.length ? entries(await blogAlternates(), newestPost, 0.7) : []),

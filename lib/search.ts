@@ -1,8 +1,11 @@
+import { countryName, eveningHref, getEvenings } from "./evening-pages";
 import { getExploreLinks } from "./explore";
 import { getDict, type Locale } from "./i18n";
+import { eveningsDict } from "./i18n-evenings";
 import { getPosts, postHref, postSummary, type Post, type PostSummary } from "./posts";
 import { getBrowsableRecipes, hasLanguage, summarize, type Recipe, type RecipeSummary } from "./recipes";
 import { cardData, recipeHrefFor } from "./routes";
+import { toolLinks } from "./tools";
 
 /**
  * Site search.
@@ -244,14 +247,20 @@ export async function search(
 
 /* ---------- Pages ---------- */
 
-/** A list on the explore page that fits the query: a category, country, region, collection or top 10. */
+/** A page that fits the query: a list on the explore page, one of the tools or a dinner party menu. */
 export type SearchPageLink = { href: string; label: string };
 
 const tellingWords = (s: string) => words(s).filter((w) => !genericWords.has(w));
 
-const pagesFor = cached(async (locale) =>
-  (await getExploreLinks(locale)).map(({ href, label, short }) => ({ link: { href, label }, words: tellingWords(`${short} ${label}`) })),
-);
+const pagesFor = cached(async (locale) => {
+  const t = eveningsDict(locale);
+  const pages = [
+    ...(await getExploreLinks(locale)),
+    ...toolLinks(locale).map(({ href, name, words }) => ({ href, label: name, short: `${name} ${words}` })),
+    ...(await getEvenings(locale)).map(({ evening }) => ({ href: eveningHref(locale, evening), label: t.evenings[evening.id].title, short: `${t.evenings[evening.id].city} ${t.evenings[evening.id].from} ${countryName(evening, locale)}` })),
+  ];
+  return pages.map(({ href, label, short }) => ({ link: { href, label }, words: tellingWords(`${short} ${label}`) }));
+});
 
 /** Lists where every query word starts (or nearly is) a word in the name, best first. */
 export async function searchPages(locale: Locale, query: string, limit = 3): Promise<SearchPageLink[]> {

@@ -38,6 +38,9 @@ export function recipeHrefFor(locale: Locale, s: Pick<RecipeSummary, "slug">) {
 
 export const absolute = (p: string) => (/^https?:\/\//.test(p) ? p : `${SITE_URL}${p}`);
 
+/** The share image of a tool or an evening (lib/share-cards.tsx), or the one for the whole site. */
+export const cardHref = (locale: Locale, name?: string): string => (name ? `/api/og/${locale}/${name}` : `/api/og/${locale}`);
+
 /** Canonical + hreflang (incl. x-default → English) + Open Graph for one page. */
 export function pageMetadata({
   locale,
@@ -48,6 +51,7 @@ export function pageMetadata({
   type = "website",
   indexable = true,
   image,
+  card,
 }: {
   locale: Locale;
   alternates: Alternates;
@@ -60,12 +64,14 @@ export function pageMetadata({
   indexable?: boolean;
   /** Share image; pages without one get the branded card for their language. */
   image?: string;
+  /** Name of a share image of its own. */
+  card?: string;
 }): Metadata {
   const present = alternateLocales(alternates);
   const self = alternates[locale] ?? `/${locale}`;
   const shared = image
     ? { url: absolute(shareImage(image)) }
-    : { url: absolute(`/api/og/${locale}`), width: 1200, height: 630, alt: SITE_NAME };
+    : { url: absolute(cardHref(locale, card)), width: 1200, height: 630, alt: card ? shareTitle : SITE_NAME };
   const languages: Record<string, string> = {};
   if (present.length > 1) {
     for (const l of present) languages[l] = absolute(alternates[l]!);

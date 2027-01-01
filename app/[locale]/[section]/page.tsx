@@ -36,6 +36,7 @@ import { blogAlternates, getPosts, postHref, postSummary } from "@/lib/posts";
 import { getCooks, getSummaries } from "@/lib/recipes";
 import { CookAvatar } from "@/components/CookProfileBits";
 import { absolute, cardData, pageMetadata, recipeHrefFor, sectionAlternates } from "@/lib/routes";
+import { isTool, toolsDict } from "@/lib/tools";
 
 /** Unknown sections get notFound() below, which shows the site's own 404 page. */
 export const dynamicParams = true;
@@ -103,6 +104,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     alternates: sectionAlternates(r.key),
     ...titles,
     description,
+    card: isTool(r.key) ? r.key : undefined,
     indexable: r.key !== "saved" && r.key !== "shopping" && r.key !== "cooks" && r.key !== "search",
   });
 }
@@ -255,7 +257,7 @@ export default async function SectionPage({ params }: { params: Params }) {
             <h1>{title}</h1>
             <p>{description}</p>
           </header>
-          <ShoppingList locale={locale} aiEnabled={Boolean(process.env.ANTHROPIC_API_KEY)} />
+          <ShoppingList locale={locale} aiEnabled={Boolean(process.env.ANTHROPIC_API_KEY)} plan={{ href: sectionPath(locale, "week"), name: toolsDict(locale).tools.week.name }} />
         </div>
       </Shell>
     );

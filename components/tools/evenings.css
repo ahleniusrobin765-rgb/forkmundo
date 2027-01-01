@@ -505,7 +505,7 @@
 .beat {
   position: relative;
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr) 54px;
+  grid-template-columns: 80px minmax(0, 1fr) 54px;
   align-items: start;
   overflow: hidden;
   border-radius: 14px;
@@ -684,7 +684,7 @@
 
 .beat-serve {
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr) 84px;
+  grid-template-columns: 80px minmax(0, 1fr) 84px;
   align-items: center;
   margin: 6px 0;
   padding: 14px 18px 14px 0;
@@ -934,7 +934,7 @@
 
 .evening-go > div button {
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 10px;
   border: 0;
   background: none;
   color: var(--ink);
@@ -942,6 +942,7 @@
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -1038,7 +1039,10 @@
   }
 
   .evening-menu strong {
-    font-size: 1.02rem;
+    font-size: clamp(0.92rem, 4.2vw, 1.02rem);
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
 
   .evening-window svg {
@@ -1118,7 +1122,7 @@
   }
 
   .beat {
-    grid-template-columns: 66px minmax(0, 1fr) 48px;
+    grid-template-columns: 76px minmax(0, 1fr) 48px;
   }
 
   .beat.early {
@@ -1137,7 +1141,7 @@
   }
 
   .beat-serve {
-    grid-template-columns: 66px minmax(0, 1fr) 66px;
+    grid-template-columns: 76px minmax(0, 1fr) 66px;
     padding-right: 14px;
   }
 
@@ -1201,7 +1205,15 @@
 }
 
 /* ---------- On paper, for the kitchen wall ---------- */
+@page {
+  margin: 12mm;
+}
+
 @media print {
+  .evening .wrap {
+    padding: 0;
+  }
+
   .evening-hero {
     display: block;
     min-height: 0;
@@ -1218,7 +1230,8 @@
   .evening-mood,
   .glance,
   .beat-serve .evening-window,
-  .evening-sky::before {
+  .evening-sky::before,
+  .evening-sky::after {
     display: none;
   }
 
@@ -1285,7 +1298,13 @@
 
   .evening-sky h3,
   .evening-list h2 {
-    font-size: 12pt;
+    margin: 0 0 2px;
+    padding: 0;
+    font-size: 13pt;
+  }
+
+  .beats + h3 {
+    margin-top: 12px;
   }
 
   .beats {
@@ -1294,9 +1313,9 @@
 
   .beat,
   .beat-serve {
-    grid-template-columns: 46px minmax(0, 1fr);
+    grid-template-columns: 50px minmax(0, 1fr);
     margin: 0;
-    padding: 3px 0;
+    padding: 4px 0;
     border-bottom: 1px solid #ccc;
     border-radius: 0;
     background: none;
@@ -1324,10 +1343,15 @@
   .beat small,
   .beat-serve strong,
   .beat-serve small {
-    font-size: 9.5pt;
-    line-height: 1.3;
     margin: 0;
     color: #000;
+    font-size: 10pt;
+    line-height: 1.3;
+  }
+
+  .beat time,
+  .beat-serve time {
+    font-size: 10pt;
   }
 
   .beat-serve strong {
@@ -1335,8 +1359,8 @@
   }
 
   .beat-pause {
-    padding: 2px 0 2px 46px;
-    font-size: 9pt;
+    padding: 3px 0 3px 50px;
+    font-size: 9.5pt;
   }
 
   .beat-pause::before {
@@ -1386,6 +1410,7 @@
   }
 
   .evening-list .evening-home ul button {
+    min-height: 0;
     padding: 0;
     border: 0;
     background: none;

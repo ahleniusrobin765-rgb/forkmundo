@@ -30,7 +30,7 @@ import { exploreAlternates, exploreTargetFor, getExploreList, getExploreParams, 
 import { originalVersion, presetsToHide } from "@/lib/adapt";
 import { Shell } from "@/components/Shell";
 import { EveningPage } from "@/components/tools/EveningPage";
-import { dishNames, eveningAlternates, getEvening, getEvenings } from "@/lib/evening-pages";
+import { dishNames, eveningAlternates, eveningHref, eveningWith, getEvening, getEvenings } from "@/lib/evening-pages";
 import { getDict, isLocale, locales, sectionPath, sections, type Locale } from "@/lib/i18n";
 import {
   getAllRecipes,
@@ -114,7 +114,7 @@ async function loadEvening(params: Params) {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const n = await loadEvening(params);
   if (n) {
-    const { evening, recipes } = n.served;
+    const { evening } = n.served;
     const t = eveningsDict(n.locale);
     const own = t.evenings[evening.id];
     return pageMetadata({
@@ -123,7 +123,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       title: fitTitle(t.seoTitle(own.from)),
       shareTitle: own.title,
       description: t.seoText(own.from, dishNames(evening, n.locale).join(", ")),
-      image: recipes[1].image,
+      card: evening.id,
     });
   }
   const e = await loadExplore(params);
@@ -461,7 +461,8 @@ export default async function RecipePage({ params }: { params: Params }) {
   const { locale, recipe } = r;
   const t = getDict(locale);
   const c = recipe.locales[locale]!;
-  const [related, lists] = await Promise.all([relatedRecipes(recipe, locale), getListsWith(recipe, locale)]);
+  const [related, lists, evening] = await Promise.all([relatedRecipes(recipe, locale), getListsWith(recipe, locale), eveningWith(recipe, locale)]);
+  if (evening) lists.push({ href: eveningHref(locale, evening), label: eveningsDict(locale).evenings[evening.id].title });
   const recipesPath = sectionPath(locale, "recipes");
   const versionKey = recipeVersionKey(recipe, locale);
   // The visitor AI tools need the Anthropic key on the server; without it they are hidden.
