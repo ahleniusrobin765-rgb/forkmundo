@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { Cooked, CookedScore } from "@/components/cooked/Cooked";
 import { CookAvatar, CookBanner, CookLinks } from "@/components/CookProfileBits";
 import { CountView } from "@/components/CountView";
 import { ExploreListPage } from "@/components/Explore";
@@ -28,6 +29,8 @@ import {
 } from "@/components/RecipeVersion";
 import { exploreAlternates, exploreTargetFor, getExploreList, getExploreParams, getListsWith } from "@/lib/explore";
 import { originalVersion, presetsToHide } from "@/lib/adapt";
+import { getCooked } from "@/lib/cooked";
+import { scoreOf, type CookedEntry } from "@/lib/cooked-entry";
 import { Shell } from "@/components/Shell";
 import { EveningPage } from "@/components/tools/EveningPage";
 import { dishNames, eveningAlternates, eveningHref, eveningWith, getEvening, getEvenings } from "@/lib/evening-pages";
@@ -265,7 +268,29 @@ const iso = (min: number) => `PT${Math.floor(min / 60) ? `${Math.floor(min / 60)
 
 const dietSchema = { vegetarian: "VegetarianDiet", vegan: "VeganDiet", glutenFree: "GlutenFreeDiet" } as const;
 
-function recipeJsonLd(recipe: Recipe, locale: (typeof locales)[number]) {
+/** The stars of the people who cooked it, and their words in this language, all of it also shown on the page. */
+function ratingLd(cooked: CookedEntry[], locale: Locale) {
+  const score = scoreOf(cooked);
+  if (!score) return {};
+  const range = { bestRating: 5, worstRating: 1 };
+  const reviews = cooked.filter((e) => e.comment && e.locale === locale).slice(0, 5);
+  return {
+    aggregateRating: { "@type": "AggregateRating", ratingValue: score.average, ratingCount: score.votes, ...range },
+    ...(reviews.length
+      ? {
+          review: reviews.map((e) => ({
+            "@type": "Review",
+            author: { "@type": "Person", name: e.name },
+            datePublished: e.date,
+            reviewBody: e.comment,
+            reviewRating: { "@type": "Rating", ratingValue: e.stars, ...range },
+          })),
+        }
+      : {}),
+  };
+}
+
+function recipeJsonLd(recipe: Recipe, locale: Locale, cooked: CookedEntry[]) {
   const c = recipe.locales[locale]!;
   const t = getDict(locale);
   const url = absolute(recipeAlternates(recipe)[locale]!);
@@ -299,6 +324,7 @@ function recipeJsonLd(recipe: Recipe, locale: (typeof locales)[number]) {
         fatContent: `${recipe.nutrition.fat} g`,
         servingSize: cookDict(locale).servings(1),
       },
+      ...ratingLd(cooked, locale),
       recipeIngredient: localizeIngredients(recipe, locale)
         .filter((i) => i.kind === "item")
         .map((i) => (i.kind === "item" ? ingredientLine(i.qty, i.unit, i.name, locale) : "")),
@@ -461,7 +487,13 @@ export default async function RecipePage({ params }: { params: Params }) {
   const { locale, recipe } = r;
   const t = getDict(locale);
   const c = recipe.locales[locale]!;
-  const [related, lists, evening] = await Promise.all([relatedRecipes(recipe, locale), getListsWith(recipe, locale), eveningWith(recipe, locale)]);
+  const [related, lists, evening, cooked] = await Promise.all([
+    relatedRecipes(recipe, locale),
+    getListsWith(recipe, locale),
+    eveningWith(recipe, locale),
+    getCooked(recipe.id),
+  ]);
+  const score = cooked && scoreOf(cooked);
   if (evening) lists.push({ href: eveningHref(locale, evening), label: eveningsDict(locale).evenings[evening.id].title });
   const recipesPath = sectionPath(locale, "recipes");
   const versionKey = recipeVersionKey(recipe, locale);
@@ -472,7 +504,7 @@ export default async function RecipePage({ params }: { params: Params }) {
 
   return (
     <Shell locale={locale} alternates={recipeAlternates(recipe)} current="recipes">
-      <JsonLd data={recipeJsonLd(recipe, locale)} />
+      <JsonLd data={recipeJsonLd(recipe, locale, cooked ?? [])} />
       <CountView id={recipe.id} />
       <RecipeVersionProvider
         recipeId={recipe.id}
@@ -481,6 +513,7 @@ export default async function RecipePage({ params }: { params: Params }) {
         original={originalVersion(recipe, locale)}
         hiddenPresets={[...presetsToHide(recipe.diets)]}
         aiEnabled={aiEnabled}
+        cookedOn={Boolean(cooked)}
       >
         <article className="wrap">
           <div className="recipe-hero">
@@ -506,6 +539,7 @@ export default async function RecipePage({ params }: { params: Params }) {
                   <Link href={`${sectionPath(locale, "cooks")}/${recipe.author.username}`}>{recipe.author.displayName}</Link>
                 </p>
               ) : null}
+              {score ? <CookedScore locale={locale} score={score} /> : null}
               <VersionIntro />
               <VersionFacts
                 labels={{ prep: t.recipe.prep, cook: t.recipe.cook, total: t.recipe.total }}
@@ -568,6 +602,8 @@ export default async function RecipePage({ params }: { params: Params }) {
             storedByAi={!c.drinks && Boolean(savedDrinks)}
             aiEnabled={aiEnabled}
           />
+
+          {cooked ? <Cooked locale={locale} recipeId={recipe.id} title={c.title} minutes={totalMinutes(recipe)} entries={cooked} /> : null}
         </article>
         <CookDock />
       </RecipeVersionProvider>
