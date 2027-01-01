@@ -274,7 +274,9 @@ function Group({ title, dishes, locale }: { title: string; dishes: DishView[]; l
   // A row that is swiped keeps its eye on the dish it showed, so better ones that come in before it would be out of sight.
   const row = useRef<HTMLUListElement>(null);
   const first = dishes[0]?.id;
-  useEffect(() => row.current?.scrollTo({ left: 0, behavior: "instant" }), [first]);
+  useEffect(() => {
+    row.current?.scrollTo({ left: 0, behavior: "instant" });
+  }, [first]);
   return (
     <section className="dish-group">
       <h2>
