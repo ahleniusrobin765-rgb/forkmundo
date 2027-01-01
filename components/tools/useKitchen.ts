@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { KitchenData } from "@/lib/kitchen/cook";
 
-/** All dishes and what they need, fetched once when a tool opens. Null until it is here. */
-export function useKitchenData(locale: Locale): KitchenData | null {
+/** All dishes and what they need, fetched once, when `wanted`. Null until it is here. */
+export function useKitchenData(locale: Locale, wanted = true): KitchenData | null {
   const [data, setData] = useState<KitchenData | null>(null);
   useEffect(() => {
+    if (!wanted) return;
     let gone = false;
     const load = () =>
       fetch(`/api/kitchen/${locale}`)
@@ -18,6 +19,6 @@ export function useKitchenData(locale: Locale): KitchenData | null {
     return () => {
       gone = true;
     };
-  }, [locale]);
+  }, [locale, wanted]);
   return data;
 }

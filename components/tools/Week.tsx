@@ -216,7 +216,8 @@ export function Week({ locale, start, dates }: { locale: Locale; start: KitchenD
   };
 
   const send = async () => {
-    const url = `${location.origin}${location.pathname}#${week.map((d) => d.id).join()}`;
+    // The short address opens the page in the receiver's own language.
+    const url = `${location.origin}/week#${week.map((d) => d.id).join()}`;
     if (navigator.share) {
       await navigator.share({ title: t.name, text: t.sendText, url }).catch(() => {});
       return;
