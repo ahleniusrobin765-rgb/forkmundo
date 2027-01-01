@@ -14,18 +14,21 @@ export function RecipeCard({
   categoryLabel,
   timeLabel,
   badge,
+  sizes = "(max-width: 620px) 100vw, 350px",
 }: {
   recipe: RecipeSummary;
   href: string;
   categoryLabel: string;
   timeLabel: string;
   badge?: string;
+  /** How wide the photo is shown, as in the HTML sizes attribute. */
+  sizes?: string;
 }) {
   return (
     <Link href={href} className="card">
       <div className="card-media">
         {recipe.image ? (
-          <Pic src={recipe.image} alt={recipe.title} sizes="(max-width: 620px) 100vw, 350px" />
+          <Pic src={recipe.image} alt={recipe.title} sizes={sizes} />
         ) : (
           <RecipeArt id={recipe.id} hue={recipe.hue} category={recipe.category} title={recipe.title} />
         )}

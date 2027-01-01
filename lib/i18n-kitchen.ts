@@ -8,7 +8,6 @@ import type { Locale } from "./i18n";
 
 export type KitchenDict = {
   changeButton: string;
-  changeHint: string;
   swapHint: string;
   dialogTitle: string;
   dialogIntro: string;
@@ -54,7 +53,6 @@ export type KitchenDict = {
     aiNote: string;
     /** Button that starts the AI search, and the line above it. */
     ask: string;
-    askHint: string;
     loading: string;
     error: string;
     retry: string;
@@ -63,7 +61,6 @@ export type KitchenDict = {
 
 const en: KitchenDict = {
   changeButton: "Change with AI",
-  changeHint: "Make it vegan, gluten-free or kid-friendly, or swap what you’re missing.",
   swapHint: "Missing an ingredient? Swap it with AI",
   dialogTitle: "Make this recipe yours",
   dialogIntro: "Choose what you’d like to change. The AI rewrites the ingredients, amounts and steps just for you.",
@@ -145,7 +142,6 @@ const en: KitchenDict = {
     zeroBadge: "Alcohol-free",
     aiNote: "Suggested by AI",
     ask: "Suggest drinks to go with it",
-    askHint: "Want something to go with this dish? Get four ideas, with and without alcohol.",
     loading: "Finding drinks that go with this…",
     error: "Drink ideas aren’t available right now.",
     retry: "Try again",
@@ -154,7 +150,6 @@ const en: KitchenDict = {
 
 const es: KitchenDict = {
   changeButton: "Cambiar con IA",
-  changeHint: "Hazla vegana, sin gluten o para niños, o cambia lo que te falte.",
   swapHint: "¿Te falta algún ingrediente? Cámbialo con IA",
   dialogTitle: "Haz tuya esta receta",
   dialogIntro: "Elige qué quieres cambiar. La IA reescribe los ingredientes, las cantidades y los pasos solo para ti.",
@@ -236,7 +231,6 @@ const es: KitchenDict = {
     zeroBadge: "Sin alcohol",
     aiNote: "Sugerencias de la IA",
     ask: "Sugerir bebidas",
-    askHint: "¿Te apetece algo para acompañar? Te damos cuatro ideas, con y sin alcohol.",
     loading: "Buscando bebidas que acompañen…",
     error: "Las ideas de bebidas no están disponibles ahora mismo.",
     retry: "Reintentar",
@@ -245,7 +239,6 @@ const es: KitchenDict = {
 
 const fr: KitchenDict = {
   changeButton: "Modifier avec l’IA",
-  changeHint: "Rendez-la végane, sans gluten ou adaptée aux enfants, ou remplacez ce qui vous manque.",
   swapHint: "Il vous manque un ingrédient ? Remplacez-le avec l’IA",
   dialogTitle: "Adaptez cette recette",
   dialogIntro:
@@ -328,7 +321,6 @@ const fr: KitchenDict = {
     zeroBadge: "Sans alcool",
     aiNote: "Suggestions de l’IA",
     ask: "Suggérer des boissons",
-    askHint: "Envie d’un accord avec ce plat ? Recevez quatre idées, avec et sans alcool.",
     loading: "Nous cherchons les boissons idéales…",
     error: "Les idées de boissons ne sont pas disponibles pour le moment.",
     retry: "Réessayer",
@@ -337,7 +329,6 @@ const fr: KitchenDict = {
 
 const de: KitchenDict = {
   changeButton: "Mit KI anpassen",
-  changeHint: "Mach es vegan, glutenfrei oder kinderfreundlich, oder tausch aus, was dir fehlt.",
   swapHint: "Fehlt dir eine Zutat? Tausch sie mit KI aus",
   dialogTitle: "Mach das Rezept zu deinem",
   dialogIntro: "Wähle, was du ändern möchtest. Die KI schreibt Zutaten, Mengen und Schritte nur für dich um.",
@@ -419,7 +410,6 @@ const de: KitchenDict = {
     zeroBadge: "Alkoholfrei",
     aiNote: "Vorschläge der KI",
     ask: "Getränke vorschlagen",
-    askHint: "Lust auf etwas Passendes dazu? Du bekommst vier Ideen, mit und ohne Alkohol.",
     loading: "Wir suchen die passenden Getränke…",
     error: "Getränkeideen sind gerade nicht verfügbar.",
     retry: "Noch einmal versuchen",

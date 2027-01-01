@@ -154,6 +154,7 @@ export function CookMode({
   }, [recipeId, locale, stamp, step, done]);
 
   const scroller = useRef<HTMLDivElement>(null);
+  const chatBox = useRef<HTMLElement>(null);
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
   useEffect(() => {
     if (open) reportActivity(recipeId, "cook");
@@ -166,6 +167,23 @@ export function CookMode({
     if (!el || !box) return;
     box.scrollTo({ top: Math.max(0, el.offsetTop - 12), behavior: "smooth" });
   }, [step, open, peek, finished]);
+
+  // The chat lies under the last step and is as tall as the sheet, so scrolling down to it opens it.
+  const [atChat, setAtChat] = useState(false);
+  const onScroll = () => {
+    const box = scroller.current;
+    const el = chatBox.current;
+    if (box && el) setAtChat(el.getBoundingClientRect().top - box.getBoundingClientRect().top < box.clientHeight / 2);
+  };
+  const toChat = () => {
+    const box = scroller.current;
+    const el = chatBox.current;
+    if (box && el) box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top, behavior: "smooth" });
+  };
+  const toSteps = () => {
+    const el = peek || finished ? null : stepRefs.current[step];
+    scroller.current?.scrollTo({ top: el ? Math.max(0, el.offsetTop - 12) : 0, behavior: "smooth" });
+  };
 
   const markDone = () => {
     const next = new Set(done).add(step);
@@ -318,23 +336,25 @@ export function CookMode({
 
   // ------------------------------------------------------------ chat
   const [chat, setChat] = useState<ChatItem[]>([]);
-  const [chatOpen, setChatOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [pending, setPending] = useState(false);
-  const chatEnd = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const photoInput = useRef<HTMLInputElement>(null);
   const abort = useRef<AbortController | null>(null);
 
+  // Keep the latest question, with its answer under it, just below the chat's heading.
   useEffect(() => {
-    if (chatOpen) chatEnd.current?.scrollIntoView({ block: "end" });
-  }, [chat, pending, chatOpen]);
+    const box = scroller.current;
+    const last = [...(chatBox.current?.querySelectorAll(".cook-msg.user, .cook-msg.error") ?? [])].pop();
+    if (!chat.length || !box || !last) return;
+    const head = chatBox.current?.querySelector<HTMLElement>(".cook-chat-head")?.offsetHeight ?? 0;
+    box.scrollTo({ top: box.scrollTop + last.getBoundingClientRect().top - box.getBoundingClientRect().top - head - 8, behavior: "smooth" });
+  }, [chat, pending]);
 
   // A new version of the recipe starts a new conversation.
   useEffect(() => {
     abort.current?.abort();
     setChat([]);
-    setChatOpen(false);
   }, [stamp]);
 
   const ask = async (text: string, image?: string) => {
@@ -343,7 +363,6 @@ export function CookMode({
     const history = chat.flatMap((m) => (m.role === "error" ? [] : [{ role: m.role, text: m.text }]));
     setChat((c) => [...c, { role: "user", text: q, step, image }]);
     setQuestion("");
-    setChatOpen(true);
     setPending(true);
     const controller = new AbortController();
     abort.current = controller;
@@ -391,13 +410,17 @@ export function CookMode({
       const data = await shrinkPhoto(file);
       await ask(question.trim() || t.questions.photo(step + 1), data);
     } catch {
-      setChatOpen(true);
       setChat((c) => [...c, { role: "error", text: t.errors.photo }]);
     }
   };
 
   // ------------------------------------------------------------ open / close, keys
   const sheet = useRef<HTMLElement>(null);
+  // Nothing of the panel is in the page until it is first opened, so the recipe's text is there only once.
+  const [used, setUsed] = useState(false);
+  useEffect(() => {
+    if (open) setUsed(true);
+  }, [open]);
   useEffect(() => {
     const root = document.documentElement;
     if (open) {
@@ -413,7 +436,7 @@ export function CookMode({
       const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
       if (e.key === "Escape") {
         if (alarm !== null) stopAlarm();
-        else if (chatOpen) setChatOpen(false);
+        else if (atChat) toSteps();
         else onClose();
       } else if (!typing && !peek && !finished && e.key === "ArrowRight") markDone();
       else if (!typing && !peek && !finished && e.key === "ArrowLeft") back();
@@ -462,276 +485,278 @@ export function CookMode({
           <TimerIcon /> {alarm !== null ? t.timesUp : clock(left)}
         </button>
       ) : null}
-      <div className={`cook no-print${open ? " is-open" : ""}`} hidden={!open}>
-        <div className="cook-backdrop" onClick={onClose} aria-hidden="true" />
-        <section ref={sheet} className="cook-sheet" role="dialog" aria-labelledby="cook-title" tabIndex={-1}>
-          <span className="cook-grip" aria-hidden="true" />
-          <header className="cook-head">
-            <div className="cook-head-text">
-              <h2 id="cook-title">{current.title}</h2>
-              <p className="cook-meta">
-                <span>
-                  <TimerIcon size={14} /> {totalMinutes} min
-                </span>
-                <span>{t.servings(servings)}</span>
-              </p>
-            </div>
-            <button
-              type="button"
-              className="cook-icon-btn"
-              aria-pressed={peek}
-              aria-label={peek ? t.peekOff : t.peek}
-              title={peek ? t.peekOff : t.peek}
-              onClick={() => setPeek((p) => !p)}
-            >
-              <BookIcon />
-            </button>
-            {canWake ? (
+      {open || used ? (
+        <div className={`cook no-print${open ? " is-open" : ""}`} hidden={!open}>
+          <div className="cook-backdrop" onClick={onClose} aria-hidden="true" />
+          <section ref={sheet} className="cook-sheet" role="dialog" aria-labelledby="cook-title" tabIndex={-1}>
+            <span className="cook-grip" aria-hidden="true" />
+            <header className="cook-head">
+              <div className="cook-head-text">
+                <h2 id="cook-title">{current.title}</h2>
+                <p className="cook-meta">
+                  <span>
+                    <TimerIcon size={14} /> {totalMinutes} min
+                  </span>
+                  <span>{t.servings(servings)}</span>
+                </p>
+              </div>
               <button
                 type="button"
                 className="cook-icon-btn"
-                aria-pressed={awake}
-                aria-label={awake ? t.awake : t.awakeOff}
-                title={awake ? t.awake : t.awakeOff}
-                onClick={() => setAwake((a) => !a)}
+                aria-pressed={peek}
+                aria-label={peek ? t.peekOff : t.peek}
+                title={peek ? t.peekOff : t.peek}
+                onClick={() => setPeek((p) => !p)}
               >
-                <EyeIcon open={awake} />
+                <BookIcon />
               </button>
-            ) : null}
-            <button type="button" className="cook-icon-btn" aria-label={t.close} title={t.close} onClick={onClose}>
-              <CloseIcon size={18} />
-            </button>
-          </header>
-
-          <div className="cook-bar">
-            {timerPill}
-            <div className="cook-progress">
-              <span>{finished ? t.finishedNote : t.stepOf(step + 1, total)}</span>
-              <div className="cook-progress-track" aria-hidden="true">
-                <div style={{ width: `${Math.round(progress * 100)}%` }} />
-              </div>
-            </div>
-          </div>
-
-          {alarm !== null ? (
-            <div className="cook-alarm" role="alert">
-              <TimerIcon size={20} />
-              <div>
-                <strong>{t.timesUp}</strong>
-                {alarm >= 0 ? <span>{t.timesUpStep(alarm + 1)}</span> : null}
-              </div>
-              <button type="button" className="btn small" onClick={stopAlarm}>
-                {t.stopAlarm}
+              {canWake ? (
+                <button
+                  type="button"
+                  className="cook-icon-btn"
+                  aria-pressed={awake}
+                  aria-label={awake ? t.awake : t.awakeOff}
+                  title={awake ? t.awake : t.awakeOff}
+                  onClick={() => setAwake((a) => !a)}
+                >
+                  <EyeIcon open={awake} />
+                </button>
+              ) : null}
+              <button type="button" className="cook-icon-btn" aria-label={t.close} title={t.close} onClick={onClose}>
+                <CloseIcon size={18} />
               </button>
-            </div>
-          ) : null}
+            </header>
 
-          <div ref={scroller} className="cook-scroll">
-            {peek ? (
-              <ul className="cook-ings">
-                {lines.map((l, i) =>
-                  l.kind === "group" ? (
-                    <li key={i} className="cook-ing-group">
-                      {l.name}
-                    </li>
-                  ) : (
-                    <li key={i}>
-                      {l.amount ? <span className="amt">{l.amount}</span> : null} {l.rest}
-                    </li>
-                  ),
-                )}
-              </ul>
-            ) : finished ? (
-              <div className="cook-finished">
-                <span className="cook-finished-mark" aria-hidden="true">
-                  ✓
-                </span>
-                <h3>{t.finished}</h3>
-                <p>{t.finishedNote}</p>
-                <div className="cook-finished-actions">
-                  <button type="button" className="btn ghost small" onClick={restart}>
-                    {t.restart}
-                  </button>
-                  <button type="button" className="btn small" onClick={onClose}>
-                    {t.close}
-                  </button>
+            <div className="cook-bar">
+              {timerPill}
+              <div className="cook-progress">
+                <span>{finished ? t.finishedNote : t.stepOf(step + 1, total)}</span>
+                <div className="cook-progress-track" aria-hidden="true">
+                  <div style={{ width: `${Math.round(progress * 100)}%` }} />
                 </div>
               </div>
-            ) : (
-              <ol className="cook-steps">
-                {steps.map((s, i) => {
-                  const isCurrent = i === step;
-                  const isDone = done.has(i);
-                  return (
-                    <li
-                      key={i}
-                      ref={(el) => {
-                        stepRefs.current[i] = el;
-                      }}
-                      className={`cook-step${isCurrent ? " is-current" : ""}${isDone ? " is-done" : ""}`}
-                    >
-                      <button
-                        type="button"
-                        className="cook-step-text"
-                        onClick={() => setStep(i)}
-                        aria-current={isCurrent ? "step" : undefined}
-                      >
-                        <span className="cook-step-num" aria-hidden="true">
-                          {isDone ? "✓" : i + 1}
-                        </span>
-                        <span className="visually-hidden">{t.stepOf(i + 1, total)}: </span>
-                        <span>{s}</span>
-                      </button>
-                      {isCurrent ? (
-                        <div className="cook-step-actions">
-                          {timersByStep[i].map((tm) => (
-                            <button
-                              key={tm.seconds}
-                              type="button"
-                              className="cook-chip timer"
-                              onClick={() => startTimer(tm.seconds, i)}
-                            >
-                              <TimerIcon size={15} /> {t.timerFor(tm.label)}
-                            </button>
-                          ))}
-                          {aiEnabled ? (
-                            <button
-                              type="button"
-                              className="cook-chip ai"
-                              disabled={pending}
-                              onClick={() => ask(t.questions[kindByStep[i]])}
-                            >
-                              <Sparkle size={14} /> {t.questions[kindByStep[i]]}
-                            </button>
-                          ) : null}
-                          <div className="cook-step-nav">
-                            {i > 0 ? (
-                              <button type="button" className="cook-chip plain" onClick={back}>
-                                ‹ {t.back}
-                              </button>
-                            ) : null}
-                            <button type="button" className="cook-chip done" onClick={markDone}>
-                              ✓ {t.done}
-                            </button>
-                          </div>
-                        </div>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ol>
-            )}
-          </div>
+            </div>
 
-          {aiEnabled && chatOpen ? (
-            <div className="cook-chat" aria-live="polite">
-              <div className="cook-chat-head">
-                <span className="cook-step-num small" aria-hidden="true">
-                  {step + 1}
-                </span>
-                <strong>{t.askStep(step + 1)}</strong>
-                {chat.length ? (
-                  <button type="button" className="linklike" onClick={() => setChat([])} disabled={pending}>
-                    {t.clear}
-                  </button>
-                ) : null}
-                <button type="button" className="cook-icon-btn small" aria-label={t.minimize} onClick={() => setChatOpen(false)}>
-                  <ChevronDown />
+            {alarm !== null ? (
+              <div className="cook-alarm" role="alert">
+                <TimerIcon size={20} />
+                <div>
+                  <strong>{t.timesUp}</strong>
+                  {alarm >= 0 ? <span>{t.timesUpStep(alarm + 1)}</span> : null}
+                </div>
+                <button type="button" className="btn small" onClick={stopAlarm}>
+                  {t.stopAlarm}
                 </button>
               </div>
-              <div className="cook-chat-body">
-                {!chat.length ? <p className="cook-chat-step">{steps[step]}</p> : null}
-                {chat.map((m, i) =>
-                  m.role === "error" ? (
-                    <p key={i} className="cook-msg error" role="alert">
-                      {m.text}
-                      {m.logIn ? (
-                        <>
-                          {" "}
-                          <a href={`/${locale}/studio`} rel="nofollow">
-                            {t.logIn}
-                          </a>
-                        </>
-                      ) : null}
-                    </p>
-                  ) : (
-                    <div key={i} className={`cook-msg ${m.role}`}>
-                      {m.role === "user" && m.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={m.image} alt={t.photoAlt} />
-                      ) : null}
-                      {m.role === "assistant" ? <Sparkle size={14} className="cook-msg-mark" /> : null}
-                      <Answer text={m.text} />
-                    </div>
-                  ),
-                )}
-                {pending ? (
-                  <p className="cook-msg assistant thinking">
-                    <Sparkle size={14} className="cook-msg-mark" /> {t.thinking}
-                  </p>
-                ) : null}
-                {!pending ? (
-                  <div className="cook-suggest">
-                    {suggestions.map((s) => (
-                      <button key={s} type="button" className="cook-chip ai" onClick={() => ask(s)}>
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
-                <small className="cook-chat-note">{t.disclaimer}</small>
-                <div ref={chatEnd} />
-              </div>
-            </div>
-          ) : null}
+            ) : null}
 
-          {aiEnabled ? (
-            <form
-              className="cook-ask"
-              onSubmit={(e) => {
-                e.preventDefault();
-                void ask(question);
-              }}
-            >
-              <button
-                type="button"
-                className="cook-ask-photo"
-                aria-label={t.photo}
-                title={t.photo}
-                disabled={pending}
-                onClick={() => photoInput.current?.click()}
-              >
-                <CameraIcon />
-              </button>
-              <input
-                ref={photoInput}
-                type="file"
-                accept="image/*"
-                capture="environment"
-                hidden
-                onChange={(e) => {
-                  void onPhoto(e.target.files?.[0]);
-                  e.target.value = "";
+            <div ref={scroller} className="cook-scroll" onScroll={onScroll}>
+              {peek ? (
+                <ul className="cook-ings">
+                  {lines.map((l, i) =>
+                    l.kind === "group" ? (
+                      <li key={i} className="cook-ing-group">
+                        {l.name}
+                      </li>
+                    ) : (
+                      <li key={i}>
+                        {l.amount ? <span className="amt">{l.amount}</span> : null} {l.rest}
+                      </li>
+                    ),
+                  )}
+                </ul>
+              ) : finished ? (
+                <div className="cook-finished">
+                  <span className="cook-finished-mark" aria-hidden="true">
+                    ✓
+                  </span>
+                  <h3>{t.finished}</h3>
+                  <p>{t.finishedNote}</p>
+                  <div className="cook-finished-actions">
+                    <button type="button" className="btn ghost small" onClick={restart}>
+                      {t.restart}
+                    </button>
+                    <button type="button" className="btn small" onClick={onClose}>
+                      {t.close}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <ol className="cook-steps">
+                  {steps.map((s, i) => {
+                    const isCurrent = i === step;
+                    const isDone = done.has(i);
+                    return (
+                      <li
+                        key={i}
+                        ref={(el) => {
+                          stepRefs.current[i] = el;
+                        }}
+                        className={`cook-step${isCurrent ? " is-current" : ""}${isDone ? " is-done" : ""}`}
+                      >
+                        <button
+                          type="button"
+                          className="cook-step-text"
+                          onClick={() => setStep(i)}
+                          aria-current={isCurrent ? "step" : undefined}
+                        >
+                          <span className="cook-step-num" aria-hidden="true">
+                            {isDone ? "✓" : i + 1}
+                          </span>
+                          <span className="visually-hidden">{t.stepOf(i + 1, total)}: </span>
+                          <span>{s}</span>
+                        </button>
+                        {isCurrent ? (
+                          <div className="cook-step-actions">
+                            {timersByStep[i].map((tm) => (
+                              <button
+                                key={tm.seconds}
+                                type="button"
+                                className="cook-chip timer"
+                                onClick={() => startTimer(tm.seconds, i)}
+                              >
+                                <TimerIcon size={15} /> {t.timerFor(tm.label)}
+                              </button>
+                            ))}
+                            {aiEnabled ? (
+                              <button
+                                type="button"
+                                className="cook-chip ai"
+                                disabled={pending}
+                                onClick={() => ask(t.questions[kindByStep[i]])}
+                              >
+                                <Sparkle size={14} /> {t.questions[kindByStep[i]]}
+                              </button>
+                            ) : null}
+                            <div className="cook-step-nav">
+                              {i > 0 ? (
+                                <button type="button" className="cook-chip plain" onClick={back}>
+                                  ‹ {t.back}
+                                </button>
+                              ) : null}
+                              <button type="button" className="cook-chip done" onClick={markDone}>
+                                ✓ {t.done}
+                              </button>
+                            </div>
+                          </div>
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+              {aiEnabled ? (
+                <section ref={chatBox} className="cook-chat" aria-label={t.askStep(step + 1)}>
+                  <div className="cook-chat-head">
+                    <span className="cook-step-num small" aria-hidden="true">
+                      {step + 1}
+                    </span>
+                    <button type="button" className="cook-chat-title" onClick={atChat ? toSteps : toChat}>
+                      <strong>{t.askStep(step + 1)}</strong>
+                      <span>{steps[step]}</span>
+                    </button>
+                    {chat.length ? (
+                      <button type="button" className="linklike" onClick={() => setChat([])} disabled={pending}>
+                        {t.clear}
+                      </button>
+                    ) : null}
+                    <button type="button" className="cook-icon-btn small" aria-label={atChat ? t.minimize : t.askStep(step + 1)} onClick={atChat ? toSteps : toChat}>
+                      <Chevron up={atChat} />
+                    </button>
+                  </div>
+                  <div className="cook-chat-body" aria-live="polite">
+                    {chat.map((m, i) =>
+                      m.role === "error" ? (
+                        <p key={i} className="cook-msg error" role="alert">
+                          {m.text}
+                          {m.logIn ? (
+                            <>
+                              {" "}
+                              <a href={`/${locale}/studio`} rel="nofollow">
+                                {t.logIn}
+                              </a>
+                            </>
+                          ) : null}
+                        </p>
+                      ) : (
+                        <div key={i} className={`cook-msg ${m.role}`}>
+                          {m.role === "user" && m.image ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={m.image} alt={t.photoAlt} />
+                          ) : null}
+                          {m.role === "assistant" ? <Sparkle size={14} className="cook-msg-mark" /> : null}
+                          <Answer text={m.text} />
+                        </div>
+                      ),
+                    )}
+                    {pending ? (
+                      <p className="cook-msg assistant thinking">
+                        <Sparkle size={14} className="cook-msg-mark" /> {t.thinking}
+                      </p>
+                    ) : null}
+                    {!pending ? (
+                      <div className="cook-suggest">
+                        {suggestions.map((s) => (
+                          <button key={s} type="button" className="cook-chip ai" onClick={() => ask(s)}>
+                            {s}
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
+                    <small className="cook-chat-note">{t.disclaimer}</small>
+                  </div>
+                </section>
+              ) : null}
+            </div>
+
+            {aiEnabled ? (
+              <form
+                className="cook-ask"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void ask(question);
                 }}
-              />
-              <input
-                ref={input}
-                type="text"
-                value={question}
-                maxLength={COOK_LIMITS.question}
-                placeholder={t.askPlaceholder}
-                aria-label={t.askStep(step + 1)}
-                enterKeyHint="send"
-                onFocus={() => setChatOpen(true)}
-                onChange={(e) => setQuestion(e.target.value)}
-              />
-              <button type="submit" className="cook-ask-send" aria-label={t.send} disabled={!question.trim() || pending}>
-                <SendIcon />
-              </button>
-            </form>
-          ) : null}
-        </section>
-      </div>
+              >
+                <button
+                  type="button"
+                  className="cook-ask-photo"
+                  aria-label={t.photo}
+                  title={t.photo}
+                  disabled={pending}
+                  onClick={() => photoInput.current?.click()}
+                >
+                  <CameraIcon />
+                </button>
+                <input
+                  ref={photoInput}
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  hidden
+                  onChange={(e) => {
+                    void onPhoto(e.target.files?.[0]);
+                    e.target.value = "";
+                  }}
+                />
+                <input
+                  ref={input}
+                  type="text"
+                  value={question}
+                  maxLength={COOK_LIMITS.question}
+                  placeholder={t.askPlaceholder}
+                  aria-label={t.askStep(step + 1)}
+                  enterKeyHint="send"
+                  onFocus={toChat}
+                  onChange={(e) => setQuestion(e.target.value)}
+                />
+                <button type="submit" className="cook-ask-send" aria-label={t.send} disabled={!question.trim() || pending}>
+                  <SendIcon />
+                </button>
+              </form>
+            ) : null}
+          </section>
+        </div>
+      ) : null}
     </>
   );
 }
@@ -852,10 +877,10 @@ function SendIcon() {
     </svg>
   );
 }
-function ChevronDown() {
+function Chevron({ up }: { up: boolean }) {
   return (
     <svg {...icon(18)}>
-      <path d="M6 9l6 6 6-6" />
+      <path d={up ? "m6 15 6-6 6 6" : "m6 9 6 6 6-6"} />
     </svg>
   );
 }

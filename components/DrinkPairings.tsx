@@ -80,12 +80,11 @@ export function DrinkPairings({
   const drinks = pairing ? pairing.drinks.filter((d) => !(hasBoth && zeroOnly) || d.alcoholFree) : [];
 
   return (
-    <section className="pairings" aria-labelledby="pairings-title" aria-busy={state.kind === "loading"}>
+    <section className={`pairings${state.kind === "idle" ? " is-idle" : ""}`} aria-labelledby="pairings-title" aria-busy={state.kind === "loading"}>
       <div className="pairings-head">
         <div>
           <h2 id="pairings-title" ref={heading} tabIndex={-1}>{t.title}</h2>
           {pairing?.intro ? <p className="pairings-intro">{pairing.intro}</p> : null}
-          {state.kind === "idle" ? <p className="pairings-intro">{t.askHint}</p> : null}
           {state.kind === "loading" ? (
             <p className="pairings-intro is-loading" role="status">
               {t.loading}

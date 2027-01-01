@@ -103,7 +103,7 @@ export type ShopRecipeSource = {
   mine: boolean;
 };
 
-export function AddToListButton({ source, listHref, variant = "row" }: { source: ShopRecipeSource; listHref: string; variant?: "row" | "panel" }) {
+export function AddToListButton({ source, listHref }: { source: ShopRecipeSource; listHref: string }) {
   const t = shopDict(source.locale);
   const shop = useShop();
   const [ready, setReady] = useState(false);
@@ -136,27 +136,17 @@ export function AddToListButton({ source, listHref, variant = "row" }: { source:
     showToast({ text: t.removedToast(source.title), undo: () => writeShop(before), undoLabel: t.undo });
   };
 
-  if (variant === "panel") {
-    return (
-      <div className="shop-panel no-print">
-        <button type="button" className={`btn small${inList ? " ghost" : ""}`} aria-pressed={inList} onClick={inList ? remove : add}>
-          <BasketIcon size={17} />
-          {inList ? t.inList : t.add}
-        </button>
-        {inList ? (
-          <Link href={listHref} className="shop-panel-link">
-            {t.openList} →
-          </Link>
-        ) : (
-          <small>{t.panelHint}</small>
-        )}
-      </div>
-    );
-  }
   return (
-    <button type="button" className="btn ghost no-print" aria-pressed={inList} onClick={inList ? remove : add}>
-      <BasketIcon size={18} />
-      {inList ? t.inList : t.add}
-    </button>
+    <div className="shop-panel no-print">
+      <button type="button" className={`btn small${inList ? " ghost" : ""}`} aria-pressed={inList} onClick={inList ? remove : add}>
+        <BasketIcon size={17} />
+        {inList ? t.inList : t.add}
+      </button>
+      {inList ? (
+        <Link href={listHref} className="shop-panel-link">
+          {t.openList} →
+        </Link>
+      ) : null}
+    </div>
   );
 }
