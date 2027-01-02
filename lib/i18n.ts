@@ -76,6 +76,8 @@ type Dict = {
   skipToContent: string;
   nav: { recipes: string; saved: string; studio: string; search: string; blog: string };
   home: {
+    dish: string;
+    dishCta: string;
     heroTitle: string;
     heroText: string;
     heroCta: string;
@@ -167,6 +169,8 @@ const dicts: Record<Locale, Dict> = {
       "Tested everyday recipes from around the world: quick dinners, one-pan meals, vegetarian favourites and easy baking, in metric or US measurements.",
     nav: { recipes: "Recipes", saved: "Saved", studio: "Studio", search: "Search", blog: "Blog" },
     home: {
+      dish: "Dish of the day",
+      dishCta: "See the recipe",
       heroTitle: "Easy recipes for any night of the week",
       heroText:
         "Clear, reliable recipes for real kitchens. Scale the servings, switch between metric and US cups, and cook step by step.",
@@ -295,6 +299,8 @@ const dicts: Record<Locale, Dict> = {
       "Recetas probadas de todo el mundo para el día a día: cenas rápidas, platos en una sola bandeja, opciones vegetarianas y repostería fácil, con pasos claros.",
     nav: { recipes: "Recetas", saved: "Guardadas", studio: "Estudio", search: "Buscar", blog: "Blog" },
     home: {
+      dish: "Plato del día",
+      dishCta: "Ver la receta",
       heroTitle: "Recetas fáciles para cualquier día de la semana",
       heroText:
         "Recetas claras y fiables para cocinas de verdad. Ajusta las raciones y cocina paso a paso.",
@@ -423,6 +429,8 @@ const dicts: Record<Locale, Dict> = {
       "Recettes du quotidien testées, venues du monde entier : dîners rapides, plats sur une plaque, idées végétariennes et pâtisserie facile, étape par étape.",
     nav: { recipes: "Recettes", saved: "Favoris", studio: "Studio", search: "Rechercher", blog: "Blog" },
     home: {
+      dish: "Plat du jour",
+      dishCta: "Voir la recette",
       heroTitle: "Des recettes faciles pour tous les soirs de la semaine",
       heroText:
         "Des recettes claires et fiables pour de vraies cuisines. Ajustez le nombre de parts et cuisinez étape par étape.",
@@ -556,6 +564,8 @@ const dicts: Record<Locale, Dict> = {
       "Erprobte Alltagsrezepte aus aller Welt: schnelle Abendessen, Gerichte vom Blech, vegetarische Lieblinge und einfaches Backen, mit klaren Schritten.",
     nav: { recipes: "Rezepte", saved: "Merkliste", studio: "Studio", search: "Suchen", blog: "Blog" },
     home: {
+      dish: "Gericht des Tages",
+      dishCta: "Zum Rezept",
       heroTitle: "Einfache Rezepte für jeden Tag der Woche",
       heroText:
         "Klare, verlässliche Rezepte für echte Küchen. Portionen anpassen und Schritt für Schritt kochen.",

@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { DishOfDay } from "@/components/DishOfDay";
 import { ExploreTiles } from "@/components/Explore";
 import { JsonLd } from "@/components/JsonLd";
-import { Pic } from "@/components/Pic";
 import { PostCard } from "@/components/PostCard";
-import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
 import { SearchForm } from "@/components/SearchForm";
 import { Shell } from "@/components/Shell";
 import { PathBanner } from "@/components/path/PathBanner";
 import { ToolCards } from "@/components/tools/ToolCards";
+import { getDishOfDay } from "@/lib/dish-of-day";
 import { SITE_NAME, SITE_URL, getDict, isLocale, sectionPath } from "@/lib/i18n";
 import { exploreHref, getCollections, getTopLists } from "@/lib/explore";
 import { exploreDict } from "@/lib/i18n-explore";
@@ -42,10 +42,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const posts = (await getPosts(locale)).slice(0, 3).map((p) => postSummary(p, locale));
   const latest = all.slice(0, 6);
   const quick = all.filter((r) => r.quick).slice(0, 4);
-  const heroPicks = all.slice(0, 4);
   const recipesPath = sectionPath(locale, "recipes");
   const x = exploreDict(locale);
-  const [tops, collections] = await Promise.all([getTopLists(locale), getCollections(locale)]);
+  const [dish, tops, collections] = await Promise.all([getDishOfDay(locale), getTopLists(locale), getCollections(locale)]);
   // A taste of the explore page: two top lists and two collections. "Quick" already has its own row here.
   const teasers = [...tops.slice(0, 2), ...collections.filter((c) => c.target.id !== "quick").slice(0, 2)];
   const quickList = collections.find((c) => c.target.id === "quick");
@@ -84,27 +83,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           ],
         }}
       />
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div>
-            <h1>{t.home.heroTitle}</h1>
-            <p>{t.home.heroText}</p>
-            <SearchForm locale={locale} />
-            <Link href={recipesPath} className="btn ghost">
-              {t.home.heroCta} →
-            </Link>
-          </div>
-          <div className="hero-art" aria-hidden="true">
-            {heroPicks.map((r) => (
-              <Link key={r.id} href={recipeHrefFor(locale, r)} tabIndex={-1}>
-                {r.image ? (
-                  <Pic src={r.image} alt="" sizes="(max-width: 860px) 45vw, 270px" priority />
-                ) : (
-                  <RecipeArt id={r.id} hue={r.hue} category={r.category} title={r.title} />
-                )}
-              </Link>
-            ))}
-          </div>
+      {dish ? <DishOfDay dish={dish} locale={locale} /> : null}
+
+      <section className="hero wrap">
+        <div>
+          <h1>{t.home.heroTitle}</h1>
+          <p>{t.home.heroText}</p>
+        </div>
+        <div>
+          <SearchForm locale={locale} />
+          <Link href={recipesPath} className="btn ghost">
+            {t.home.heroCta} →
+          </Link>
         </div>
       </section>
 
