@@ -24,17 +24,20 @@ const IDEAS = [
 ];
 const DISHES_PER_IDEA = 4;
 
-function dishesFor(kitchen: Kitchen, ids: string[], recipesPath: string): DishView[] {
+/** Dishes that use at least so many of the foods. */
+function dishesFor(kitchen: Kitchen, ids: string[], recipesPath: string, uses: number): DishView[] {
   const have = { foods: new Set(ids.map((id) => foodIndex.get(id)!)), items: new Set<string>() };
-  return cookWith(kitchen, have).map((m) => viewOf(m, recipesPath));
+  return cookWith(kitchen, have)
+    .filter((m) => m.uses >= uses)
+    .map((m) => viewOf(m, recipesPath));
 }
 
 export async function FridgePage({ locale }: { locale: Locale }) {
   const t = fridgeDict(locale);
   const kitchen = await getKitchen(locale);
   const recipesPath = sectionPath(locale, "recipes");
-  const start = dishesFor(kitchen, startFoods, recipesPath);
-  const ideas = IDEAS.map((ids) => ({ ids, dishes: dishesFor(kitchen, ids, recipesPath).slice(0, DISHES_PER_IDEA) })).filter((i) => i.dishes.length > 1);
+  const start = dishesFor(kitchen, startFoods, recipesPath, 1);
+  const ideas = IDEAS.map((ids) => ({ ids, dishes: dishesFor(kitchen, ids, recipesPath, 2).slice(0, DISHES_PER_IDEA) })).filter((i) => i.dishes.length > 1);
   const nameOf = (id: string) => foods[foodIndex.get(id)!].name[locale];
   const join = new Intl.ListFormat(locale === "en" ? "en-GB" : locale, { type: "conjunction" });
 

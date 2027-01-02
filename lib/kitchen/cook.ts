@@ -127,12 +127,11 @@ export type Match = { dish: Dish; missing: KitchenItem[]; uses: number };
 export const MAX_MISSING = 3;
 
 /**
- * Dishes for what is in the fridge, those with the least to buy first. A dish counts when at most three things are
- * missing, when the thing it is built on (the chicken, the fish) is there, and when it really uses what you ticked.
+ * Dishes for what is in the fridge, those with the least to buy first and then those that use the most of it. A dish
+ * counts when at most three things are missing and the thing it is built on (the chicken, the fish) is there. One more
+ * food in the fridge never takes a dish away.
  */
 export function cookWith(kitchen: Kitchen, have: Have): Match[] {
-  const ticked = have.foods.size + have.items.size;
-  if (!ticked) return [];
   const has = (i: KitchenItem) => (i.food >= 0 ? have.foods.has(i.food) : have.items.has(i.id));
   const out: Match[] = [];
   for (const dish of kitchen.dishes) {
@@ -151,7 +150,7 @@ export function cookWith(kitchen: Kitchen, have: Have): Match[] {
         }
       }
     }
-    if (possible && used.size >= Math.min(2, ticked)) out.push({ dish, missing, uses: used.size });
+    if (possible && used.size) out.push({ dish, missing, uses: used.size });
   }
   const late = (m: Match) => (m.dish.category === "breakfast" ? 1 : 0);
   return out.sort((a, b) => a.missing.length - b.missing.length || late(a) - late(b) || b.uses - a.uses);

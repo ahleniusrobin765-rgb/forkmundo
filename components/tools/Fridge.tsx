@@ -3,21 +3,22 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pic } from "@/components/Pic";
-import { SearchIcon } from "@/components/SearchIcon";
-import { fridgeDict } from "@/lib/i18n-fridge";
 import { isCountry } from "@/lib/countries";
+import { isIn, keyOf, restock, type Find, type Ticked } from "@/lib/fridge";
+import { fridgeDict } from "@/lib/i18n-fridge";
 import { getDict, sectionPath, type Locale } from "@/lib/i18n";
-import { cookWith, readKitchen, viewOf, type DishView, type Kitchen } from "@/lib/kitchen/cook";
+import { cookWith, readKitchen, viewOf, type DishView } from "@/lib/kitchen/cook";
 import { foodIndex, foods, shelves, startFoods } from "@/lib/kitchen/foods";
 import { FoodPic } from "./FoodPic";
+import { FoodSearch } from "./FoodSearch";
+import { FridgeDoor, type Shelves } from "./FridgeDoor";
 import { useKitchenData } from "./useKitchen";
+import { useReader } from "./useReader";
 import { WorldMap, type MapDish } from "./WorldMap";
 import "./tools.css";
 import "./fridge.css";
 
 const STORE = "fm:fridge";
-/** What is ticked: numbers in the food list, and things without a drawing (register id → name). */
-type Ticked = { foods: number[]; extras: { id: string; name: string }[] };
 
 const START: Ticked = { foods: startFoods.map((id) => foodIndex.get(id)!), extras: [] };
 const NONE: Ticked = { foods: [], extras: [] };
@@ -43,12 +44,6 @@ function readHash(): number[] {
     .flatMap((id) => foodIndex.get(id) ?? []);
 }
 
-const plain = (s: string) =>
-  s
-    .toLocaleLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
-
 export function Fridge({ locale, start }: { locale: Locale; start: DishView[] }) {
   const t = fridgeDict(locale);
   const [ticked, setTicked] = useState<Ticked>(START);
@@ -59,17 +54,48 @@ export function Fridge({ locale, start }: { locale: Locale; start: DishView[] })
   const results = useRef<HTMLElement>(null);
   const touched = useRef(false);
 
+  /** What is ticked, also between two renders: speech and photos come faster than those. */
+  const latest = useRef<Ticked>(START);
+  /** Foods that stand first on their shelf, newest first, so that they are seen without swiping. */
+  const [front, setFront] = useState<number[]>([]);
+
   const change = useCallback((next: Ticked | ((now: Ticked) => Ticked)) => {
     touched.current = true;
+    latest.current = typeof next === "function" ? next(latest.current) : next;
     setActive(null);
-    setTicked(next);
+    setTicked(latest.current);
   }, []);
+
+  /** For everything that is said, photographed or searched for. */
+  const shelvesNow = useMemo<Shelves>(
+    () => ({
+      has: (f) => latest.current !== START && isIn(latest.current, f),
+      put: (add, take) => {
+        // The first food of the visitor's own clears the example away.
+        change((now) => restock(now === START && add.length ? NONE : now, add, take));
+        if (!add.length) return;
+        const drawn = add.flatMap((f) => (f.food >= 0 ? f.food : []));
+        setFront((now) => [...drawn, ...now.filter((i) => !drawn.includes(i))]);
+        requestAnimationFrame(() => {
+          for (const row of document.querySelectorAll(".shelf-row")) {
+            if (add.some((f) => row.querySelector(`[data-key="${keyOf(f)}"]`))) row.scrollTo({ left: 0, behavior: "smooth" });
+          }
+        });
+      },
+    }),
+    [change],
+  );
+
+  const [words, setWords] = useState(false);
+  const reader = useReader(locale, kitchen, words);
+  const needReader = useCallback(() => setWords(true), []);
 
   useEffect(() => {
     const fromHash = () => {
       const ids = readHash();
       if (!ids.length) return false;
       change({ foods: ids, extras: [] });
+      setFront(ids);
       scene.current?.scrollIntoView({ block: "start" });
       // The same idea can be picked twice.
       history.replaceState(history.state, "", location.pathname + location.search);
@@ -77,7 +103,11 @@ export function Fridge({ locale, start }: { locale: Locale; start: DishView[] })
     };
     if (!fromHash()) {
       const stored = readStored();
-      if (stored) setTicked(stored);
+      if (stored) {
+        latest.current = stored;
+        setTicked(stored);
+        setFront(stored.foods);
+      }
     }
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
@@ -112,36 +142,34 @@ export function Fridge({ locale, start }: { locale: Locale; start: DishView[] })
   const countryCount = perPlace.filter((d) => isCountry(d.place.id)).length;
   const count = ticked.foods.length + ticked.extras.length;
   const isOn = new Set(ticked.foods);
-  const toggle = (i: number) => change((now) => ({ ...now, foods: now.foods.includes(i) ? now.foods.filter((x) => x !== i) : [...now.foods, i] }));
+  const toggle = (f: Find) => change((now) => (isIn(now, f) ? restock(now, [], [f]) : restock(now, [f])));
   const picked = dishes.find((d) => d.id === active) ?? null;
 
   const shelf = (id: (typeof shelves)[number]["id"]) => {
-    const s = shelves.find((x) => x.id === id)!;
+    const all = shelves.find((x) => x.id === id)!.foods.map((f) => foodIndex.get(f.id)!);
+    const inOrder = [...front.filter((i) => all.includes(i)), ...all.filter((i) => !front.includes(i))];
     return (
       <section className={`shelf shelf-${id}`} key={id}>
         <h2>{t.shelves[id]}</h2>
-        <ul className="shelf-row" data-shelf={id}>
+        <ul className="shelf-row">
           {id === "cupboard"
             ? ticked.extras.map((e) => (
                 <li key={e.id}>
-                  <button type="button" className="food" aria-pressed="true" onClick={() => change((now) => ({ ...now, extras: now.extras.filter((x) => x.id !== e.id) }))}>
+                  <button type="button" className="food" aria-pressed="true" onClick={() => toggle({ food: -1, ...e })} data-key={e.id}>
                     <FoodPic id="jar" />
                     <span>{e.name}</span>
                   </button>
                 </li>
               ))
             : null}
-          {s.foods.map((f) => {
-            const i = foodIndex.get(f.id)!;
-            return (
-              <li key={f.id}>
-                <button type="button" className="food" aria-pressed={isOn.has(i)} onClick={() => toggle(i)} data-food={f.id}>
-                  <FoodPic id={f.id} />
-                  <span>{f.name[locale]}</span>
-                </button>
-              </li>
-            );
-          })}
+          {inOrder.map((i) => (
+            <li key={i}>
+              <button type="button" className="food" aria-pressed={isOn.has(i)} onClick={() => toggle({ food: i, id: "", name: "" })} data-key={i}>
+                <FoodPic id={foods[i].id} />
+                <span>{foods[i].name[locale]}</span>
+              </button>
+            </li>
+          ))}
         </ul>
       </section>
     );
@@ -182,7 +210,9 @@ export function Fridge({ locale, start }: { locale: Locale; start: DishView[] })
               <span className="fridge-badge" aria-hidden="true">
                 Forkmundo
               </span>
-              <FoodSearch locale={locale} kitchen={kitchen} ticked={ticked} change={change} />
+              <FridgeDoor locale={locale} kitchen={kitchen} ticked={ticked} shelves={shelvesNow} reader={reader} needReader={needReader}>
+                <FoodSearch locale={locale} kitchen={kitchen} ticked={ticked} reader={reader} onStart={needReader} put={shelvesNow.put} />
+              </FridgeDoor>
             </div>
             <div className="fridge-body">
               {shelf("meat")}
@@ -303,133 +333,5 @@ function Group({ title, dishes, locale }: { title: string; dishes: DishView[]; l
         </button>
       ) : null}
     </section>
-  );
-}
-
-type Choice = { key: string; name: string; food: number; staple: boolean };
-
-/** Type a food to tick it, also the ones that have no drawing on the shelves. */
-function FoodSearch({
-  locale,
-  kitchen,
-  ticked,
-  change,
-}: {
-  locale: Locale;
-  kitchen: Kitchen | null;
-  ticked: Ticked;
-  change: (next: (now: Ticked) => Ticked) => void;
-}) {
-  const t = fridgeDict(locale);
-  // A fixed id: there is one fridge per page, and useId differs between server and browser inside next/dynamic.
-  const id = "food-search";
-  const [text, setText] = useState("");
-  const [at, setAt] = useState(0);
-  const [open, setOpen] = useState(false);
-
-  /** The food list first, then everything else the recipes use. */
-  const all = useMemo(() => {
-    const list: (Choice & { words: string })[] = foods.map((f, i) => ({ key: f.id, name: f.name[locale], food: i, staple: false, words: plain(f.name[locale]) }));
-    const seen = new Set(list.map((c) => c.words));
-    for (const item of kitchen?.items ?? []) {
-      const words = plain(item.name);
-      if (!item.id || seen.has(words)) continue;
-      seen.add(words);
-      const name = item.name.charAt(0).toLocaleUpperCase() + item.name.slice(1);
-      if (item.food >= 0) list.push({ key: `${item.id}:${words}`, name, food: item.food, staple: false, words });
-      else if (item.staple || !list.some((c) => c.key === item.id)) list.push({ key: item.id, name, food: -1, staple: item.staple, words });
-    }
-    return list;
-  }, [kitchen, locale]);
-
-  const query = plain(text.trim());
-  const found = useMemo(() => {
-    if (!query) return [];
-    const rank = (w: string) => (w.startsWith(query) ? 0 : w.split(/[\s-]/).some((p) => p.startsWith(query)) ? 1 : w.includes(query) ? 2 : 9);
-    return all
-      .map((c) => ({ c, r: rank(c.words) }))
-      .filter((x) => x.r < 9)
-      .sort((a, b) => a.r - b.r || a.c.words.length - b.c.words.length)
-      .slice(0, 6)
-      .map((x) => x.c);
-  }, [all, query]);
-
-  const choose = (c: Choice) => {
-    if (c.staple) return;
-    change((now) =>
-      c.food >= 0
-        ? { ...now, foods: now.foods.includes(c.food) ? now.foods : [...now.foods, c.food] }
-        : { ...now, extras: now.extras.some((e) => e.id === c.key) ? now.extras : [{ id: c.key, name: c.name }, ...now.extras] },
-    );
-    setText("");
-    setAt(0);
-    setOpen(false);
-    // Show where it ended up.
-    requestAnimationFrame(() => {
-      const row = document.querySelector<HTMLElement>(c.food >= 0 ? `[data-food="${foods[c.food].id}"]` : '[data-shelf="cupboard"] .food');
-      const list = row?.closest<HTMLElement>(".shelf-row");
-      if (row && list) list.scrollTo({ left: row.offsetLeft - list.clientWidth / 2 + row.offsetWidth / 2, behavior: "smooth" });
-    });
-  };
-  const has = (c: Choice) => (c.food >= 0 ? ticked.foods.includes(c.food) : ticked.extras.some((e) => e.id === c.key));
-
-  return (
-    <div className="food-search">
-      <label htmlFor={id} className="visually-hidden">
-        {t.search}
-      </label>
-      <SearchIcon />
-      <input
-        id={id}
-        type="text"
-        value={text}
-        placeholder={t.search}
-        autoComplete="off"
-        autoCapitalize="none"
-        spellCheck={false}
-        enterKeyHint="done"
-        role="combobox"
-        aria-expanded={open && Boolean(query)}
-        aria-controls={`${id}-list`}
-        aria-activedescendant={open && found[at] ? `${id}-${at}` : undefined}
-        aria-autocomplete="list"
-        onChange={(e) => {
-          setText(e.target.value);
-          setAt(0);
-          setOpen(true);
-        }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setTimeout(() => setOpen(false), 150)}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-            e.preventDefault();
-            setAt((i) => Math.max(0, Math.min(found.length - 1, i + (e.key === "ArrowDown" ? 1 : -1))));
-          } else if (e.key === "Enter") {
-            e.preventDefault();
-            if (found[at]) choose(found[at]);
-          } else if (e.key === "Escape") setOpen(false);
-        }}
-      />
-      {open && query ? (
-        <ul className="food-found" id={`${id}-list`} role="listbox" aria-label={t.search}>
-          {found.map((c, i) => (
-            <li
-              key={c.key}
-              id={`${id}-${i}`}
-              role="option"
-              aria-selected={i === at}
-              aria-disabled={c.staple || undefined}
-              onPointerDown={(e) => e.preventDefault()}
-              onClick={() => choose(c)}
-            >
-              <FoodPic id={c.food >= 0 ? foods[c.food].id : "jar"} />
-              <span>{c.name}</span>
-              {c.staple ? <small>{t.countedOn}</small> : has(c) ? <small>✓</small> : null}
-            </li>
-          ))}
-          {found.length ? null : <li className="none">{t.noFood(text.trim())}</li>}
-        </ul>
-      ) : null}
-    </div>
   );
 }
