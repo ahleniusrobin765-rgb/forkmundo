@@ -9,11 +9,16 @@ import { localeProblems, publishProblems, slugify, statusLabels, type StudioReci
 import { locales, sections, type Locale } from "@/lib/i18n";
 import { MAX_LINKS, cleanUrl, linkKind, readImage, readLinks, type ProfileLink } from "@/lib/profile";
 import { uploadImage } from "./ImageField";
+import { BusinessEditor } from "./BusinessEditor";
 import { ReviewSection } from "./ReviewSection";
 import { readyPostLanguages, type StudioPostRow } from "@/lib/post-draft";
 import { refreshSite, useSession, type Profile } from "./useSession";
 
+/** True for those who come from the page for businesses. Only used once the session is known, so never on the server. */
+const cameForBusiness = () => new URLSearchParams(window.location.search).get("for") === "business";
+
 /** Only editors see it, so nobody else has to load it. */
+const BusinessReview = dynamic(() => import("./BusinessReview").then((m) => m.BusinessReview), { ssr: false });
 const CookedReview = dynamic(() => import("./CookedReview").then((m) => m.CookedReview), { ssr: false });
 
 export function StudioApp({ locale }: { locale: Locale }) {
@@ -32,7 +37,7 @@ export function StudioApp({ locale }: { locale: Locale }) {
 }
 
 function SignIn({ db }: { db: SupabaseClient }) {
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "signup">(() => (cameForBusiness() ? "signup" : "signin"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -68,7 +73,9 @@ function SignIn({ db }: { db: SupabaseClient }) {
       <p className="muted">
         {mode === "signin"
           ? "Sign in to write recipes and edit your profile."
-          : "A free account lets you write recipes and show them on your own cook profile."}
+          : cameForBusiness()
+            ? "A free account lets you make a page for your food business, with your products and recipes."
+            : "A free account lets you write recipes and show them on your own cook profile."}
       </p>
       <label>
         Email
@@ -121,6 +128,7 @@ function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Sessi
   const [recipes, setRecipes] = useState<RecipeListItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [mediaReady, setMediaReady] = useState(true);
+  const forBusiness = cameForBusiness();
 
   const load = useCallback(async () => {
     const profileQuery = (cols: string) => db.from("profiles").select(cols).eq("id", session.user.id).maybeSingle();
@@ -175,7 +183,9 @@ function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Sessi
     <div className="studio-grid">
       <section>
         {profile?.role === "editor" ? <ReviewSection db={db} session={session} /> : null}
+        {profile?.role === "editor" ? <BusinessReview db={db} session={session} /> : null}
         {profile?.role === "editor" ? <CookedReview session={session} /> : null}
+        {profile && forBusiness ? <BusinessEditor db={db} session={session} profile={profile} locale={locale} startOpen /> : null}
         <div className="section-head">
           <h2>My recipes</h2>
           <Link className="btn small" href={`/${locale}/studio/edit`}>
@@ -226,6 +236,7 @@ function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Sessi
             })}
           </ul>
         )}
+        {profile && !forBusiness ? <BusinessEditor db={db} session={session} profile={profile} locale={locale} /> : null}
         {profile?.role === "editor" ? <PostsSection db={db} session={session} locale={locale} /> : null}
       </section>
       <aside>

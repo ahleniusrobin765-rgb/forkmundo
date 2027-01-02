@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { cache as reactCache } from "react";
+import { getBusiness, getBusinesses, type ListedBusiness } from "./businesses";
 import { placeOf } from "./countries";
 import { toRecipe, type DraftRecipe } from "./draft";
 import type { DrinkPairing } from "./drinks";
@@ -76,9 +77,16 @@ export type Recipe = {
   listed?: boolean;
 };
 
-export type Author = { username: string; displayName: string; role: "member" | "editor"; avatar?: string | null };
+export type Author = { username: string; displayName: string; role: "member" | "editor"; avatar?: string | null;
+  /** True when an editor has approved the account's business page. */
+  business?: boolean;
+};
 
-export type CookProfile = Author & { bio: string | null; banner: string | null; links: ProfileLink[]; joined: string | null };
+export type CookProfile = Omit<Author, "business"> & { bio: string | null; banner: string | null; links: ProfileLink[];
+  joined: string | null;
+  /** The approved business page, if there is one. Its name and text replace the profile's own. */
+  business: ListedBusiness | null;
+};
 
 export type LocalizedIngredient =
   | { kind: "item"; qty: number | null; unit: Unit | null; name: string }
@@ -215,8 +223,9 @@ async function loadContent(rows: IndexRow[]): Promise<{ id: string; data: DraftR
  * then only the recipes that have changed since last time (see loadContent).
  */
 const loadStudio = reactCache(async (): Promise<Recipe[]> => {
-  const index = await loadIndex();
+  const [index, businesses] = await Promise.all([loadIndex(), getBusinesses()]);
   if (!index) return [];
+  const businessNames = new Map(businesses.map((b) => [b.username, b.name]));
   const chunks: IndexRow[][] = [];
   for (let i = 0; i < index.length; i += DATA_CHUNK) chunks.push(index.slice(i, i + DATA_CHUNK));
   const loaded = await Promise.all(chunks.map(loadContent));
@@ -231,6 +240,9 @@ const loadStudio = reactCache(async (): Promise<Recipe[]> => {
     const author = toAuthor(row.author);
     const recipe = data && toRecipe({ ...data, id: row.id });
     if (!author || !recipe) continue;
+    // A business goes by the name an editor approved, not by what its profile says today.
+    const business = businessNames.get(author.username);
+    if (business) Object.assign(author, { displayName: business, business: true });
     out.push({ ...recipe, updated: row.updated_at.slice(0, 10), author, listed: author.role === "editor" });
   }
   return out;
@@ -309,18 +321,27 @@ export async function getCook(username: string): Promise<CookProfile | null> {
   if (!data) return null;
   const row = data as unknown as ProfileRow;
   const author = toAuthor(row);
-  return author
-    ? { ...author, bio: row.bio ?? null, banner: readImage(row.banner_url), links: readLinks(row.links), joined: row.created_at ?? null }
-    : null;
+  if (!author) return null;
+  const business = await getBusiness(author.username);
+  return {
+    ...author,
+    displayName: business?.name ?? author.displayName,
+    bio: business?.about ?? row.bio ?? null,
+    banner: readImage(row.banner_url),
+    links: readLinks(row.links),
+    joined: row.created_at ?? null,
+    business,
+  };
 }
 
 /** Cooks with at least one published recipe. */
-export async function getCooks(): Promise<(Author & { count: number })[]> {
-  const counts = new Map<string, Author & { count: number }>();
+export async function getCooks(): Promise<(Author & { count: number; photos: string[] })[]> {
+  const counts = new Map<string, Author & { count: number; photos: string[] }>();
   for (const r of await loadAll()) {
     if (!r.author) continue;
-    const c = counts.get(r.author.username) ?? { ...r.author, count: 0 };
+    const c = counts.get(r.author.username) ?? { ...r.author, count: 0, photos: [] };
     c.count += 1;
+    if (r.image && c.photos.length < 3) c.photos.push(r.image);
     counts.set(r.author.username, c);
   }
   return [...counts.values()].sort((a, b) => b.count - a.count || a.displayName.localeCompare(b.displayName));
