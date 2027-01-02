@@ -5,6 +5,8 @@
  * line, so that the foods can appear one by one: {"id":"milk","x":0.31,"y":0.52}. The last line is {"done":true} or
  * {"error":"failed"}.
  */
+import { AUTH_KEY } from "./auth-key";
+
 export const FRIDGE_PHOTO = {
   /** Longest side in pixels. Labels can be read, and the AI sees the photo in exactly this size. */
   side: 1600,
@@ -55,7 +57,7 @@ export async function shrinkForReading(file: File): Promise<{ blob: Blob; width:
 /** The login, when there is one. The library behind it is only fetched for those who have logged in here. */
 async function token(): Promise<string | null> {
   try {
-    if (!Object.keys(localStorage).some((k) => k.startsWith("sb-") && k.includes("auth-token"))) return null;
+    if (!localStorage.getItem(AUTH_KEY)) return null;
     const { browserSupabase } = await import("./supabase");
     const session = await browserSupabase()?.auth.getSession();
     return session?.data.session?.access_token ?? null;

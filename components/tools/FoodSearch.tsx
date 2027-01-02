@@ -8,6 +8,7 @@ import { fridgeDoorDict } from "@/lib/i18n-fridge-door";
 import type { Locale } from "@/lib/i18n";
 import type { Kitchen } from "@/lib/kitchen/cook";
 import { foods } from "@/lib/kitchen/foods";
+import { placeOf } from "@/lib/kitchen/places";
 import type { Reader } from "@/lib/kitchen/words";
 import { FoodPic } from "./FoodPic";
 
@@ -167,7 +168,7 @@ export function FoodSearch({
           ) : null}
           {found.map((c, n) => (
             <li key={`${keyOf(c)}:${c.name}`} {...option(whole ? n + 1 : n)} aria-disabled={c.staple || undefined}>
-              <FoodPic id={c.food >= 0 ? foods[c.food].id : "jar"} />
+              <FoodPic id={c.food >= 0 ? foods[c.food].id : placeOf(c.id).pic} />
               <span>{c.name}</span>
               {c.staple ? <small>{t.countedOn}</small> : isIn(ticked, c) ? <small>✓</small> : null}
             </li>

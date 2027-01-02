@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { AUTH_KEY } from "./auth-key";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -16,7 +17,7 @@ export function browserSupabase(): SupabaseClient | null {
   if (!supabaseConfigured) return null;
   if (!browserClient) {
     browserClient = createClient(url!, anonKey!, {
-      auth: { persistSession: true, autoRefreshToken: true, storageKey: "fm-auth" },
+      auth: { persistSession: true, autoRefreshToken: true, storageKey: AUTH_KEY },
     });
   }
   return browserClient;

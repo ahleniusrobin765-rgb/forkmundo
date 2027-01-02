@@ -9,9 +9,11 @@ import { fridgeDict } from "@/lib/i18n-fridge";
 import { getDict, sectionPath, type Locale } from "@/lib/i18n";
 import { cookWith, readKitchen, viewOf, type DishView } from "@/lib/kitchen/cook";
 import { foodIndex, foods, shelves, startFoods } from "@/lib/kitchen/foods";
+import { placeOf } from "@/lib/kitchen/places";
 import { FoodPic } from "./FoodPic";
 import { FoodSearch } from "./FoodSearch";
 import { FridgeDoor, type Shelves } from "./FridgeDoor";
+import { Swipe } from "./Swipe";
 import { useKitchenData } from "./useKitchen";
 import { useReader } from "./useReader";
 import { WorldMap, type MapDish } from "./WorldMap";
@@ -151,17 +153,17 @@ export function Fridge({ locale, start }: { locale: Locale; start: DishView[] })
     return (
       <section className={`shelf shelf-${id}`} key={id}>
         <h2>{t.shelves[id]}</h2>
-        <ul className="shelf-row">
-          {id === "cupboard"
-            ? ticked.extras.map((e) => (
-                <li key={e.id}>
-                  <button type="button" className="food" aria-pressed="true" onClick={() => toggle({ food: -1, ...e })} data-key={e.id}>
-                    <FoodPic id="jar" />
-                    <span>{e.name}</span>
-                  </button>
-                </li>
-              ))
-            : null}
+        <Swipe className="shelf-row">
+          {ticked.extras
+            .filter((e) => placeOf(e.id).shelf === id)
+            .map((e) => (
+              <li key={e.id}>
+                <button type="button" className="food" aria-pressed="true" onClick={() => toggle({ food: -1, ...e })} data-key={e.id}>
+                  <FoodPic id={placeOf(e.id).pic} />
+                  <span>{e.name}</span>
+                </button>
+              </li>
+            ))}
           {inOrder.map((i) => (
             <li key={i}>
               <button type="button" className="food" aria-pressed={isOn.has(i)} onClick={() => toggle({ food: i, id: "", name: "" })} data-key={i}>
@@ -170,7 +172,7 @@ export function Fridge({ locale, start }: { locale: Locale; start: DishView[] })
               </button>
             </li>
           ))}
-        </ul>
+        </Swipe>
       </section>
     );
   };
@@ -183,27 +185,6 @@ export function Fridge({ locale, start }: { locale: Locale; start: DishView[] })
             <h1>{t.title}</h1>
             <p>{t.intro}</p>
           </header>
-
-          <div className="kitchen-map">
-            <WorldMap dishes={perPlace} active={active} onPick={(id) => setActive((now) => (now === id ? null : id))} label={t.countries(countryCount)} />
-            <p className="kitchen-count" aria-live="polite">
-              {count && dishes.length ? (
-                <>
-                  <strong>{dishes.length}</strong> {t.dishes(dishes.length)} {t.countries(countryCount)}
-                </>
-              ) : (
-                <em>{count ? t.noDish : t.nothing}</em>
-              )}
-            </p>
-            {picked ? (
-              <div className="kitchen-pick">
-                <DishLine dish={picked} locale={locale} />
-                <button type="button" className="kitchen-close" onClick={() => setActive(null)} aria-label={t.close}>
-                  ×
-                </button>
-              </div>
-            ) : null}
-          </div>
 
           <div className="fridge">
             <div className="fridge-top">
@@ -226,12 +207,35 @@ export function Fridge({ locale, start }: { locale: Locale; start: DishView[] })
             <div className="fridge-feet" aria-hidden="true" />
           </div>
 
-          <div className="cupboard">{shelf("cupboard")}</div>
+          <div className="kitchen-side">
+            <div className="kitchen-map">
+              <WorldMap dishes={perPlace} active={active} onPick={(id) => setActive((now) => (now === id ? null : id))} label={t.countries(countryCount)} />
+              <p className="kitchen-count" aria-live="polite">
+                {count && dishes.length ? (
+                  <>
+                    <strong>{dishes.length}</strong> {t.dishes(dishes.length)} {t.countries(countryCount)}
+                  </>
+                ) : (
+                  <em>{count ? t.noDish : t.nothing}</em>
+                )}
+              </p>
+              {picked ? (
+                <div className="kitchen-pick">
+                  <DishLine dish={picked} locale={locale} />
+                  <button type="button" className="kitchen-close" onClick={() => setActive(null)} aria-label={t.close}>
+                    ×
+                  </button>
+                </div>
+              ) : null}
+            </div>
 
-          <div className="kitchen-tools">
-            <p className="kitchen-note">
-              <strong>{t.note.title}</strong> {t.note.text}
-            </p>
+            <div className="cupboard">{shelf("cupboard")}</div>
+
+            <div className="kitchen-tools">
+              <p className="kitchen-note">
+                <strong>{t.note.title}</strong> {t.note.text}
+              </p>
+            </div>
           </div>
         </div>
         {count && dishes.length ? (

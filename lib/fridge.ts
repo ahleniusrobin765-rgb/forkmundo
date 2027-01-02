@@ -11,7 +11,7 @@ export const keyOf = (f: Pick<Find, "food" | "id">): string => (f.food >= 0 ? St
 export const isIn = (now: Ticked, f: Pick<Find, "food" | "id">): boolean =>
   f.food >= 0 ? now.foods.includes(f.food) : now.extras.some((e) => e.id === f.id);
 
-/** The fridge with some foods more and some fewer. New things without a drawing stand first in the cupboard. */
+/** The fridge with some foods more and some fewer. New things without a drawing stand first on their shelf. */
 export function restock(now: Ticked, add: Find[], take: Find[] = []): Ticked {
   const out = new Set(take.map(keyOf));
   const next: Ticked = {
