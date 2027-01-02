@@ -3,10 +3,10 @@ import type { PathText } from "./types";
 export const fr: PathText = {
   name: "Apprendre à cuisiner",
   title: "Apprenez à cuisiner, un plat à la fois",
-  intro: "Trois chapitres, douze plats. Chacun vous apprend une seule chose, vous pose une question et se termine devant les fourneaux. Commencez où vous voulez ou, si vous maîtrisez déjà un chapitre, cuisinez directement son dernier plat.",
+  intro: "Trois chapitres, douze plats. Chacun vous apprend une seule chose, vous pose une question et se termine à table. Le premier chapitre se passe même de cuisson. Commencez où vous voulez ou, si vous maîtrisez déjà un chapitre, cuisinez directement son dernier plat.",
   seo: {
     title: "Apprendre à cuisiner pas à pas, gratuitement",
-    description: "Apprenez à cuisiner gratuitement avec douze vrais plats en trois chapitres : les œufs, le couteau et les sauces pour pâtes. Une technique à la fois.",
+    description: "Apprenez à cuisiner gratuitement avec douze vrais plats en trois chapitres : le couteau, les œufs et les sauces pour pâtes. Une technique à la fois.",
   },
   words: "débutant cours leçons école bases technique cuisine",
   how: {
@@ -18,7 +18,7 @@ export const fr: PathText = {
     ],
   },
   guides: "Les trois techniques expliquées",
-  home: { title: "Apprenez à cuisiner, un plat à la fois", text: "Douze plats qui vous apprennent chacun une chose, des œufs moelleux à la carbonara brillante. C’est gratuit et sans compte.", cta: "Commencer" },
+  home: { title: "Apprenez à cuisiner, un plat à la fois", text: "Douze plats qui vous apprennent chacun une chose, du guacamole en dix minutes à la carbonara brillante. C’est gratuit et sans compte.", cta: "Commencer" },
   partOf: "Apprendre à cuisiner : {chapter}",
   guide: {
     wrong: "Quand ça rate",
@@ -131,17 +131,17 @@ export const fr: PathText = {
     },
   },
   lessons: {
-    menemen: { name: "Menemen", train: "Retirer la poêle du feu avant que les œufs aient l’air cuits.", ask: { question: "Quand retirez-vous les œufs du feu ?", answers: ["Quand ils sont encore un peu baveux", "Quand ils sont complètement secs", "Quand ils commencent à dorer"], why: "Les œufs continuent de prendre dans la poêle chaude. S’ils ont l’air cuits dans la poêle, ils seront secs dans l’assiette." } },
-    omelette: { name: "Omelette masala", train: "Savoir quand le dessous est doré alors que vous ne voyez que le dessus.", ask: { question: "Comment savoir que la poêle est prête ?", answers: ["La matière grasse brille sans fumer", "La matière grasse fume", "La matière grasse vient de fondre"], why: "Une matière grasse brillante colore en une ou deux minutes. Si elle fume, le dessous brûle avant que le dessus soit pris." } },
-    tamagoyaki: { name: "Tamagoyaki", train: "Un feu doux et régulier, et de fines couches roulées ensemble.", ask: { question: "Quand roulez-vous une couche ?", answers: ["Quand le dessus est presque pris mais brillant", "Quand le dessus est tout à fait sec", "Dès que l’œuf est versé"], why: "La surface brillante sert de colle. Si elle est sèche, la couche suivante n’adhère pas." } },
-    cilbir: { name: "Çılbır", train: "Garder l’eau juste sous l’ébullition pour pocher un œuf.", signs: ["Le blanc est bien resserré autour du jaune", "Le blanc est complètement pris", "Le jaune coule quand vous le coupez"] },
+    guacamole: { name: "Guacamole", train: "Prendre le couteau en main : un peu d’oignon, de piment et de tomate, et rien qui puisse brûler.", ask: { question: "Quand ajoutez-vous le jus de citron vert ?", answers: ["Dès que l’avocat est dans le bol", "Juste avant de servir", "Peu importe"], why: "L’avocat coupé brunit à l’air. L’acidité du citron vert ralentit ce phénomène." } },
     pico: { name: "Pico de gallo", train: "Épépiner et couper des tomates en dés sans les écraser.", ask: { question: "Pourquoi retire-t-on ici les graines des tomates ?", answers: ["Sinon la salsa devient aqueuse", "Les graines sont amères", "Les graines sont dures"], why: "L’essentiel du liquide se trouve autour des graines. La chair, elle, garde sa forme." } },
     shirazi: { name: "Salade shirazi", train: "La même taille pour chaque morceau : cinq millimètres.", ask: { question: "Que fait la main qui tient le légume ?", answers: ["Elle replie le bout des doigts en griffe", "Elle garde les doigts tendus", "Elle tient seulement le bord"], why: "Doigts repliés, la lame glisse contre les phalanges et ne touche jamais le bout des doigts." } },
-    tabbouleh: { name: "Taboulé", train: "Ciseler beaucoup d’herbes très finement sans les abîmer.", ask: { question: "Qu’est-ce qui compte le plus avant de ciseler les herbes ?", answers: ["Qu’elles soient parfaitement sèches", "Qu’elles soient à température ambiante", "Qu’elles soient salées"], why: "Mouillées, les herbes collent et finissent en bouillie. Sèches, avec un couteau aiguisé, elles donnent de petits morceaux nets." } },
-    rolls: { name: "Rouleaux frais", train: "De fins bâtonnets qui se roulent sans déchirer la galette.", signs: ["Le rouleau se tient quand vous le soulevez", "Les bâtonnets ont la même finesse", "On voit les crevettes à travers la galette"] },
+    tabbouleh: { name: "Taboulé", train: "Ciseler beaucoup d’herbes très finement sans les abîmer.", signs: ["Les herbes sont en petits morceaux secs, pas en bouillie", "Il y a plus de vert que de grains", "Il n’y a pas de jus au fond du saladier"] },
+    omelette: { name: "Omelette masala", train: "Savoir quand le dessous est doré alors que vous ne voyez que le dessus.", ask: { question: "Comment savoir que la poêle est prête ?", answers: ["La matière grasse brille sans fumer", "La matière grasse fume", "La matière grasse vient de fondre"], why: "Une matière grasse brillante colore en une ou deux minutes. Si elle fume, le dessous brûle avant que le dessus soit pris." } },
+    menemen: { name: "Menemen", train: "Retirer la poêle du feu avant que les œufs aient l’air cuits.", ask: { question: "Quand retirez-vous les œufs du feu ?", answers: ["Quand ils sont encore un peu baveux", "Quand ils sont complètement secs", "Quand ils commencent à dorer"], why: "Les œufs continuent de prendre dans la poêle chaude. S’ils ont l’air cuits dans la poêle, ils seront secs dans l’assiette." } },
+    migas: { name: "Migas aux œufs au plat", train: "Cuire un œuf au plat pendant qu’une autre poêle a aussi besoin de vous.", ask: { question: "Quand mettez-vous les œufs dans leur poêle ?", answers: ["Quand les miettes sont presque croustillantes", "Avant de commencer les miettes", "En même temps que les miettes"], why: "Les miettes demandent une dizaine de minutes, les œufs trois. Un œuf au plat ne gagne rien à attendre." } },
+    cilbir: { name: "Çılbır", train: "Garder l’eau juste sous l’ébullition pour pocher un œuf.", signs: ["Le blanc est bien resserré autour du jaune", "Le blanc est complètement pris", "Le jaune coule quand vous le coupez"] },
+    tonno: { name: "Spaghetti au thon", train: "Cuire des pâtes al dente pendant qu’une sauce simple mijote à côté.", ask: { question: "Quand commencez-vous à goûter les pâtes ?", answers: ["Deux minutes avant le temps du paquet", "Quand le temps du paquet est écoulé", "Quand elles flottent"], why: "Vous pouvez toujours prolonger la cuisson, jamais la raccourcir. Le temps du paquet n’est qu’une indication." } },
     aglio: { name: "Aglio e olio", train: "Transformer de l’huile et de l’eau de cuisson en sauce.", ask: { question: "Pourquoi garde-t-on de l’eau de cuisson ?", answers: ["L’amidon lie la sauce", "Elle sale davantage le plat", "Elle garde les pâtes au chaud"], why: "L’amidon des pâtes aide l’huile et l’eau à se mélanger, et la sauce enrobe les spaghettis." } },
     limone: { name: "Pâtes au citron", train: "Beurre, fromage et citron dans une seule sauce lisse.", ask: { question: "Quand ajoute-t-on le fromage ?", answers: ["Quand la poêle est hors du feu", "Quand la sauce bout", "Avant l’eau de cuisson"], why: "Le fromage s’agglomère s’il chauffe trop. Attendez une demi-minute et ajoutez-le peu à peu." } },
-    cacio: { name: "Cacio e pepe", train: "La même chose, mais sans l’aide du beurre.", ask: { question: "La sauce a des grumeaux. Que faites-vous ?", answers: ["J’ajoute un peu d’eau et je continue de remuer", "J’augmente le feu", "Je verse de la crème"], why: "Un peu d’eau et du mouvement peuvent rattraper la sauce. Plus de chaleur aggrave les grumeaux." } },
     carbonara: { name: "Carbonara", train: "Œufs, fromage et chaleur en même temps : tout ce que vous avez appris jusqu’ici.", signs: ["La sauce est brillante", "Il n’y a pas de morceaux d’œuf brouillé", "Elle enrobe les pâtes au lieu de rester dans l’assiette"] },
   },
   ui: {

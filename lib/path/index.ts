@@ -25,34 +25,35 @@ type Chapter = {
   dishes: [string, string][];
 };
 
+/** From easy to hard. The first chapter needs no stove, so that anyone can start there. */
 export const chapters: Chapter[] = [
-  {
-    id: "eggs",
-    slug: { en: "how-to-poach-an-egg", es: "como-hacer-huevos-poche", fr: "oeuf-poche", de: "eier-pochieren" },
-    dishes: [
-      ["menemen", "menemen-turkish-scrambled-eggs-with-tomatoes-and-peppers"],
-      ["omelette", "indian-masala-omelette"],
-      ["tamagoyaki", "japanese-tamagoyaki"],
-      ["cilbir", "turkish-poached-eggs-with-garlic-yogurt-c-lb-r"],
-    ],
-  },
   {
     id: "knife",
     slug: { en: "how-to-dice-an-onion", es: "como-picar-cebolla", fr: "couper-un-oignon", de: "zwiebeln-wuerfeln" },
     dishes: [
+      ["guacamole", "fresh-mexican-guacamole"],
       ["pico", "pico-de-gallo-fresh-mexican-tomato-salsa"],
       ["shirazi", "persian-shirazi-salad"],
       ["tabbouleh", "tabbouleh"],
-      ["rolls", "vietnamese-fresh-summer-rolls"],
+    ],
+  },
+  {
+    id: "eggs",
+    slug: { en: "how-to-poach-an-egg", es: "como-hacer-huevos-poche", fr: "oeuf-poche", de: "eier-pochieren" },
+    dishes: [
+      ["omelette", "indian-masala-omelette"],
+      ["menemen", "menemen-turkish-scrambled-eggs-with-tomatoes-and-peppers"],
+      ["migas", "spanish-migas-with-fried-eggs-and-chorizo"],
+      ["cilbir", "turkish-poached-eggs-with-garlic-yogurt-c-lb-r"],
     ],
   },
   {
     id: "pasta",
     slug: { en: "how-to-cook-pasta-al-dente", es: "como-cocer-pasta-al-dente", fr: "cuire-des-pates-al-dente", de: "nudeln-al-dente-kochen" },
     dishes: [
+      ["tonno", "spaghetti-al-tonno-pasta-with-tuna-and-tomato"],
       ["aglio", "spaghetti-aglio-e-olio"],
       ["limone", "pasta-al-limone"],
-      ["cacio", "cacio-e-pepe"],
       ["carbonara", "spaghetti-carbonara"],
     ],
   },

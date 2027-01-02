@@ -3,10 +3,10 @@ import type { PathText } from "./types";
 export const es: PathText = {
   name: "Aprender a cocinar",
   title: "Aprende a cocinar, plato a plato",
-  intro: "Tres capítulos, doce platos. Cada uno te enseña una sola cosa, te hace una pregunta y termina en los fogones. Empieza por donde quieras o, si ya dominas un capítulo, cocina directamente su último plato.",
+  intro: "Tres capítulos, doce platos. Cada uno te enseña una sola cosa, te hace una pregunta y termina en la mesa. Para el primer capítulo ni siquiera hace falta encender el fuego. Empieza por donde quieras o, si ya dominas un capítulo, cocina directamente su último plato.",
   seo: {
     title: "Aprender a cocinar desde cero, paso a paso",
-    description: "Aprende a cocinar gratis con doce platos reales en tres capítulos: huevos y fuego, el cuchillo y salsas para pasta. Una técnica cada vez y sin registrarte.",
+    description: "Aprende a cocinar gratis con doce platos reales en tres capítulos: el cuchillo, huevos y fuego, y salsas para pasta. Una técnica cada vez y sin registrarte.",
   },
   words: "principiantes curso clases escuela básico técnica cocina",
   how: {
@@ -18,7 +18,7 @@ export const es: PathText = {
     ],
   },
   guides: "Las tres técnicas, explicadas",
-  home: { title: "Aprende a cocinar, plato a plato", text: "Doce platos que te enseñan una cosa cada uno, desde unos huevos tiernos hasta una carbonara brillante. Gratis y sin registrarte.", cta: "Empezar" },
+  home: { title: "Aprende a cocinar, plato a plato", text: "Doce platos que te enseñan una cosa cada uno, desde un guacamole en diez minutos hasta una carbonara brillante. Gratis y sin registrarte.", cta: "Empezar" },
   partOf: "Aprender a cocinar: {chapter}",
   guide: {
     wrong: "Cuando algo sale mal",
@@ -131,17 +131,17 @@ export const es: PathText = {
     },
   },
   lessons: {
-    menemen: { name: "Menemen", train: "Retirar la sartén del fuego antes de que los huevos parezcan hechos.", ask: { question: "¿Cuándo retiras los huevos del fuego?", answers: ["Cuando aún están un poco sueltos", "Cuando están completamente secos", "Cuando empiezan a dorarse"], why: "Los huevos siguen cuajando en la sartén caliente. Si parecen hechos en la sartén, estarán secos en el plato." } },
-    omelette: { name: "Tortilla masala", train: "Saber cuándo está dorada por debajo viendo solo la parte de arriba.", ask: { question: "¿Cómo sabes que la sartén está lista?", answers: ["La grasa brilla pero no humea", "La grasa humea", "La grasa acaba de fundirse"], why: "La grasa brillante dora en uno o dos minutos. Si humea, la base se quema antes de que cuaje la parte de arriba." } },
-    tamagoyaki: { name: "Tamagoyaki", train: "Fuego suave y constante, y capas finas que se enrollan juntas.", ask: { question: "¿Cuándo enrollas una capa?", answers: ["Cuando está casi cuajada pero aún brilla", "Cuando está completamente seca", "Nada más echar el huevo"], why: "La superficie brillante hace de pegamento. Si está seca, la capa siguiente no se adhiere." } },
-    cilbir: { name: "Çılbır", train: "Mantener el agua justo por debajo del hervor para escalfar un huevo.", signs: ["La clara está recogida alrededor de la yema", "La clara está cuajada del todo", "La yema corre al cortarla"] },
+    guacamole: { name: "Guacamole", train: "Tomar confianza con el cuchillo: un poco de cebolla, chile y tomate, y nada que se pueda quemar.", ask: { question: "¿Cuándo añades el zumo de lima?", answers: ["En cuanto el aguacate está en el bol", "Justo antes de servir", "Da igual"], why: "El aguacate cortado se oscurece con el aire. El ácido de la lima lo frena." } },
     pico: { name: "Pico de gallo", train: "Quitar las semillas y cortar el tomate en dados sin aplastarlo.", ask: { question: "¿Por qué se quitan aquí las semillas del tomate?", answers: ["Si no, la salsa queda aguada", "Las semillas amargan", "Las semillas son duras"], why: "Casi todo el líquido está alrededor de las semillas. La pulpa mantiene la forma." } },
     shirazi: { name: "Ensalada shirazi", train: "El mismo tamaño para cada trozo: cinco milímetros.", ask: { question: "¿Qué hace la mano que sujeta la verdura?", answers: ["Dobla las puntas de los dedos como una garra", "Mantiene los dedos rectos", "Sujeta solo por el borde"], why: "Con los dedos doblados, la hoja se desliza contra los nudillos y no llega a las yemas." } },
-    tabbouleh: { name: "Tabulé", train: "Picar muy finas muchas hierbas sin machacarlas.", ask: { question: "¿Qué es lo más importante antes de picar las hierbas?", answers: ["Que estén completamente secas", "Que estén a temperatura ambiente", "Que tengan sal"], why: "Las hierbas mojadas se pegan y se hacen puré. Secas, y con un cuchillo afilado, quedan trozos pequeños y limpios." } },
-    rolls: { name: "Rollitos frescos", train: "Bastones finos que se enrollan sin romper el papel.", signs: ["El rollito aguanta cuando lo levantas", "Los bastones son igual de finos", "Las gambas se ven a través del papel"] },
+    tabbouleh: { name: "Tabulé", train: "Picar muy finas muchas hierbas sin machacarlas.", signs: ["Las hierbas son trozos pequeños y secos, no un puré", "Hay más verde que grano", "No queda líquido en el fondo del bol"] },
+    omelette: { name: "Tortilla masala", train: "Saber cuándo está dorada por debajo viendo solo la parte de arriba.", ask: { question: "¿Cómo sabes que la sartén está lista?", answers: ["La grasa brilla pero no humea", "La grasa humea", "La grasa acaba de fundirse"], why: "La grasa brillante dora en uno o dos minutos. Si humea, la base se quema antes de que cuaje la parte de arriba." } },
+    menemen: { name: "Menemen", train: "Retirar la sartén del fuego antes de que los huevos parezcan hechos.", ask: { question: "¿Cuándo retiras los huevos del fuego?", answers: ["Cuando aún están un poco sueltos", "Cuando están completamente secos", "Cuando empiezan a dorarse"], why: "Los huevos siguen cuajando en la sartén caliente. Si parecen hechos en la sartén, estarán secos en el plato." } },
+    migas: { name: "Migas con huevos fritos", train: "Freír un huevo mientras otra sartén también te necesita.", ask: { question: "¿Cuándo echas los huevos a su sartén?", answers: ["Cuando las migas están casi crujientes", "Antes de empezar con las migas", "A la vez que las migas"], why: "Las migas tardan unos diez minutos y los huevos, tres. Un huevo frito no mejora si espera." } },
+    cilbir: { name: "Çılbır", train: "Mantener el agua justo por debajo del hervor para escalfar un huevo.", signs: ["La clara está recogida alrededor de la yema", "La clara está cuajada del todo", "La yema corre al cortarla"] },
+    tonno: { name: "Espaguetis al tonno", train: "Cocer pasta al dente mientras una salsa sencilla se hace al lado.", ask: { question: "¿Cuándo empiezas a probar la pasta?", answers: ["Dos minutos antes de lo que dice el paquete", "Cuando se cumple el tiempo del paquete", "Cuando flota"], why: "Siempre puedes cocerla un poco más, pero nunca menos. El tiempo del paquete es solo orientativo." } },
     aglio: { name: "Aglio e olio", train: "Convertir aceite y agua de la pasta en una salsa.", ask: { question: "¿Por qué se guarda agua de la pasta?", answers: ["El almidón liga la salsa", "Da más sal al plato", "Mantiene caliente la pasta"], why: "El almidón de la pasta ayuda a unir aceite y agua, y la salsa se adhiere a los espaguetis." } },
     limone: { name: "Pasta al limone", train: "Mantequilla, queso y limón en una sola salsa lisa.", ask: { question: "¿Cuándo se añade el queso?", answers: ["Con la sartén fuera del fuego", "Cuando la salsa hierve", "Antes del agua de la pasta"], why: "El queso se apelmaza si se calienta demasiado. Espera medio minuto y añádelo poco a poco." } },
-    cacio: { name: "Cacio e pepe", train: "Lo mismo otra vez, ahora sin la ayuda de la mantequilla.", ask: { question: "La salsa tiene grumos. ¿Qué haces?", answers: ["Añado un poco de agua y sigo moviendo", "Subo el fuego", "Echo nata"], why: "Más agua y más movimiento pueden volver a ligar la salsa. Más calor empeora los grumos." } },
     carbonara: { name: "Carbonara", train: "Huevos, queso y calor a la vez: todo lo que has aprendido hasta ahora.", signs: ["La salsa brilla", "No hay trozos de huevo revuelto", "Se adhiere a la pasta y no se queda en el plato"] },
   },
   ui: {

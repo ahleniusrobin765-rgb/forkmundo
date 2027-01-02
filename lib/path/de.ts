@@ -3,10 +3,10 @@ import type { PathText } from "./types";
 export const de: PathText = {
   name: "Kochen lernen",
   title: "Kochen lernen, ein Gericht nach dem anderen",
-  intro: "Drei Kapitel, zwölf Gerichte. Jedes bringt dir genau eine Sache bei, stellt dir eine Frage und endet am Herd. Fang an, wo du willst, oder koch gleich das letzte Gericht, wenn du ein Kapitel schon kannst.",
+  intro: "Drei Kapitel, zwölf Gerichte. Jedes bringt dir genau eine Sache bei, stellt dir eine Frage und endet mit etwas zu essen. Für das erste Kapitel brauchst du nicht einmal einen Herd. Fang an, wo du willst, oder koch gleich das letzte Gericht, wenn du ein Kapitel schon kannst.",
   seo: {
     title: "Kochen lernen für Anfänger, Schritt für Schritt",
-    description: "Kostenlos kochen lernen mit zwölf echten Gerichten in drei Kapiteln: Eier und Hitze, das Messer und Pastasoßen. Eine Technik nach der anderen, ohne Konto.",
+    description: "Kostenlos kochen lernen mit zwölf echten Gerichten in drei Kapiteln: das Messer, Eier und Hitze und Pastasoßen. Eine Technik nach der anderen, ohne Konto.",
   },
   words: "Anfänger Kurs Kochschule Grundlagen Technik Lektionen",
   how: {
@@ -18,7 +18,7 @@ export const de: PathText = {
     ],
   },
   guides: "Die drei Techniken, einfach erklärt",
-  home: { title: "Kochen lernen, ein Gericht nach dem anderen", text: "Zwölf Gerichte, die dir je eine Sache beibringen, von zarten Eiern bis zur glänzenden Carbonara. Kostenlos und ohne Konto.", cta: "Los geht’s" },
+  home: { title: "Kochen lernen, ein Gericht nach dem anderen", text: "Zwölf Gerichte, die dir je eine Sache beibringen, von der Guacamole in zehn Minuten bis zur glänzenden Carbonara. Kostenlos und ohne Konto.", cta: "Los geht’s" },
   partOf: "Kochen lernen: {chapter}",
   guide: {
     wrong: "Wenn es nicht klappt",
@@ -131,17 +131,17 @@ export const de: PathText = {
     },
   },
   lessons: {
-    menemen: { name: "Menemen", train: "Die Pfanne vom Herd nehmen, bevor die Eier fertig aussehen.", ask: { question: "Wann nimmst du die Eier vom Herd?", answers: ["Wenn sie noch etwas weich sind", "Wenn sie ganz trocken sind", "Wenn sie braun werden"], why: "Eier stocken in der heißen Pfanne weiter. Sehen sie in der Pfanne fertig aus, sind sie auf dem Teller trocken." } },
-    omelette: { name: "Masala-Omelett", train: "Merken, wann die Unterseite goldbraun ist, obwohl du nur die Oberseite siehst.", ask: { question: "Woran erkennst du, dass die Pfanne heiß genug ist?", answers: ["Das Fett schimmert, raucht aber nicht", "Das Fett raucht", "Das Fett ist gerade geschmolzen"], why: "Schimmerndes Fett bräunt in ein bis zwei Minuten. Raucht es, verbrennt die Unterseite, bevor die Oberseite gestockt ist." } },
-    tamagoyaki: { name: "Tamagoyaki", train: "Gleichmäßige, niedrige Hitze und dünne Schichten, die du aufrollst.", ask: { question: "Wann rollst du eine Schicht auf?", answers: ["Wenn sie fast gestockt ist, aber noch glänzt", "Wenn sie ganz trocken ist", "Sobald das Ei in der Pfanne ist"], why: "Die glänzende Oberfläche wirkt wie Kleber. Ist sie trocken, haftet die nächste Schicht nicht." } },
-    cilbir: { name: "Çılbır", train: "Das Wasser knapp unter dem Siedepunkt halten, um ein Ei zu pochieren.", signs: ["Das Eiweiß liegt eng um das Eigelb", "Das Eiweiß ist ganz gestockt", "Das Eigelb läuft beim Anschneiden"] },
+    guacamole: { name: "Guacamole", train: "Das Messer kennenlernen: etwas Zwiebel, Chili und Tomate, und nichts, was anbrennen kann.", ask: { question: "Wann gibst du den Limettensaft dazu?", answers: ["Sobald die Avocado in der Schüssel ist", "Kurz vor dem Servieren", "Das ist egal"], why: "Aufgeschnittene Avocado wird an der Luft braun. Die Säure der Limette bremst das." } },
     pico: { name: "Pico de Gallo", train: "Tomaten entkernen und würfeln, ohne sie zu zerdrücken.", ask: { question: "Warum kommen die Tomatenkerne hier raus?", answers: ["Sonst wird die Salsa wässrig", "Die Kerne sind bitter", "Die Kerne sind hart"], why: "Die meiste Flüssigkeit sitzt um die Kerne. Das Fruchtfleisch behält seine Form." } },
     shirazi: { name: "Shirazi-Salat", train: "Jedes Stück gleich groß: fünf Millimeter.", ask: { question: "Was macht die Hand, die das Gemüse hält?", answers: ["Sie zieht die Fingerspitzen ein wie eine Kralle", "Sie hält die Finger gerade", "Sie hält nur den Rand fest"], why: "Mit eingezogenen Fingern gleitet die Klinge an den Knöcheln entlang und erreicht die Fingerspitzen nie." } },
-    tabbouleh: { name: "Tabouleh", train: "Viele Kräuter fein hacken, ohne sie zu zerdrücken.", ask: { question: "Was ist vor dem Hacken der Kräuter am wichtigsten?", answers: ["Dass sie ganz trocken sind", "Dass sie Zimmertemperatur haben", "Dass sie gesalzen sind"], why: "Nasse Kräuter kleben zusammen und werden zu Brei. Trockene Kräuter und ein scharfes Messer ergeben kleine, saubere Stücke." } },
-    rolls: { name: "Sommerrollen", train: "Dünne Stifte, die sich rollen lassen, ohne dass das Papier reißt.", signs: ["Die Rolle hält, wenn du sie hochhebst", "Die Stifte sind gleich dünn", "Die Garnelen schimmern durch das Papier"] },
+    tabbouleh: { name: "Tabouleh", train: "Viele Kräuter fein hacken, ohne sie zu zerdrücken.", signs: ["Die Kräuter sind kleine, trockene Stücke, kein Brei", "Der Salat ist mehr Grün als Getreide", "Unten in der Schüssel steht keine Flüssigkeit"] },
+    omelette: { name: "Masala-Omelett", train: "Merken, wann die Unterseite goldbraun ist, obwohl du nur die Oberseite siehst.", ask: { question: "Woran erkennst du, dass die Pfanne heiß genug ist?", answers: ["Das Fett schimmert, raucht aber nicht", "Das Fett raucht", "Das Fett ist gerade geschmolzen"], why: "Schimmerndes Fett bräunt in ein bis zwei Minuten. Raucht es, verbrennt die Unterseite, bevor die Oberseite gestockt ist." } },
+    menemen: { name: "Menemen", train: "Die Pfanne vom Herd nehmen, bevor die Eier fertig aussehen.", ask: { question: "Wann nimmst du die Eier vom Herd?", answers: ["Wenn sie noch etwas weich sind", "Wenn sie ganz trocken sind", "Wenn sie braun werden"], why: "Eier stocken in der heißen Pfanne weiter. Sehen sie in der Pfanne fertig aus, sind sie auf dem Teller trocken." } },
+    migas: { name: "Migas mit Spiegelei", train: "Ein Spiegelei braten, während dich auch eine zweite Pfanne braucht.", ask: { question: "Wann kommen die Eier in ihre Pfanne?", answers: ["Wenn die Brösel fast knusprig sind", "Bevor du mit den Bröseln anfängst", "Gleichzeitig mit den Bröseln"], why: "Die Brösel brauchen etwa zehn Minuten, die Eier drei. Ein Spiegelei wird vom Warten nicht besser." } },
+    cilbir: { name: "Çılbır", train: "Das Wasser knapp unter dem Siedepunkt halten, um ein Ei zu pochieren.", signs: ["Das Eiweiß liegt eng um das Eigelb", "Das Eiweiß ist ganz gestockt", "Das Eigelb läuft beim Anschneiden"] },
+    tonno: { name: "Spaghetti al Tonno", train: "Nudeln al dente kochen, während daneben eine einfache Soße köchelt.", ask: { question: "Wann probierst du die Nudeln zum ersten Mal?", answers: ["Zwei Minuten vor der Zeit auf der Packung", "Wenn die Zeit auf der Packung um ist", "Wenn sie oben schwimmen"], why: "Länger kochen geht immer, kürzer nie. Die Zeit auf der Packung ist nur ein Richtwert." } },
     aglio: { name: "Aglio e olio", train: "Aus Öl und Nudelwasser eine Soße machen.", ask: { question: "Warum hebst du Nudelwasser auf?", answers: ["Die Stärke bindet die Soße", "Es macht das Gericht salziger", "Es hält die Nudeln warm"], why: "Die Stärke der Nudeln hilft Öl und Wasser, sich zu verbinden, und die Soße haftet an den Spaghetti." } },
     limone: { name: "Pasta al Limone", train: "Butter, Käse und Zitrone in einer glatten Soße.", ask: { question: "Wann kommt der Käse dazu?", answers: ["Wenn die Pfanne vom Herd ist", "Wenn die Soße kocht", "Vor dem Nudelwasser"], why: "Käse klumpt, wenn er zu heiß wird. Warte eine halbe Minute und gib ihn nach und nach dazu." } },
-    cacio: { name: "Cacio e pepe", train: "Dasselbe noch einmal, jetzt ohne die Hilfe der Butter.", ask: { question: "Die Soße sieht klumpig aus. Was tust du?", answers: ["Etwas Nudelwasser dazugeben und weiter schwenken", "Die Hitze erhöhen", "Sahne dazugießen"], why: "Mehr Wasser und Bewegung können die Soße wieder verbinden. Mehr Hitze macht die Klumpen schlimmer." } },
     carbonara: { name: "Carbonara", train: "Eier, Käse und Hitze auf einmal: alles, was du bisher gelernt hast.", signs: ["Die Soße glänzt", "Es ist kein Rührei darin", "Sie haftet an den Nudeln und steht nicht auf dem Teller"] },
   },
   ui: {
