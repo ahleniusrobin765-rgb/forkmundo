@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SearchIcon } from "@/components/SearchIcon";
 import { asName, isIn, keyOf, type Find, type Ticked } from "@/lib/fridge";
 import { fridgeDict } from "@/lib/i18n-fridge";
@@ -47,6 +47,8 @@ export function FoodSearch({
   const [text, setText] = useState("");
   const [at, setAt] = useState(0);
   const [open, setOpen] = useState(false);
+  /** Enter was pressed before the words of the language were here. */
+  const [early, setEarly] = useState(false);
 
   /** The food list first, then everything else the recipes use, then the rest of the register. */
   const all = useMemo(() => {
@@ -90,6 +92,8 @@ export function FoodSearch({
 
   const whole = said.length > 1;
   const count = found.length + (whole ? 1 : 0);
+  // Before the words are here, nobody knows what we do not know.
+  const shown = open && Boolean(query) && (count > 0 || Boolean(reader));
 
   const clear = () => {
     setText("");
@@ -110,6 +114,11 @@ export function FoodSearch({
       if (c) choose(c);
     }
   };
+  useEffect(() => {
+    if (!early || !reader) return;
+    setEarly(false);
+    pick(0);
+  });
 
   const option = (i: number) => ({
     id: `${id}-${i}`,
@@ -135,14 +144,15 @@ export function FoodSearch({
         spellCheck={false}
         enterKeyHint="done"
         role="combobox"
-        aria-expanded={open && Boolean(query)}
+        aria-expanded={shown}
         aria-controls={`${id}-list`}
-        aria-activedescendant={open && at < count ? `${id}-${at}` : undefined}
+        aria-activedescendant={shown && at < count ? `${id}-${at}` : undefined}
         aria-autocomplete="list"
         onChange={(e) => {
           setText(e.target.value);
           setAt(0);
           setOpen(true);
+          setEarly(false);
         }}
         onFocus={() => {
           onStart();
@@ -155,11 +165,12 @@ export function FoodSearch({
             setAt((i) => Math.max(0, Math.min(count - 1, i + (e.key === "ArrowDown" ? 1 : -1))));
           } else if (e.key === "Enter") {
             e.preventDefault();
-            pick(at);
+            if (count) pick(at);
+            else setEarly(!reader);
           } else if (e.key === "Escape") setOpen(false);
         }}
       />
-      {open && query ? (
+      {shown ? (
         <ul className="food-found" id={`${id}-list`} role="listbox" aria-label={t.search}>
           {whole ? (
             <li className="whole" {...option(0)}>

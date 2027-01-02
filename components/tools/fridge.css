@@ -361,14 +361,15 @@
     transform 0.35s cubic-bezier(0.3, 1.9, 0.5, 1);
 }
 
+/* Names may come closer to each other than the padding, so that fewer of them have to be divided. */
 .food span {
   display: block;
+  width: calc(100% + 4px);
   margin-top: 13px;
   font-size: 0.76rem;
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
-  max-width: 100%;
   overflow-wrap: break-word;
   hyphens: auto;
 }
