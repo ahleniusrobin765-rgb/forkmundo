@@ -27,10 +27,8 @@
   grid-template-columns: minmax(0, 1fr) 444px;
   grid-template-areas:
     "head fridge"
-    "map fridge"
-    "cupboard fridge"
-    "tools fridge";
-  grid-template-rows: auto auto auto 1fr;
+    "side fridge";
+  grid-template-rows: auto 1fr;
   column-gap: 56px;
   padding-top: 44px;
 }
@@ -51,6 +49,12 @@
   font-size: 1.12rem;
   line-height: 1.5;
   max-width: 34em;
+}
+
+/* The map, the cupboard and the note. On smaller screens the fridge stands between them. */
+.kitchen-side {
+  grid-area: side;
+  align-self: start;
 }
 
 /* ---------- Map ---------- */
@@ -267,6 +271,74 @@
 
 .shelf-row::-webkit-scrollbar {
   display: none;
+}
+
+.swipe {
+  position: relative;
+}
+
+/* In line with the name of the shelf. Fingers swipe. */
+.swipe-arrows {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .swipe-arrows {
+    display: flex;
+    gap: 5px;
+    position: absolute;
+    right: 18px;
+    bottom: 100%;
+    margin-bottom: -7px;
+  }
+
+  .swipe-arrows button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 2px 6px rgb(40 80 82 / 28%);
+    cursor: pointer;
+  }
+
+  .swipe-arrows button:hover:enabled {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .swipe-arrows button:disabled {
+    opacity: 0.4;
+    box-shadow: none;
+    cursor: default;
+  }
+
+  .cupboard .swipe-arrows {
+    right: 0;
+  }
+
+  .cupboard .swipe-arrows button {
+    background: var(--cream);
+    box-shadow: 0 2px 6px rgb(60 8 2 / 35%);
+  }
+
+  /* An arrow stops with a whole food at the edge. */
+  .shelf-row {
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 14px;
+  }
+
+  .cupboard .shelf-row {
+    scroll-padding: 0;
+  }
+
+  .shelf-row li {
+    scroll-snap-align: start;
+  }
 }
 
 .food {
@@ -710,6 +782,36 @@
   text-decoration-color: currentColor;
 }
 
+/* ---------- Computers ---------- */
+@media (min-width: 1061px) {
+  /* Two lines: "dishes from" and "31 countries". */
+  .kitchen-count {
+    max-width: 6.7em;
+    text-wrap: balance;
+  }
+
+  /* As wide as it takes for whole foods only. */
+  .shelf-row {
+    --cell: 75px;
+  }
+
+  .shelf-veg .shelf-row {
+    --cell: 74px;
+  }
+
+  .cupboard .shelf-row {
+    --cell: 77px;
+  }
+}
+
+/* The map and the cupboard stay in view while the fridge is filled. */
+@media (min-width: 1061px) and (min-height: 640px) {
+  .kitchen-side {
+    position: sticky;
+    top: 64px;
+  }
+}
+
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1060px) {
   .kitchen-grid {
@@ -719,6 +821,10 @@
     padding-top: 28px;
     padding-left: 0;
     padding-right: 0;
+  }
+
+  .kitchen-side {
+    display: contents;
   }
 
   .kitchen-head,

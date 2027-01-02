@@ -342,11 +342,7 @@
 @media (pointer: fine) {
   .door-photos {
     scrollbar-width: thin;
-  }
-
-  .door-photos::-webkit-scrollbar {
-    display: block;
-    height: 8px;
+    scrollbar-color: #cdb88c transparent;
   }
 }
 

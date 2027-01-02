@@ -13,6 +13,15 @@ import type { Shot } from "./usePhotos";
 /** A food on the photo. */
 export type Pointed = Find & { x: number; y: number; on: boolean };
 
+/** How wide a name gets, in pixels: the stickers are placed before they are drawn. */
+let pen: CanvasRenderingContext2D | null = null;
+function widthOf(name: string, font: string): number {
+  pen ??= document.createElement("canvas").getContext("2d");
+  if (!pen) return name.length * 8;
+  pen.font = font;
+  return pen.measureText(name).width;
+}
+
 /** What is worth another try with the same photo. */
 const PASSING: PhotoError[] = ["failed", "busy", "network"];
 
@@ -35,10 +44,13 @@ export function FridgePhoto({
   onRemove: () => void;
 }) {
   const print = useRef<HTMLDivElement>(null);
-  const [{ width, height }, setSize] = useState({ width: 0, height: 0 });
+  const [{ width, height, font }, setSize] = useState({ width: 0, height: 0, font: "" });
   useLayoutEffect(() => {
     const el = print.current!;
-    const measure = () => setSize({ width: el.clientWidth, height: el.clientHeight });
+    // The font of .photo-sticker.
+    const size = parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.8;
+    const font = `700 ${size}px ${getComputedStyle(el).fontFamily}`;
+    const measure = () => setSize({ width: el.clientWidth, height: el.clientHeight, font });
     measure();
     const watch = new ResizeObserver(measure);
     watch.observe(el);
@@ -53,7 +65,7 @@ export function FridgePhoto({
     food: f,
     x: f.x * width,
     y: f.y * height,
-    width: f.food >= 0 ? round : Math.min(width * 0.6, f.name.length * 7 + 22),
+    width: f.food >= 0 ? round : Math.min(width * 0.6, Math.ceil(widthOf(f.name, font)) + 24),
     height: f.food >= 0 ? round : 28,
   }));
   const places = placeLabels(stickers, width, height);

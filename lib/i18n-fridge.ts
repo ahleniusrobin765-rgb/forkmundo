@@ -38,7 +38,7 @@ const dicts: Record<Locale, FridgeDict> = {
       description:
         "Tick, say or photograph what is in your fridge and see dinners from around the world you can make with it, starting with those that need no shopping.",
     },
-    shelves: { meat: "Meat and fish", dairy: "Dairy and eggs", veg: "Vegetables", fresh: "Citrus and herbs", cupboard: "In the cupboard" },
+    shelves: { meat: "Meat and fish", dairy: "Dairy and eggs", veg: "Vegetables", fresh: "Fruit and herbs", cupboard: "In the cupboard" },
     search: "Something else at home?",
     noFood: (q) => `We do not know “${q}” yet`,
     countedOn: "Already counted in",
@@ -77,7 +77,7 @@ const dicts: Record<Locale, FridgeDict> = {
       description:
         "Marca, di o fotografía lo que hay en tu nevera y descubre cenas de todo el mundo para hoy, empezando por las que no necesitan ninguna compra.",
     },
-    shelves: { meat: "Carne y pescado", dairy: "Lácteos y huevos", veg: "Verduras", fresh: "Cítricos y hierbas", cupboard: "En la despensa" },
+    shelves: { meat: "Carne y pescado", dairy: "Lácteos y huevos", veg: "Verduras", fresh: "Fruta y hierbas", cupboard: "En la despensa" },
     search: "¿Tienes algo más en casa?",
     noFood: (q) => `Aún no conocemos «${q}»`,
     countedOn: "Ya contamos con ello",
@@ -116,7 +116,7 @@ const dicts: Record<Locale, FridgeDict> = {
       description:
         "Cochez, dites ou photographiez ce que vous avez au frigo et découvrez des dîners du monde entier, d’abord ceux qui ne demandent aucune course.",
     },
-    shelves: { meat: "Viande et poisson", dairy: "Crèmerie et œufs", veg: "Légumes", fresh: "Agrumes et herbes", cupboard: "Dans le placard" },
+    shelves: { meat: "Viande et poisson", dairy: "Crèmerie et œufs", veg: "Légumes", fresh: "Fruits et herbes", cupboard: "Dans le placard" },
     search: "Autre chose à la maison ?",
     noFood: (q) => `Nous ne connaissons pas encore « ${q} »`,
     countedOn: "Déjà compté",
@@ -155,7 +155,7 @@ const dicts: Record<Locale, FridgeDict> = {
       description:
         "Hak an, sag oder fotografier, was im Kühlschrank liegt, und entdecke Gerichte aus aller Welt. Zuerst die, für die du nichts einkaufen musst.",
     },
-    shelves: { meat: "Fleisch und Fisch", dairy: "Milch und Eier", veg: "Gemüse", fresh: "Zitrus und Kräuter", cupboard: "Im Vorrat" },
+    shelves: { meat: "Fleisch und Fisch", dairy: "Milch und Eier", veg: "Gemüse", fresh: "Obst und Kräuter", cupboard: "Im Vorrat" },
     search: "Hast du noch etwas da?",
     noFood: (q) => `„${q}“ kennen wir noch nicht`,
     countedOn: "Schon eingerechnet",
