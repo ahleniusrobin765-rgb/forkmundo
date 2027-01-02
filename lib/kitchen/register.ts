@@ -8,6 +8,7 @@
  * add a row to ITEMS and a rule to RULES.
  */
 import { locales, type Locale } from "../i18n";
+import { foodOfItem } from "./foods";
 
 /** staple: most kitchens have it, so it is never counted as something to buy. skip: optional, water and the like. */
 export type ItemKind = "staple" | "fresh" | "pantry" | "skip";
@@ -428,6 +429,9 @@ export const items: Map<string, Item> = new Map(
       return [id, { id, kind: KINDS[flags[0]], main: flags.includes("m"), single: flags.includes("1"), name }];
     }),
 );
+
+/** What people can have at home that has no drawing on the shelves (lib/kitchen/foods.ts). "Game" can be anything. */
+export const undrawn: Item[] = [...items.values()].filter((i) => (i.kind === "fresh" || i.kind === "pantry") && !foodOfItem.has(i.id) && i.id !== "game");
 
 /* ---------- Rules ---------- */
 

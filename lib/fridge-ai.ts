@@ -1,8 +1,8 @@
 /** Looks at a photo of a fridge (server only): which foods are in it, and where. */
 import { AI_MODEL, AiError, anthropic } from "./ai";
 import type { Spotted } from "./fridge-photo";
-import { foodOfItem, foods } from "./kitchen/foods";
-import { items } from "./kitchen/register";
+import { foods } from "./kitchen/foods";
+import { items, undrawn } from "./kitchen/register";
 
 /** The foods on the shelves, each with everything it stands for. */
 const shelf = foods.map((f) => {
@@ -11,7 +11,7 @@ const shelf = foods.map((f) => {
 });
 
 /** The rest of the register, without what every kitchen has. Their ids say what they are. */
-const others = [...items.values()].filter((i) => (i.kind === "fresh" || i.kind === "pantry") && !foodOfItem.has(i.id) && i.id !== "game").map((i) => i.id);
+const others = undrawn.map((i) => i.id);
 
 const known = new Set([...foods.map((f) => f.id), ...others]);
 

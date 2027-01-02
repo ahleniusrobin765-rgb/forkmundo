@@ -48,7 +48,7 @@ export function FoodSearch({
   const [at, setAt] = useState(0);
   const [open, setOpen] = useState(false);
 
-  /** The food list first, then everything else the recipes use. */
+  /** The food list first, then everything else the recipes use, then the rest of the register. */
   const all = useMemo(() => {
     const list: (Choice & { words: string })[] = foods.map((f, i) => ({ food: i, id: "", name: f.name[locale], staple: false, words: plain(f.name[locale]) }));
     const seen = new Set(list.map((c) => c.words));
@@ -59,6 +59,7 @@ export function FoodSearch({
       const choice = { food: item.food, id: item.food >= 0 ? "" : item.id, name: asName(item.name), staple: item.staple, words };
       if (item.food >= 0 || item.staple || !list.some((c) => c.id === item.id)) list.push(choice);
     }
+    for (const { id, name } of kitchen?.unused ?? []) list.push({ food: -1, id, name: asName(name), staple: false, words: plain(name) });
     return list;
   }, [kitchen, locale]);
 

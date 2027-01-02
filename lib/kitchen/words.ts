@@ -3,7 +3,7 @@
  * milk. Used by the microphone on the fridge and by its search field, in the browser only; the words of a language are
  * loaded when they are needed.
  *
- * It knows the names on the shelves, every name the recipes use, and the rows in words/<language>.ts:
+ * It knows the names on the shelves, in the recipes and in the register, and the rows in words/<language>.ts:
  *
  *   tomato | cherry tomato, plum tomato      a food on the shelves, or a thing in the register
  *   +      | olive oil, salt                 every kitchen has it, so there is nothing to tick
@@ -15,7 +15,7 @@
  * something else ("tomato soup", "zumo de naranja").
  */
 import type { Locale } from "../i18n";
-import type { KitchenItem } from "./cook";
+import type { Kitchen } from "./cook";
 import { foodIndex, foods } from "./foods";
 
 export type WordList = {
@@ -231,16 +231,15 @@ class Phrases {
 /* ---------- Reading ---------- */
 
 /** A reader for one language, with the names the recipes use today. */
-export async function getReader(locale: Locale, items: KitchenItem[]): Promise<Reader> {
+export async function getReader(locale: Locale, { items, unused }: Pick<Kitchen, "items" | "unused">): Promise<Reader> {
   const { list } = await LISTS[locale]();
-  const extras = new Set(items.filter((i) => i.id && i.food < 0 && !i.staple).map((i) => i.id));
+  const undrawn = new Set([...items.filter((i) => i.id && i.food < 0 && !i.staple), ...unused].map((i) => i.id));
   const meaningOf = (id: string): Meaning | null => {
     if (id === "+") return COUNTED;
     if (id === "-") return OTHER;
     const food = foodIndex.get(id);
     if (food !== undefined) return { kind: "ticked", food, id: "" };
-    // Something no recipe uses would be ticked for nothing.
-    return extras.has(id) ? { kind: "ticked", food: -1, id } : OTHER;
+    return undrawn.has(id) ? { kind: "ticked", food: -1, id } : OTHER;
   };
 
   const book = new Book(locale);
@@ -254,6 +253,7 @@ export async function getReader(locale: Locale, items: KitchenItem[]): Promise<R
     if (!i.id) continue;
     book.add(i.name, i.food >= 0 ? { kind: "ticked", food: i.food, id: "" } : i.staple ? COUNTED : { kind: "ticked", food: -1, id: i.id });
   }
+  for (const i of unused) book.add(i.name, { kind: "ticked", food: -1, id: i.id });
   book.ready();
 
   const before = new Phrases(list.before, locale);

@@ -123,13 +123,13 @@ export function FridgeDoor({
 
   /* ---------- Photos ---------- */
   const names = useMemo(() => {
-    const shortest = new Map<string, string>();
+    const shortest = new Map(kitchen?.unused.map((i) => [i.id, i.name]));
     for (const i of kitchen?.items ?? []) {
       if (i.id && i.food < 0 && !i.staple && i.name.length < (shortest.get(i.id)?.length ?? Infinity)) shortest.set(i.id, i.name);
     }
     return shortest;
   }, [kitchen]);
-  /** Null for a thing that no recipe uses, or when the recipes are not here yet. */
+  /** Null for a thing without a drawing when the recipes are not here yet. */
   const findOf = useCallback(
     (id: string): Find | null => {
       const food = foodIndex.get(id);

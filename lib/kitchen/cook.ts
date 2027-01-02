@@ -33,6 +33,8 @@ export type KitchenData = {
   items: ItemRow[];
   places: PlaceRow[];
   dishes: DishRow[];
+  /** What no dish needs today, but people can have at home all the same: [id, name]. */
+  unused?: [string, string][];
 };
 
 /* ---------- Read ---------- */
@@ -53,7 +55,7 @@ export type Dish = {
   glutenFree: boolean;
   needs: KitchenNeed[];
 };
-export type Kitchen = { dishes: Dish[]; items: KitchenItem[] };
+export type Kitchen = { dishes: Dish[]; items: KitchenItem[]; unused: { id: string; name: string }[] };
 
 const readAmounts = (s: string) =>
   s
@@ -91,7 +93,7 @@ export function readKitchen(data: KitchenData): Kitchen {
     glutenFree: (diets & GLUTEN_FREE) > 0,
     needs: needs.map(([item, amounts, or]) => ({ item: items[item], amounts: readAmounts(amounts), or: (or ?? []).map((i) => items[i]) })),
   }));
-  return { dishes, items };
+  return { dishes, items, unused: (data.unused ?? []).map(([id, name]) => ({ id, name })) };
 }
 
 /** Only these dishes, in this order, with nothing in it that they do not use. */
