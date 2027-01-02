@@ -7,8 +7,9 @@
  */
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { Locale } from "@/lib/i18n";
+import { sectionPath, type Locale } from "@/lib/i18n";
 import { shopDict, type ShopDict } from "@/lib/i18n-shop";
+import { storesDict } from "@/lib/i18n-stores";
 import {
   aisles,
   changeLine,
@@ -181,6 +182,7 @@ export function ShoppingList({ locale, aiEnabled, plan }: { locale: Locale; aiEn
             <ListActions t={t} locale={locale} lines={lines} aisleOf={aisleOf} system={system} onClear={withUndo} />
           </>
         )}
+        <StoresLink locale={locale} />
       </div>
 
       {shop.recipes.length ? (
@@ -215,6 +217,21 @@ export function ShoppingList({ locale, aiEnabled, plan }: { locale: Locale; aiEn
         </aside>
       ) : null}
     </div>
+  );
+}
+
+function StoresLink({ locale }: { locale: Locale }) {
+  const t = storesDict(locale);
+  return (
+    <aside className="shop-stores no-print">
+      <p>
+        <strong>{t.title}</strong>
+        {t.cardText}
+      </p>
+      <Link href={sectionPath(locale, "stores")} className="btn small" prefetch={false}>
+        {t.cardButton}
+      </Link>
+    </aside>
   );
 }
 

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ExplorePage } from "@/components/Explore";
 import { JsonLd } from "@/components/JsonLd";
+import { NearbyStores } from "@/components/NearbyStores";
 import { PostCard } from "@/components/PostCard";
 import { RecipeBrowser } from "@/components/RecipeBrowser";
 import { SavedList } from "@/components/SavedList";
@@ -30,6 +31,7 @@ import { categoryHref, exploreDict } from "@/lib/i18n-explore";
 import { eveningsDict } from "@/lib/i18n-evenings";
 import { fridgeDict } from "@/lib/i18n-fridge";
 import { matchDict } from "@/lib/i18n-match";
+import { storesDict } from "@/lib/i18n-stores";
 import { weekDict } from "@/lib/i18n-week";
 import { fitTitle, sectionSeo } from "@/lib/seo";
 import { blogAlternates, getPosts, postHref, postSummary } from "@/lib/posts";
@@ -65,6 +67,8 @@ function texts(locale: Locale, key: SectionKey) {
       return { title: t.saved.title, description: t.saved.intro };
     case "shopping":
       return { title: t.shopping.title, description: t.shopping.intro };
+    case "stores":
+      return { title: storesDict(locale).title, description: storesDict(locale).intro };
     case "about":
       return { title: t.about.title, description: t.about.body[0] };
     case "privacy":
@@ -105,7 +109,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     ...titles,
     description,
     card: isTool(r.key) ? r.key : undefined,
-    indexable: r.key !== "saved" && r.key !== "shopping" && r.key !== "cooks" && r.key !== "search",
+    indexable: r.key !== "saved" && r.key !== "shopping" && r.key !== "stores" && r.key !== "cooks" && r.key !== "search",
   });
 }
 
@@ -258,6 +262,20 @@ export default async function SectionPage({ params }: { params: Params }) {
             <p>{description}</p>
           </header>
           <ShoppingList locale={locale} aiEnabled={Boolean(process.env.ANTHROPIC_API_KEY)} plan={{ href: sectionPath(locale, "week"), name: toolsDict(locale).tools.week.name }} />
+        </div>
+      </Shell>
+    );
+  }
+
+  if (key === "stores") {
+    return (
+      <Shell locale={locale} alternates={alternates} current="stores">
+        <div className="wrap">
+          <header className="page-head">
+            <h1>{title}</h1>
+            <p>{description}</p>
+          </header>
+          <NearbyStores locale={locale} />
         </div>
       </Shell>
     );
