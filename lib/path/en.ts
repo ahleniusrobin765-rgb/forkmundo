@@ -3,10 +3,10 @@ import type { PathText } from "./types";
 export const en: PathText = {
   name: "Learn to cook",
   title: "Learn to cook, one dish at a time",
-  intro: "Three chapters, twelve dishes. Each dish teaches you one thing, asks you one question and ends at the stove. Start anywhere, or cook the last dish in a chapter if you already know the rest.",
+  intro: "Three chapters, twelve dishes. Each dish teaches you one thing, asks you one question and ends with something to eat. The first chapter does not even need a stove. Start anywhere, or cook the last dish in a chapter if you already know the rest.",
   seo: {
     title: "Learn to cook: a free step-by-step path",
-    description: "Learn to cook for free with twelve real dishes in three chapters: eggs and heat, knife skills and pasta sauces. One skill at a time, no account needed.",
+    description: "Learn to cook for free with twelve real dishes in three chapters: knife skills, eggs and heat, and pasta sauces. One skill at a time, no account needed.",
   },
   words: "beginner lessons course school skills basics technique",
   how: {
@@ -18,7 +18,7 @@ export const en: PathText = {
     ],
   },
   guides: "The three techniques, explained",
-  home: { title: "Learn to cook, one dish at a time", text: "Twelve dishes that each teach you one thing, from soft eggs to a glossy carbonara. Free, and no account needed.", cta: "Start the path" },
+  home: { title: "Learn to cook, one dish at a time", text: "Twelve dishes that each teach you one thing, from a ten-minute guacamole to a glossy carbonara. Free, and no account needed.", cta: "Start the path" },
   partOf: "Learn to cook: {chapter}",
   guide: {
     wrong: "When it goes wrong",
@@ -131,17 +131,17 @@ export const en: PathText = {
     },
   },
   lessons: {
-    menemen: { name: "Menemen", train: "Taking the pan off the heat before the eggs look done.", ask: { question: "When do you take the eggs off the heat?", answers: ["While they are still a little loose", "When they are completely dry", "When they start to brown"], why: "Eggs go on setting in the hot pan. If they look done in the pan, they are dry on the plate." } },
-    omelette: { name: "Masala omelette", train: "Knowing when the underside is golden when all you can see is the top.", ask: { question: "How do you know the pan is hot enough?", answers: ["The fat shimmers but does not smoke", "The fat is smoking", "The fat has only just melted"], why: "Shimmering fat gives colour in a minute or two. If it smokes, the underside burns before the top has set." } },
-    tamagoyaki: { name: "Tamagoyaki", train: "Steady, low heat and thin layers that you roll together.", ask: { question: "When do you roll up a layer?", answers: ["When the top is nearly set but glossy", "When the top is completely dry", "As soon as the egg is in the pan"], why: "The glossy surface works like glue. If it is dry, the next layer does not stick." } },
-    cilbir: { name: "Çılbır", train: "Keeping water just below the boil to poach an egg.", signs: ["The white is gathered around the yolk", "The white is set all the way through", "The yolk runs when you cut into it"] },
+    guacamole: { name: "Guacamole", train: "Getting to know the knife: a little onion, chilli and tomato, and nothing that can burn.", ask: { question: "When do you add the lime juice?", answers: ["As soon as the avocado is in the bowl", "Just before you serve it", "It makes no difference"], why: "Cut avocado turns brown in the air. The acid in the lime slows that down." } },
     pico: { name: "Pico de gallo", train: "Seeding and dicing tomatoes without crushing them.", ask: { question: "Why do you scoop out the tomato seeds here?", answers: ["Otherwise the salsa turns watery", "The seeds are bitter", "The seeds are hard to chew"], why: "Most of the liquid is around the seeds. The flesh keeps its shape." } },
     shirazi: { name: "Shirazi salad", train: "The same size for every piece: five millimetres.", ask: { question: "What does the hand that holds the vegetable do?", answers: ["It curls the fingertips in like a claw", "It keeps the fingers straight", "It holds on to the very edge"], why: "With curled fingers, the blade slides against your knuckles and never meets your fingertips." } },
-    tabbouleh: { name: "Tabbouleh", train: "Chopping a lot of herbs finely without bruising them.", ask: { question: "What matters most before you chop the herbs?", answers: ["That they are completely dry", "That they are at room temperature", "That they are salted"], why: "Wet herbs stick together and turn to mush. Dry herbs and a sharp knife give small, clean pieces." } },
-    rolls: { name: "Summer rolls", train: "Thin sticks that roll up without tearing the paper.", signs: ["The roll holds together when you lift it", "The sticks are equally thin", "You can see the prawns through the paper"] },
+    tabbouleh: { name: "Tabbouleh", train: "Chopping a lot of herbs finely without bruising them.", signs: ["The herbs are small, dry pieces, not mush", "The salad is more green than grain", "There is no puddle at the bottom of the bowl"] },
+    omelette: { name: "Masala omelette", train: "Knowing when the underside is golden when all you can see is the top.", ask: { question: "How do you know the pan is hot enough?", answers: ["The fat shimmers but does not smoke", "The fat is smoking", "The fat has only just melted"], why: "Shimmering fat gives colour in a minute or two. If it smokes, the underside burns before the top has set." } },
+    menemen: { name: "Menemen", train: "Taking the pan off the heat before the eggs look done.", ask: { question: "When do you take the eggs off the heat?", answers: ["While they are still a little loose", "When they are completely dry", "When they start to brown"], why: "Eggs go on setting in the hot pan. If they look done in the pan, they are dry on the plate." } },
+    migas: { name: "Migas with fried eggs", train: "Frying an egg while another pan needs you too.", ask: { question: "When do the eggs go into their pan?", answers: ["When the crumbs are nearly crisp", "Before you start on the crumbs", "At the same time as the crumbs"], why: "The crumbs take about ten minutes and the eggs three. A fried egg does not get better by waiting." } },
+    cilbir: { name: "Çılbır", train: "Keeping water just below the boil to poach an egg.", signs: ["The white is gathered around the yolk", "The white is set all the way through", "The yolk runs when you cut into it"] },
+    tonno: { name: "Spaghetti al tonno", train: "Cooking pasta al dente while a simple sauce simmers next to it.", ask: { question: "When do you start tasting the pasta?", answers: ["Two minutes before the packet says", "When the time on the packet is up", "When it floats"], why: "You can always cook it a little longer, but never shorter. The time on the packet is only a guess about your pan." } },
     aglio: { name: "Aglio e olio", train: "Turning oil and pasta water into a sauce.", ask: { question: "Why do you save some of the pasta water?", answers: ["The starch holds the sauce together", "It makes the dish saltier", "It keeps the pasta warm"], why: "Starch from the pasta helps oil and water to mix, so the sauce clings to the spaghetti." } },
     limone: { name: "Pasta al limone", train: "Butter, cheese and lemon in one smooth sauce.", ask: { question: "When does the cheese go in?", answers: ["When the pan is off the heat", "When the sauce is boiling", "Before the pasta water"], why: "Cheese clumps when it gets too hot. Wait half a minute and add a little at a time." } },
-    cacio: { name: "Cacio e pepe", train: "The same thing again, now without butter to help.", ask: { question: "The sauce looks lumpy. What do you do?", answers: ["Add a little pasta water and keep tossing", "Turn up the heat", "Pour in cream"], why: "More water and movement can bring the sauce back together. More heat makes the lumps worse." } },
     carbonara: { name: "Carbonara", train: "Eggs, cheese and heat all at once: everything you have learned so far.", signs: ["The sauce is glossy", "There is no scrambled egg in it", "It clings to the pasta instead of pooling on the plate"] },
   },
   ui: {
