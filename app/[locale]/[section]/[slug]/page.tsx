@@ -32,6 +32,7 @@ import { originalVersion, presetsToHide } from "@/lib/adapt";
 import { getCooked } from "@/lib/cooked";
 import { scoreOf, type CookedEntry } from "@/lib/cooked-entry";
 import { Shell } from "@/components/Shell";
+import { GuidePage } from "@/components/path/GuidePage";
 import { EveningPage } from "@/components/tools/EveningPage";
 import { dishNames, eveningAlternates, eveningHref, eveningWith, getEvening, getEvenings } from "@/lib/evening-pages";
 import { getDict, isLocale, locales, sectionPath, sections, type Locale } from "@/lib/i18n";
@@ -51,6 +52,7 @@ import {
 import { absolute, authorLd, cardData, cookAlternates, organizationLd, pageMetadata, recipeAlternates } from "@/lib/routes";
 import { describeList, describeRecipe, fitTitle, recipeTitle } from "@/lib/seo";
 import { cookDict } from "@/lib/i18n-cook";
+import { chapters, guideAlternates, guideFor, pathLinks, pathText } from "@/lib/path";
 import { eveningsDict } from "@/lib/i18n-evenings";
 import { categoryHref, exploreDict } from "@/lib/i18n-explore";
 import { ingredientLine, renderStepTokens } from "@/lib/units";
@@ -66,6 +68,7 @@ export async function generateStaticParams() {
   const [recipes, posts, explore] = await Promise.all([getAllRecipes(), getAllPosts(), getExploreParams()]);
   const evenings = await Promise.all(locales.map(getEvenings));
   return locales.flatMap((locale, i) => [
+    ...chapters.map((c) => ({ locale, section: sections.learn[locale], slug: c.slug[locale] })),
     ...evenings[i].map(({ evening }) => ({ locale, section: sections.evenings[locale], slug: evening.slug[locale] })),
     ...explore.filter((e) => e.locale === locale).map(({ slug }) => ({ locale, section: sections.explore[locale], slug })),
     ...recipes
@@ -114,7 +117,19 @@ async function loadEvening(params: Params) {
   return served ? { locale, served } : null;
 }
 
+async function loadGuide(params: Params) {
+  const { locale, section, slug } = await params;
+  if (!isLocale(locale) || section !== sections.learn[locale]) return null;
+  const chapter = guideFor(locale, slug);
+  return chapter ? { locale, chapter } : null;
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const g = await loadGuide(params);
+  if (g) {
+    const { title, seo } = pathText(g.locale).chapters[g.chapter.id].guide;
+    return pageMetadata({ locale: g.locale, alternates: guideAlternates(g.chapter), title: fitTitle(seo.title), shareTitle: title, description: seo.description, type: "article", card: g.chapter.id });
+  }
   const n = await loadEvening(params);
   if (n) {
     const { evening } = n.served;
@@ -472,6 +487,8 @@ async function PostPage({ locale, post }: { locale: Locale; post: Post }) {
 }
 
 export default async function RecipePage({ params }: { params: Params }) {
+  const g = await loadGuide(params);
+  if (g) return <GuidePage {...g} />;
   const n = await loadEvening(params);
   if (n) return <EveningPage {...n} />;
   const e = await loadExplore(params);
@@ -495,6 +512,7 @@ export default async function RecipePage({ params }: { params: Params }) {
   ]);
   const score = cooked && scoreOf(cooked);
   if (evening) lists.push({ href: eveningHref(locale, evening), label: eveningsDict(locale).evenings[evening.id].title });
+  lists.unshift(...pathLinks(recipe, locale));
   const recipesPath = sectionPath(locale, "recipes");
   const versionKey = recipeVersionKey(recipe, locale);
   // The visitor AI tools need the Anthropic key on the server; without it they are hidden.

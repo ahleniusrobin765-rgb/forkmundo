@@ -62,6 +62,18 @@ The first three read every ingredient line with `lib/kitchen/register.ts`, which
 sorted by itself; an ingredient it has never seen keeps the recipe's own words until a rule is added there. The browser gets the
 result from `GET /api/kitchen/<locale>`. The drawings in `assets/` are made by `scripts/draw-*.mjs`, and link previews by `lib/share-cards.tsx`.
 
+## Learn to cook
+
+`/en/learn-to-cook` (`/es/aprender-a-cocinar`, `/fr/apprendre-a-cuisiner`, `/de/kochen-lernen`) is a path of chapters with dishes that each train one
+thing. A plate opens a short lesson: what the dish teaches, one question, the recipe, and how it turned out. The last dish of a chapter is its
+test, and cooking it finishes the chapter. Nothing is locked.
+
+- Chapters, dishes (by recipe id) and addresses are in `lib/path/index.ts`, the texts in `lib/path/<language>.ts`. A recipe that is gone is left out.
+- Each chapter has a guide with an address of its own, such as `/en/learn-to-cook/how-to-poach-an-egg`. It answers what people search for; the
+  lessons have no addresses. Recipes on the path, and pasta dishes, link to the guide that helps with them (`pathLinks`).
+- Progress is kept in the visitor's browser (`lib/path/progress.ts`, key `fm:path`). Never change a lesson's key.
+- Each cooked dish is counted without the visitor as the event `path_cooked` in Vercel Web Analytics.
+
 ## From real kitchens (every visitor)
 
 On a recipe page a visitor can show what they have cooked: a photo, stars, how long it really took (cook mode measures it) and a tip. It

@@ -1,0 +1,732 @@
+/* "Learn to cook": the road with plates, the lessons, the guides and the banner. */
+
+/* ---------- Status ---------- */
+.path-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 24px;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.path-status p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.path-status button {
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 400;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.path-asked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 4px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: #fbe9bd;
+}
+
+.path-asked strong {
+  flex: 1 1 200px;
+}
+
+/* ---------- The road ---------- */
+.path-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 14px;
+}
+
+.path-chapter {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--sand);
+}
+
+.path-chapter header {
+  padding: 20px 22px;
+  background: var(--tomato);
+  color: #fff6e3;
+}
+
+.path-chapter.is-done header {
+  background: var(--ink);
+}
+
+.path-chapter small {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.path-chapter h2 {
+  margin: 2px 0 4px;
+  font-size: 1.6rem;
+}
+
+.path-chapter header p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.path-walk {
+  position: relative;
+  align-self: center;
+  width: 280px;
+  margin: 0;
+  padding: 20px 0 0;
+  list-style: none;
+}
+
+/* The road: 280 wide and 148 per plate, as the plates below. */
+.path-walk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 592' fill='none'%3E%3Cg id='r' stroke='%23dccfb9' stroke-width='18'%3E%3Cpath d='M140 0V68C140 140 200 150 200 216S80 300 80 364S140 440 140 592'/%3E%3C/g%3E%3Cpath d='M140 0V68C140 140 200 150 200 216S80 300 80 364S140 440 140 592' stroke='%23fffdf8' stroke-width='2.5' stroke-dasharray='9 10'/%3E%3C/svg%3E") 0 0 / 280px 592px no-repeat;
+}
+
+.path-walk li {
+  position: relative;
+  height: 148px;
+}
+
+.path-walk li:nth-child(4) {
+  height: 176px;
+}
+
+.path-stop {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160px;
+  margin-left: -80px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.path-walk li:nth-child(2) .path-stop {
+  transform: translateX(60px);
+}
+
+.path-walk li:nth-child(3) .path-stop {
+  transform: translateX(-60px);
+}
+
+.path-plate {
+  position: relative;
+  display: block;
+  width: 92px;
+  height: 92px;
+  padding: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 5px 0 #d3c5ac;
+  transition: transform 0.2s ease;
+}
+
+.path-plate img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.path-stop.is-exam .path-plate {
+  width: 112px;
+  height: 112px;
+}
+
+.path-stop.is-cooked .path-plate {
+  background: var(--tomato);
+  box-shadow: 0 5px 0 #96170c;
+}
+
+.path-stop.is-gold .path-plate {
+  background: var(--saffron);
+  box-shadow: 0 5px 0 #b97f12;
+}
+
+.path-stop.is-next .path-plate {
+  box-shadow:
+    0 5px 0 #d3c5ac,
+    0 0 0 5px var(--tomato);
+}
+
+@media (hover: hover) {
+  .path-stop:hover .path-plate {
+    transform: translateY(-3px);
+  }
+}
+
+.path-check {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+}
+
+.path-name {
+  margin-top: 9px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--sand);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.path-stop em {
+  position: absolute;
+  top: 76px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff6e3;
+  font-size: 0.84rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.path-stop.is-exam em {
+  top: 96px;
+}
+
+.path-stop:has(em) .path-name {
+  margin-top: 15px;
+}
+
+.path-stop.is-next em {
+  background: var(--tomato);
+}
+
+.path-stop:focus-visible {
+  outline: 0;
+}
+
+.path-stop:focus-visible .path-plate {
+  outline: 3px solid var(--ink);
+  outline-offset: 5px;
+}
+
+.path-guide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: auto;
+  padding: 8px 16px;
+  border-top: 1px solid #dccfb9;
+  color: var(--brand);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.path-guide:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 980px) {
+  .path-chapters {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
+  }
+}
+
+/* ---------- A lesson ---------- */
+.path-lesson {
+  width: min(480px, calc(100vw - 32px));
+  max-height: min(820px, calc(100dvh - 32px));
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 24px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.path-lesson::backdrop {
+  background: rgb(27 20 18 / 62%);
+}
+
+.path-lesson-in {
+  position: relative;
+}
+
+.path-lesson-pic {
+  height: 200px;
+  background: var(--sand);
+}
+
+.path-lesson-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.path-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.path-lesson-body {
+  display: grid;
+  gap: 12px;
+  padding: 18px 22px calc(22px + env(safe-area-inset-bottom, 0px));
+  line-height: 1.45;
+}
+
+.path-lesson-body > * {
+  margin: 0;
+}
+
+.path-lesson-body h3 {
+  font-size: 1.75rem;
+  text-wrap: balance;
+}
+
+.path-lesson-body h3:focus {
+  outline: 0;
+}
+
+.path-lesson-body ul {
+  padding-left: 1.2em;
+}
+
+.path-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.path-question {
+  font-weight: 700;
+}
+
+.path-options {
+  display: grid;
+  gap: 8px;
+}
+
+.path-options button {
+  min-height: 50px;
+  padding: 11px 16px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.path-options button:hover:not(:disabled) {
+  border-color: var(--tomato);
+}
+
+.path-options button:disabled {
+  color: var(--ink);
+  cursor: default;
+}
+
+.path-options .is-right:disabled {
+  border-color: #2f7d3b;
+  background: #e9f5e7;
+}
+
+.path-options .is-wrong:disabled {
+  border-color: var(--tomato);
+  background: var(--brand-soft);
+}
+
+.path-lesson .path-why {
+  margin: 0;
+  padding: 12px 15px;
+  border-radius: 14px;
+  background: var(--sand);
+}
+
+.path-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.path-lesson .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 48px;
+}
+
+@media (max-width: 620px) {
+  .path-lesson {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    margin: auto 0 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .path-lesson-pic {
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .path-lesson[open] {
+    animation: lesson-in 0.24s ease-out;
+  }
+
+  @keyframes lesson-in {
+    from {
+      transform: translateY(36px);
+      opacity: 0;
+    }
+  }
+}
+
+.path-how p,
+.guide-practise {
+  max-width: 44em;
+}
+
+/* ---------- Guides ---------- */
+.guide header {
+  max-width: 46em;
+  padding-top: 48px;
+}
+
+.guide-answer {
+  font-size: 1.22rem;
+  line-height: 1.55;
+}
+
+.guide-art {
+  margin: 28px 0 0;
+  padding: 24px 28px 26px;
+  border-radius: 24px;
+  background: #f9dfa4;
+}
+
+.guide-art.knife {
+  background: #cbe3dd;
+}
+
+.guide-art.pasta {
+  background: #f6c9ba;
+}
+
+.guide-art figcaption {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.guide-art ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-art li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 8px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.guide-art svg {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+}
+
+@media (max-width: 620px) {
+  .guide-art {
+    margin-inline: -20px;
+    padding-inline: 20px;
+    border-radius: 0;
+  }
+
+  .guide-art.eggs ol {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .guide-art.knife ol {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-art.knife li {
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+.guide-text {
+  max-width: 42em;
+}
+
+.guide-text h2 {
+  margin: 44px 0 14px;
+}
+
+.guide aside {
+  margin-top: 40px;
+  padding: 24px 26px 12px;
+  border-radius: 24px;
+  background: var(--sand);
+}
+
+.guide aside h2 {
+  font-size: 1.5rem;
+}
+
+@media (min-width: 981px) {
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    column-gap: 64px;
+  }
+
+  .guide > :not(.guide-text, aside) {
+    grid-column: 1 / -1;
+  }
+
+  .guide aside {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    margin-top: 44px;
+  }
+}
+
+.guide-steps {
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.guide-steps li {
+  position: relative;
+  min-height: 36px;
+  margin-bottom: 18px;
+  padding: 4px 0 0 54px;
+  counter-increment: step;
+}
+
+.guide-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--tomato);
+  color: #fff;
+  font-weight: 700;
+}
+
+.guide-wrong {
+  margin: 0;
+}
+
+.guide-wrong div {
+  padding: 14px 0;
+  border-top: 1px solid #dccfb9;
+}
+
+.guide-wrong dt {
+  font-weight: 700;
+}
+
+.guide-wrong dd {
+  margin: 2px 0 0;
+}
+
+.guide-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-cards a {
+  display: block;
+  text-decoration: none;
+}
+
+.guide-card-art {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.guide-card-art .guide-art {
+  margin: 0;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.guide-card-art .guide-art ol {
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  margin: 0;
+}
+
+.guide-card-art .guide-art li {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.guide-card-art figcaption,
+.guide-card-art .guide-art span,
+.guide-card-art .visually-hidden {
+  display: none;
+}
+
+.guide-cards strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.guide-cards a > span:last-child {
+  color: var(--ink-soft);
+}
+
+.guide-cards a:hover strong {
+  text-decoration: underline;
+}
+
+/* ---------- Banner ---------- */
+.path-banner {
+  overflow: hidden;
+  margin-top: 56px;
+  padding: 40px;
+  border-radius: 28px;
+  background: #fbe3a6;
+}
+
+.path-banner h2 {
+  text-wrap: balance;
+}
+
+.path-banner p {
+  max-width: 34em;
+  font-size: 1.08rem;
+}
+
+.path-banner.on-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 32px;
+  align-items: center;
+  margin-top: 0;
+}
+
+.path-banner ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-banner li a {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 600;
+}
+
+.path-banner-plates {
+  display: flex;
+  justify-content: center;
+}
+
+.path-banner-plates .path-plate {
+  flex: 0 1 190px;
+  width: auto;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 9px;
+  box-shadow: 0 7px 0 #dbb765;
+}
+
+.path-banner-plates .path-plate:nth-child(2) {
+  transform: translateY(34px);
+}
+
+.path-banner-plates .path-plate + .path-plate {
+  margin-left: -14px;
+}
+
+@media (max-width: 860px) {
+  .path-banner {
+    padding: 28px 22px;
+  }
+
+  .path-banner.on-home {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .path-banner-plates {
+    padding-bottom: 34px;
+  }
+}
