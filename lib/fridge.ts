@@ -1,9 +1,9 @@
 /** What is in the fridge on "What can I cook with what I have?". */
 
-/** Numbers in the food list (lib/kitchen/foods.ts), and things without a drawing by their id in the register. */
+/** Numbers in the food list (lib/kitchen/foods.ts), and what is not in it by its id in the register. */
 export type Ticked = { foods: number[]; extras: { id: string; name: string }[] };
 
-/** A food that somebody has said, photographed or searched for. `food` is -1 when it has no drawing. */
+/** A food that somebody has said, photographed or searched for. `food` is -1 when it is not in the food list. */
 export type Find = { food: number; id: string; name: string };
 
 export const keyOf = (f: Pick<Find, "food" | "id">): string => (f.food >= 0 ? String(f.food) : f.id);
@@ -11,7 +11,7 @@ export const keyOf = (f: Pick<Find, "food" | "id">): string => (f.food >= 0 ? St
 export const isIn = (now: Ticked, f: Pick<Find, "food" | "id">): boolean =>
   f.food >= 0 ? now.foods.includes(f.food) : now.extras.some((e) => e.id === f.id);
 
-/** The fridge with some foods more and some fewer. New things without a drawing stand first on their shelf. */
+/** The fridge with some foods more and some fewer. What was not on the shelves stands first on its shelf. */
 export function restock(now: Ticked, add: Find[], take: Find[] = []): Ticked {
   const out = new Set(take.map(keyOf));
   const next: Ticked = {

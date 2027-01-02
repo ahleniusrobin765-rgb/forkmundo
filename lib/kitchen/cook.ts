@@ -5,6 +5,7 @@
 import { categories, type Category } from "../i18n";
 import type { Unit } from "../recipes";
 import { foodOfItem } from "./foods";
+import { pictureOf } from "./places";
 
 /* ---------- Sent to the browser ---------- */
 
@@ -120,7 +121,7 @@ export function pickDishes(data: KitchenData, ids: string[]): KitchenData {
 
 /* ---------- What can I cook? ---------- */
 
-/** What is in the fridge: numbers in the food list, and register ids for things without a drawing. */
+/** What is in the fridge: numbers in the food list, and register ids for what is not in it. */
 export type Have = { foods: ReadonlySet<number>; items: ReadonlySet<string> };
 
 export type Match = { dish: Dish; missing: KitchenItem[]; uses: number };
@@ -167,8 +168,8 @@ export type DishView = {
   image?: string;
   place: KitchenPlace | null;
   minutes: number;
-  /** What to buy. `food` is its number in the food list, -1 when it has no drawing. */
-  missing: { name: string; food: number }[];
+  /** What to buy, with the drawing of it if there is one. */
+  missing: { name: string; pic: string | null }[];
 };
 
 export const viewOf = (m: Match, recipesPath: string): DishView => ({
@@ -178,5 +179,5 @@ export const viewOf = (m: Match, recipesPath: string): DishView => ({
   image: m.dish.image,
   place: m.dish.place,
   minutes: m.dish.minutes,
-  missing: m.missing.map((i) => ({ name: i.name, food: i.food })),
+  missing: m.missing.map((i) => ({ name: i.name, pic: pictureOf(i) })),
 });

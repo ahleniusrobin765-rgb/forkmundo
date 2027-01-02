@@ -17,7 +17,7 @@ tofu           | Räuchertofu, Seidentofu, Naturtofu, *tofu
 eggs           | Ei, Eier, Hühnerei, Hühnereier, Bioei, Bioeier, Freilandeier, Eiweiß, Eigelb, *eier
 milk           | Milch, Vollmilch, Frischmilch, H Milch, fettarme Milch, Magermilch, Heumilch, Landmilch, Kuhmilch, *milch
 cream          | Sahne, Schlagsahne, süße Sahne, Kochsahne, Rahm, Schlagrahm, Obers, Schlagobers, Kaffeesahne, *sahne
-yoghurt        | Joghurt, Jogurt, Naturjoghurt, griechischer Joghurt, Skyr, *joghurt, *jogurt
+yoghurt        | Joghurt, Jogurt, Naturjoghurt, griechischer Joghurt, Skyr, Kefir, *joghurt, *jogurt
 sourcream      | saure Sahne, saurer Sahne, Sauerrahm, Schmand, Crème fraîche, Creme fraiche, Creme fresh, Rahm sauer
 cheese         | Käse, Reibekäse, geriebener Käse, Streukäse, Edamer, Gouda, Bergkäse, Butterkäse, Emmentaler, Emmental, Gruyère, Gruyere, Greyerzer, Appenzeller, Raclettekäse, Scheibenkäse, Schnittkäse, Mozzarella, Manchego, Tilsiter, Maasdamer, Leerdammer, Camembert, Brie, Burrata, Scheibletten, *käse
 parmesan       | Parmesankäse, Grana Padano, Pecorino, Parmigiano, Hartkäse
@@ -101,7 +101,6 @@ blue-cheese    | Blauschimmelkäse, Gorgonzola, Roquefort, Blauschimmel
 quark          | Quark, Magerquark, Speisequark, Topfen, Sahnequark
 buttermilk     | Buttermilch
 leeks          | Lauch, Porree, Lauchstange, Stange Lauch, Stangen Lauch
-shallots       | Schalotte
 rosemary       | Rosmarin
 chives         | Schnittlauch
 sage           | Salbei
@@ -149,7 +148,7 @@ melon          | Melone, Honigmelone, Wassermelone
 figs           | Feige
 kiwi           | Kiwi, Kiwis
 passion-fruit  | Passionsfrucht, Maracuja
-berries        | Beere, Brombeere, Preiselbeere, Johannisbeere, TK Beeren, Beerenmischung
+berries        | Beere, Brombeere, Preiselbeere, Johannisbeere, Stachelbeere, Cranberry, Cranberrys, Cranberries, TK Beeren, Beerenmischung
 blueberries    | Blaubeere, Heidelbeere
 strawberries   | Erdbeere
 raspberries    | Himbeere
@@ -191,7 +190,7 @@ gherkins       | Gewürzgurke, Essiggurke, saure Gurke, Cornichon, Essiggurkerl,
 pickles        | eingelegtes Gemüse, Mixed Pickles
 sauerkraut     | Sauerkraut
 kimchi         | Kimchi
-chilli-sauce   | Chilisauce, Chilisoße, Sriracha, Tabasco, süße Chilisauce
+chilli-sauce   | Chilisauce, Chilisoße, Sriracha, Tabasco, süße Chilisauce, scharfe Soße, scharfe Sauce
 chilli-oil     | Chiliöl
 sesame-oil     | Sesamöl
 oyster-sauce   | Austernsauce, Austernsoße

@@ -430,8 +430,8 @@ export const items: Map<string, Item> = new Map(
     }),
 );
 
-/** What people can have at home that has no drawing on the shelves (lib/kitchen/foods.ts). "Game" can be anything. */
-export const undrawn: Item[] = [...items.values()].filter((i) => (i.kind === "fresh" || i.kind === "pantry") && !foodOfItem.has(i.id) && i.id !== "game");
+/** What people can have at home that is not on the shelves from the start (lib/kitchen/foods.ts). "Game" can be anything. */
+export const offShelf: Item[] = [...items.values()].filter((i) => (i.kind === "fresh" || i.kind === "pantry") && !foodOfItem.has(i.id) && i.id !== "game");
 
 /* ---------- Rules ---------- */
 

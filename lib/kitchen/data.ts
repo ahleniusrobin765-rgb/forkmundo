@@ -21,7 +21,7 @@ import {
   type PlaceRow,
 } from "./cook";
 import { needsOf, type Need } from "./needs";
-import { undrawn } from "./register";
+import { offShelf } from "./register";
 
 /** The newest dishes that are sent to the browser. 1,500 dishes are about 150 kB. */
 const MAX_DISHES = 1500;
@@ -70,7 +70,7 @@ const isCooked = (r: Recipe) => r.category !== "baking";
 export async function getKitchenData(locale: Locale): Promise<KitchenData> {
   const data = kitchenOf((await getBrowsableRecipes()).filter((r) => isCooked(r) && hasLanguage(r, locale)).slice(0, MAX_DISHES), locale);
   const used = new Set(data.items.map(([id]) => id));
-  return { ...data, unused: undrawn.filter((i) => !used.has(i.id)).map((i) => [i.id, i.name[locale]]) };
+  return { ...data, unused: offShelf.filter((i) => !used.has(i.id)).map((i) => [i.id, i.name[locale]]) };
 }
 
 /** These recipes as kitchen data. All of them must have this language. */
