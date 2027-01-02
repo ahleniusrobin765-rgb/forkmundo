@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { categories, getDict, languageNames, locales, sectionPath, type Locale, type SectionKey } from "@/lib/i18n";
+import { businessDict } from "@/lib/i18n-business";
 import { categoryHref, exploreDict } from "@/lib/i18n-explore";
 import { storesDict } from "@/lib/i18n-stores";
 import { pathText } from "@/lib/path";
@@ -111,6 +112,7 @@ export function Shell({
             <Link href={sectionPath(locale, "recipes")}>{t.nav.recipes}</Link>
             <Link href={sectionPath(locale, "explore")}>{exploreDict(locale).nav}</Link>
             <Link href={sectionPath(locale, "cooks")}>{t.cooks.title}</Link>
+            <Link href={sectionPath(locale, "business")} prefetch={false}>{businessDict(locale).cooks.joinBusiness}</Link>
             <Link href={sectionPath(locale, "blog")}>{t.nav.blog}</Link>
             <Link href={sectionPath(locale, "shopping")}>{t.shopping.title}</Link>
             <Link href={sectionPath(locale, "stores")} prefetch={false}>{storesDict(locale).title}</Link>

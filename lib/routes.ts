@@ -108,7 +108,7 @@ export const organizationLd = {
 /** The site's own account is the organization, not a person. */
 export function authorLd(author: Author | null | undefined, locale: Locale) {
   if (!author || author.username === "forkmundo") return organizationLd;
-  return { "@type": "Person", name: author.displayName, url: absolute(cookAlternates(author.username)[locale]!) };
+  return { "@type": author.business ? "Organization" : "Person", name: author.displayName, url: absolute(cookAlternates(author.username)[locale]!) };
 }
 
 export function cardData(locale: Locale, s: RecipeSummary) {

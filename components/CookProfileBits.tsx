@@ -1,4 +1,5 @@
 import { Pic } from "./Pic";
+import { LogoMark } from "./Logo";
 import { cookHue, initials, linkKind, linkLabel, type LinkKind, type ProfileLink } from "@/lib/profile";
 
 /** Round profile picture, or the cook's initials on their own colour. */
@@ -24,6 +25,8 @@ export function CookAvatar({
     >
       {src ? (
         <Pic src={src} alt={name} width={size} height={size} sizes={`${size}px`} priority={size > 100} />
+      ) : username === "forkmundo" ? (
+        <LogoMark size={size} />
       ) : (
         initials(name)
       )}
@@ -31,9 +34,19 @@ export function CookAvatar({
   );
 }
 
-/** Banner photo, or a soft pattern in the cook's colour. */
-export function CookBanner({ username, src, alt }: { username: string; src?: string | null; alt: string }) {
+/** Banner photo, else the cook's latest dishes side by side, else a soft pattern in the cook's colour. */
+export function CookBanner({ username, src, photos = [], alt }: { username: string; src?: string | null; photos?: string[]; alt: string }) {
   const hue = cookHue(username);
+  if (!src && photos.length >= 3) {
+    return (
+      <div className="cook-banner dishes" aria-hidden="true">
+        {photos.map((p) => (
+          // The same width as the cards below, so that no extra size has to be made.
+          <Pic key={p} src={p} alt="" sizes="(max-width: 620px) 100vw, 350px" priority />
+        ))}
+      </div>
+    );
+  }
   return (
     <div
       className={`cook-banner${src ? " has-photo" : ""}`}

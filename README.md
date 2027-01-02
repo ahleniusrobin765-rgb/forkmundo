@@ -125,6 +125,23 @@ npm run build      # production build (also type-checks)
   recipe takes it off the site until the new version is approved. Editors publish directly. The rule is a trigger in the database
   (`supabase/migrations/0008_recipe_review.sql`), so it cannot be bypassed from the browser.
 
+### Business pages
+
+A food business turns its profile into a business page in the studio ("Make a business page"). `/en/for-businesses` (`/es/para-empresas`,
+`/fr/pour-les-entreprises`, `/de/fuer-unternehmen`) presents it, with an example. Needs `supabase/migrations/0010_businesses.sql`.
+
+- The page has a name, a text, one button and up to twelve products, all leading to the business's own website. Nothing is sold here.
+- An editor approves every page, and every change to it, in the studio. The approved version (`live`) stays up while a new one waits.
+  Only the database function `review_business()` can write `live`, so this cannot be bypassed from the browser.
+- `readBusiness()` in `lib/business.ts` is the only way in: the approval and the public page read through it, so they show the same.
+- On the business's own recipes its products show below the steps, marked as advertising, those in the ingredient list first.
+- Links are `sponsored nofollow`. An approved page is indexed once it has a product or a recipe.
+
+### Following
+
+"Follow" on a profile needs no account. The list is kept in the browser (`fm:following`) and shows on the saved page with the number of
+new recipes since the last visit.
+
 ### Blog
 
 Editors write blog posts in the studio (`/en/studio` → "Blog posts" → "New post"). English is enough to publish;
@@ -140,7 +157,7 @@ Spanish, French and German show once complete ("Translate with AI" writes them).
 ### Set up Supabase (once)
 
 1. supabase.com → New project (region: Frankfurt / eu-central-1).
-2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos), `0003_profile_media_links.sql` (profile picture, banner and links), `0004_blog_posts.sql` (blog posts) `0005_ai_quota.sql` (daily AI limits for visitors), `0006_drink_pairings.sql` (saved drink pairings) `0007_recipe_activity.sql` (counts for the popular lists), `0008_recipe_review.sql` (approval of members' recipes) and `0009_cooked.sql` (photos and stars from people who have cooked a recipe).
+2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos), `0003_profile_media_links.sql` (profile picture, banner and links), `0004_blog_posts.sql` (blog posts) `0005_ai_quota.sql` (daily AI limits for visitors), `0006_drink_pairings.sql` (saved drink pairings) `0007_recipe_activity.sql` (counts for the popular lists), `0008_recipe_review.sql` (approval of members' recipes), `0009_cooked.sql` (photos and stars from people who have cooked a recipe) and `0010_businesses.sql` (business pages).
 3. Authentication → URL Configuration: Site URL `https://forkmundo.com` (or the Vercel URL while testing), and add
    `https://forkmundo.vercel.app/**` and `http://localhost:3000/**` to Redirect URLs.
 4. Settings → API: copy the Project URL and the anon public key into Vercel as `NEXT_PUBLIC_SUPABASE_URL` and

@@ -1,0 +1,130 @@
+.biz-editor,
+.biz-start {
+  margin-top: 32px;
+}
+
+.biz-editor .section-head {
+  align-items: center;
+}
+
+.biz-editor h2,
+.biz-editor h3 {
+  margin: 0;
+}
+
+.studio .shelf {
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.biz-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 0 16px;
+  align-items: end;
+}
+
+.biz-editor > .section-head:not(:first-child) {
+  margin: 28px 0 14px;
+}
+
+.studio .biz-currency {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.biz-products {
+  display: grid;
+  gap: 20px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.biz-products > li {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.studio .biz-photo {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.biz-photo:focus-within {
+  outline: 2px solid var(--brand);
+}
+
+.biz-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.biz-photo span {
+  position: relative;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.82rem;
+}
+
+.biz-product-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 14px;
+}
+
+.biz-product-fields .row {
+  grid-column: 1 / -1;
+  gap: 14px;
+}
+
+.linklike:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.biz-preview {
+  margin-top: 20px;
+}
+
+.biz-preview summary {
+  margin-bottom: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.biz-save {
+  margin-top: 20px;
+}
+
+@media (max-width: 620px) {
+  .biz-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .biz-products > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .biz-photo {
+    width: 120px;
+  }
+}

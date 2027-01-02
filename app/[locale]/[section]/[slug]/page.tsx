@@ -2,13 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Cooked, CookedScore } from "@/components/cooked/Cooked";
-import { CookAvatar, CookBanner, CookLinks } from "@/components/CookProfileBits";
+import { CookAvatar } from "@/components/CookProfileBits";
 import { CountView } from "@/components/CountView";
 import { ExploreListPage } from "@/components/Explore";
 import { JsonLd } from "@/components/JsonLd";
 import { Pic } from "@/components/Pic";
 import { PostArt, PostCard } from "@/components/PostCard";
 import { PhotoActions, PrintButton } from "@/components/RecipeActions";
+import { ProductShelf } from "@/components/ProductShelf";
+import { ProfilePage } from "@/components/Profile";
 import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
 import { DrinkPairings } from "@/components/DrinkPairings";
@@ -50,7 +52,10 @@ import {
   type Recipe,
 } from "@/lib/recipes";
 import { absolute, authorLd, cardData, cookAlternates, organizationLd, pageMetadata, recipeAlternates } from "@/lib/routes";
-import { describeList, describeRecipe, fitTitle, recipeTitle } from "@/lib/seo";
+import { describeList, describeRecipe, fitTitle, recipeTitle, shorten } from "@/lib/seo";
+import { businessDict } from "@/lib/i18n-business";
+import { getBusiness } from "@/lib/businesses";
+import { productsFor } from "@/lib/business";
 import { cookDict } from "@/lib/i18n-cook";
 import { chapters, guideAlternates, guideFor, pathLinks, pathText } from "@/lib/path";
 import { eveningsDict } from "@/lib/i18n-evenings";
@@ -188,16 +193,17 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     return pageMetadata({
       locale: k.locale,
       alternates: cookAlternates(k.cook.username),
-      title: fitTitle(t.cooks.recipesBy(k.cook.displayName)),
-      shareTitle: t.cooks.recipesBy(k.cook.displayName),
+      title: fitTitle(k.cook.business ? `${k.cook.displayName}: ${businessDict(k.locale).kinds[k.cook.business.kind]}` : t.cooks.recipesBy(k.cook.displayName), k.cook.displayName),
+      shareTitle: k.cook.business ? k.cook.displayName : t.cooks.recipesBy(k.cook.displayName),
       description:
-        k.cook.bio ||
+        shorten(k.cook.bio ?? "") ||
         describeList(
           `${t.cooks.recipesBy(k.cook.displayName)}.`,
           (await getRecipesByAuthor(k.cook.username, k.locale)).map((r) => summarize(r, k.locale).title),
           k.locale,
         ),
-      indexable: k.cook.role === "editor",
+      // An editor has read a business page. It is for search engines once there is something on it.
+      indexable: k.cook.role === "editor" || Boolean(k.cook.business && (k.cook.business.products.length || (await getRecipesByAuthor(k.cook.username, k.locale)).length)),
     });
   }
   const c = r.recipe.locales[r.locale]!;
@@ -212,71 +218,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     indexable: r.recipe.listed !== false,
     image: r.recipe.image || undefined,
   });
-}
-
-async function CookPage({ locale, username }: { locale: Locale; username: string }) {
-  const cook = await getCook(username);
-  if (!cook) notFound();
-  const t = getDict(locale);
-  const recipes = await getRecipesByAuthor(cook.username, locale);
-  const url = absolute(`${sectionPath(locale, "cooks")}/${cook.username}`);
-  const year = cook.joined ? cook.joined.slice(0, 4) : null;
-  return (
-    <Shell locale={locale} alternates={cookAlternates(cook.username)} current="cooks">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "ProfilePage",
-          url,
-          ...(cook.joined ? { dateCreated: cook.joined } : {}),
-          mainEntity: {
-            "@type": cook.username === "forkmundo" ? "Organization" : "Person",
-            name: cook.displayName,
-            alternateName: cook.username,
-            url,
-            ...(cook.bio ? { description: cook.bio } : {}),
-            ...(cook.avatar ? { image: cook.avatar } : {}),
-            ...(cook.links.length ? { sameAs: cook.links.map((l) => l.url) } : {}),
-          },
-        }}
-      />
-      <div className="wrap cook-profile">
-        <CookBanner username={cook.username} src={cook.banner} alt="" />
-        <header className="cook-head">
-          <CookAvatar name={cook.displayName} username={cook.username} src={cook.avatar} size={132} className="cook-head-avatar" />
-          <div className="cook-head-text">
-            <h1>{cook.displayName}</h1>
-            <p className="cook-handle">
-              @{cook.username}
-              {cook.role === "editor" ? <span className="cook-badge">{t.cooks.editor}</span> : null}
-            </p>
-            {cook.bio ? <p className="cook-bio">{cook.bio}</p> : null}
-            <CookLinks links={cook.links} />
-          </div>
-          <div className="cook-stats">
-            <strong>{recipes.length}</strong>
-            <span>{t.nav.recipes}</span>
-            {year ? <small>{t.cooks.since(year)}</small> : null}
-          </div>
-        </header>
-        <section className="section">
-          <div className="section-head">
-            <h2>{t.cooks.recipesBy(cook.displayName)}</h2>
-          </div>
-          {recipes.length ? (
-            <div className="grid">
-              {recipes.map((r) => {
-                const s = summarize(r, locale);
-                return <RecipeCard key={s.id} {...cardData(locale, s)} />;
-              })}
-            </div>
-          ) : (
-            <p className="empty">{t.cooks.noRecipes}</p>
-          )}
-        </section>
-      </div>
-    </Shell>
-  );
 }
 
 const iso = (min: number) => `PT${Math.floor(min / 60) ? `${Math.floor(min / 60)}H` : ""}${min % 60 ? `${min % 60}M` : ""}` || "PT0M";
@@ -498,7 +439,7 @@ export default async function RecipePage({ params }: { params: Params }) {
     const p = await loadPost(params);
     if (p) return <PostPage locale={p.locale} post={p.post} />;
     const { locale, section, slug } = await params;
-    if (isLocale(locale) && section === sections.cooks[locale]) return <CookPage locale={locale} username={slug} />;
+    if (isLocale(locale) && section === sections.cooks[locale]) return <ProfilePage locale={locale} username={slug} />;
     notFound();
   }
   const { locale, recipe } = r;
@@ -511,6 +452,8 @@ export default async function RecipePage({ params }: { params: Params }) {
     getCooked(recipe.id),
   ]);
   const score = cooked && scoreOf(cooked);
+  const business = recipe.author?.business ? await getBusiness(recipe.author.username) : null;
+  const b = businessDict(locale);
   if (evening) lists.push({ href: eveningHref(locale, evening), label: eveningsDict(locale).evenings[evening.id].title });
   lists.unshift(...pathLinks(recipe, locale));
   const recipesPath = sectionPath(locale, "recipes");
@@ -552,9 +495,13 @@ export default async function RecipePage({ params }: { params: Params }) {
                 <VersionTitle />
               </h1>
               {recipe.author ? (
-                <p className="byline">
-                  {t.recipe.by}{" "}
-                  <Link href={`${sectionPath(locale, "cooks")}/${recipe.author.username}`}>{recipe.author.displayName}</Link>
+                <p className="byline byline-cook">
+                  <CookAvatar name={recipe.author.displayName} username={recipe.author.username} src={recipe.author.avatar} size={32} />
+                  <span>
+                    {t.recipe.by}{" "}
+                    <Link href={`${sectionPath(locale, "cooks")}/${recipe.author.username}`}>{recipe.author.displayName}</Link>
+                  </span>
+                  {business ? <span className="cook-badge business">{b.badge}</span> : null}
                 </p>
               ) : null}
               {score ? <CookedScore locale={locale} score={score} /> : null}
@@ -611,6 +558,22 @@ export default async function RecipePage({ params }: { params: Params }) {
               }}
             />
           </VersionedInteractive>
+
+          {business?.products.length ? (
+            <section className="from-business no-print">
+              <div className="section-head">
+                <h2>
+                  <small className="ad-mark">{b.ad}</small> {b.from(business.name)}
+                </h2>
+                <Link href={`${sectionPath(locale, "cooks")}/${business.username}`}>{b.seeAll(business.name)} →</Link>
+              </div>
+              <ProductShelf
+                locale={locale}
+                business={business}
+                products={productsFor(business.products, localizeIngredients(recipe, locale).flatMap((i) => (i.kind === "item" ? i.name : [])))}
+              />
+            </section>
+          ) : null}
 
           <DrinkPairings
             recipeId={recipe.id}

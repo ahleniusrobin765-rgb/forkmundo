@@ -46,6 +46,12 @@ export function describeRecipe(description: string, time: string, locale: Locale
   return /\d\s*(?:-\s*)?(?:min|h\b|hour|hora|heure|stunde)/i.test(description) ? description : text;
 }
 
+/** A text somebody else wrote, cut at a word where search engines would cut it. */
+export function shorten(text: string): string {
+  const s = text.replace(/\s+/g, " ").trim();
+  return s.length <= MAX_DESCRIPTION ? s : `${s.slice(0, MAX_DESCRIPTION - 1).replace(/\s+\S*$/, "")}…`;
+}
+
 const examples: Record<Locale, { lead: string; and: string }> = {
   en: { lead: "Try", and: "and" },
   es: { lead: "Prueba:", and: "y" },

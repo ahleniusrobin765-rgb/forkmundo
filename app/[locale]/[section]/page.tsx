@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { BusinessPage } from "@/components/BusinessPage";
 import { ExplorePage } from "@/components/Explore";
 import { JsonLd } from "@/components/JsonLd";
 import { NearbyStores } from "@/components/NearbyStores";
@@ -37,8 +38,11 @@ import { weekDict } from "@/lib/i18n-week";
 import { pathText } from "@/lib/path";
 import { fitTitle, sectionSeo } from "@/lib/seo";
 import { blogAlternates, getPosts, postHref, postSummary } from "@/lib/posts";
-import { getCooks, getSummaries } from "@/lib/recipes";
-import { CookAvatar } from "@/components/CookProfileBits";
+import { getCooks, getRecipesByAuthor, getSummaries } from "@/lib/recipes";
+import { getBusinesses } from "@/lib/businesses";
+import { businessDict } from "@/lib/i18n-business";
+import { CookCard, type CookCardData } from "@/components/CookCard";
+import { FollowedCooks } from "@/components/FollowedCooks";
 import { absolute, cardData, pageMetadata, recipeHrefFor, sectionAlternates } from "@/lib/routes";
 import { isTool, toolsDict } from "@/lib/tools";
 
@@ -60,6 +64,31 @@ function resolve(locale: string, section: string): { locale: Locale; key: Sectio
   return key ? { locale, key } : null;
 }
 
+/** Everybody with a page to show: businesses first, newest first, then cooks with the most recipes. */
+async function getCookCards(locale: Locale): Promise<CookCardData[]> {
+  const [cooks, businesses] = await Promise.all([getCooks(), getBusinesses()]);
+  // The count on a profile is of recipes in the reader's language, and "new" is measured against it.
+  const inLanguage = async (username: string) => (await getRecipesByAuthor(username, locale)).length;
+  const byName = new Map(cooks.map((c) => [c.username, c]));
+  return Promise.all([
+    ...businesses.map(async (b): Promise<CookCardData> => {
+      const pictures = b.products.flatMap((p) => p.image ?? []).slice(0, 3);
+      return {
+        username: b.username,
+        name: b.name,
+        avatar: b.avatar,
+        count: await inLanguage(b.username),
+        kind: b.kind,
+        place: b.place,
+        photos: pictures.length ? pictures : (byName.get(b.username)?.photos ?? []),
+      };
+    }),
+    ...cooks
+      .filter((c) => !c.business)
+      .map(async (c): Promise<CookCardData> => ({ username: c.username, name: c.displayName, avatar: c.avatar, count: await inLanguage(c.username), photos: c.photos })),
+  ]);
+}
+
 function texts(locale: Locale, key: SectionKey) {
   const t = getDict(locale);
   switch (key) {
@@ -77,6 +106,8 @@ function texts(locale: Locale, key: SectionKey) {
       return { title: t.privacy.title, description: t.privacy.body[0] };
     case "cooks":
       return { title: t.cooks.title, description: t.cooks.intro };
+    case "business":
+      return businessDict(locale).landing.seo;
     case "search":
       return { title: t.search.title, description: t.search.intro };
     case "blog":
@@ -126,6 +157,7 @@ export default async function SectionPage({ params }: { params: Params }) {
   const { title, description } = texts(locale, key);
   const alternates = sectionAlternates(key);
 
+  if (key === "business") return <BusinessPage locale={locale} />;
   if (key === "explore") return <ExplorePage locale={locale} />;
   if (key === "fridge") return <FridgePage locale={locale} />;
   if (key === "week") return <WeekPage locale={locale} />;
@@ -253,6 +285,7 @@ export default async function SectionPage({ params }: { params: Params }) {
             <p>{description}</p>
           </header>
           <SavedList cards={cards} empty={t.saved.empty} />
+          <FollowedCooks locale={locale} cooks={await getCookCards(locale)} />
         </div>
       </Shell>
     );
@@ -287,7 +320,12 @@ export default async function SectionPage({ params }: { params: Params }) {
   }
 
   if (key === "cooks") {
-    const cooks = await getCooks();
+    const all = await getCookCards(locale);
+    const b = businessDict(locale).cooks;
+    const groups = [
+      { title: b.businesses, cooks: all.filter((c) => c.kind) },
+      { title: b.people, cooks: all.filter((c) => !c.kind) },
+    ].filter((g) => g.cooks.length);
     return (
       <Shell locale={locale} alternates={alternates} current="cooks">
         <div className="wrap">
@@ -295,23 +333,33 @@ export default async function SectionPage({ params }: { params: Params }) {
             <h1>{title}</h1>
             <p>{description}</p>
           </header>
-          {cooks.length ? (
-            <ul className="cook-list">
-              {cooks.map((c) => (
-                <li key={c.username}>
-                  <Link href={`${sectionPath(locale, "cooks")}/${c.username}`}>
-                    <CookAvatar name={c.displayName} username={c.username} src={c.avatar} size={52} />
-                    <div>
-                      <strong>{c.displayName}</strong>
-                      <span>{t.recipes.count(c.count)}</span>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="empty">{t.cooks.empty}</p>
-          )}
+          {groups.map((g) => (
+            <section key={g.title} className="cook-group">
+              {groups.length > 1 ? <h2>{g.title}</h2> : null}
+              <ul className="cook-cards">
+                {g.cooks.map((c) => (
+                  <li key={c.username}>
+                    <CookCard locale={locale} cook={c} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          {groups.length ? null : <p className="empty">{t.cooks.empty}</p>}
+          <aside className="cook-join">
+            <div>
+              <h2>{b.joinTitle}</h2>
+              <p>{b.joinText}</p>
+            </div>
+            <div className="cook-join-links">
+              <Link href={`/${locale}/studio`} rel="nofollow" className="btn">
+                {b.joinCook}
+              </Link>
+              <Link href={sectionPath(locale, "business")} className="btn ghost">
+                {b.joinBusiness}
+              </Link>
+            </div>
+          </aside>
         </div>
       </Shell>
     );

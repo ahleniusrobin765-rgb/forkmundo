@@ -1,0 +1,513 @@
+/* Cook profiles, business pages and the lists of both. Shared pieces (avatar, banner, links) are in globals.css. */
+.cook-banner.dishes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+.cook-banner.dishes img {
+  min-height: 0;
+}
+
+.cook-badge.business {
+  background: var(--ink);
+  color: #fff;
+}
+
+.cook-badge.business::before {
+  content: none;
+}
+
+.pf-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 26px;
+}
+
+.pf-avatar {
+  grid-row: 1;
+  margin-left: 24px;
+  margin-top: -58px;
+  border: 5px solid var(--paper);
+  box-shadow: var(--shadow);
+  position: relative;
+  z-index: 1;
+}
+
+.pf-avatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pf-text {
+  padding-top: 18px;
+}
+
+.pf-text h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.pf-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 20px;
+  align-self: start;
+}
+
+.pf-actions .btn {
+  justify-content: center;
+  min-height: 46px;
+}
+
+.pf-share {
+  padding: 0;
+  width: 46px;
+  flex: none;
+}
+
+.pf-body {
+  grid-column: 1 / -1;
+  padding-top: 20px;
+}
+
+.pf-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.pf-facts strong {
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.pf-section {
+  margin-top: 44px;
+}
+
+.pf-filters {
+  margin-bottom: 28px;
+}
+
+.pf-chips {
+  margin-bottom: 10px;
+}
+
+.pf-chips small {
+  margin-left: 2px;
+  opacity: 0.65;
+}
+
+.pf-more {
+  margin: 36px 0 0;
+  text-align: center;
+}
+
+.pf-note {
+  margin: -12px 0 18px;
+  color: var(--muted);
+}
+
+/* ---------- What a business sells ---------- */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 28px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.product-pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.product-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-pic > svg {
+  width: 54%;
+  color: var(--muted);
+}
+
+.product-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--tomato);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.product-name {
+  line-height: 1.3;
+}
+
+a.product:hover .product-name {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.product-detail {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.product-price {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.product-price s {
+  margin-left: 8px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.product-code {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 2px 10px;
+  border: 1px dashed var(--brand);
+  border-radius: 6px;
+  color: var(--brand);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.from-business {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.ad-mark {
+  margin-right: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* ---------- Lists of cooks ---------- */
+.cook-group {
+  margin-bottom: 44px;
+}
+
+.cook-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 28px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cook-card {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cook-card-photos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  aspect-ratio: 5 / 2;
+  margin-bottom: 14px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.cook-card-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.cook-card-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cook-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cook-card-text strong {
+  font-size: 1.1rem;
+}
+
+.cook-card-text span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.cook-card:hover strong {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.cook-join {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin: 24px 0 64px;
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--sand);
+}
+
+.cook-join > div:first-child {
+  flex: 1 1 320px;
+}
+
+.cook-join h2,
+.cook-join p {
+  margin: 0;
+}
+
+.cook-join p {
+  margin-top: 6px;
+  max-width: 36em;
+  color: var(--ink-soft);
+}
+
+.cook-join-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- For businesses ---------- */
+.biz {
+  padding-bottom: 64px;
+}
+
+.biz-head h1 {
+  max-width: 15em;
+}
+
+.biz-head .btn {
+  margin-top: 8px;
+}
+
+.biz-example-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-bottom: 12px;
+}
+
+.biz-example-head span {
+  color: var(--muted);
+}
+
+.biz-window {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.biz-window > p {
+  margin: 18px 0 24px;
+  max-width: 40em;
+}
+
+.biz-window-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.biz-window-top > div {
+  flex: 1 1 200px;
+}
+
+.biz-name {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.biz-get {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 26px 48px;
+  margin: 24px 0 0;
+}
+
+.biz-get dt {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.biz-get dd {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+}
+
+.biz-how {
+  max-width: 44em;
+  margin: 24px 0 28px;
+  padding-left: 1.4em;
+}
+
+.biz-how li {
+  margin-bottom: 18px;
+  padding-left: 8px;
+}
+
+.biz-how li::marker {
+  color: var(--brand);
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.biz-how h3,
+.biz-how p {
+  margin: 0;
+}
+
+.biz-how p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+}
+
+.biz-faq {
+  max-width: 44em;
+}
+
+.biz-faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.biz-faq summary {
+  padding: 14px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.biz-faq details p {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+}
+
+.biz-faq > p {
+  margin-top: 24px;
+}
+
+@media (max-width: 720px) {
+  .pf-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 16px;
+  }
+
+  .pf-avatar {
+    width: 96px !important;
+    height: 96px !important;
+    margin-top: -36px;
+    margin-left: 8px;
+  }
+
+  .pf-text {
+    padding-top: 12px;
+  }
+
+  .pf-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .pf-actions .btn:not(.pf-share) {
+    flex: 1 1 auto;
+    padding-inline: 12px;
+    white-space: nowrap;
+  }
+
+  /* One row to swipe, out to the edge of the screen. */
+  .pf-chips,
+  .pf-section .shelf,
+  .from-business .shelf {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scrollbar-width: none;
+  }
+
+  .pf-chips .chip {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .pf-section .shelf,
+  .from-business .shelf {
+    gap: 14px;
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 20px;
+  }
+
+  .pf-section .shelf > li,
+  .from-business .shelf > li {
+    flex: 0 0 160px;
+    scroll-snap-align: start;
+  }
+
+  .biz-window {
+    padding: 18px;
+  }
+
+  .biz-window .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+}
