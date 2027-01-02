@@ -2,6 +2,7 @@ import Link from "next/link";
 import { categories, getDict, languageNames, locales, sectionPath, type Locale, type SectionKey } from "@/lib/i18n";
 import { categoryHref, exploreDict } from "@/lib/i18n-explore";
 import { storesDict } from "@/lib/i18n-stores";
+import { pathText } from "@/lib/path";
 import { toolLinks, toolsDict } from "@/lib/tools";
 import { LogoMark } from "./Logo";
 import { SearchForm } from "./SearchForm";
@@ -102,6 +103,9 @@ export function Shell({
                 {l.name}
               </Link>
             ))}
+            <Link href={sectionPath(locale, "learn")} prefetch={false}>
+              {pathText(locale).name}
+            </Link>
           </nav>
           <nav aria-label="Footer">
             <Link href={sectionPath(locale, "recipes")}>{t.nav.recipes}</Link>

@@ -9,6 +9,7 @@ import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
 import { SearchForm } from "@/components/SearchForm";
 import { Shell } from "@/components/Shell";
+import { PathBanner } from "@/components/path/PathBanner";
 import { ToolCards } from "@/components/tools/ToolCards";
 import { SITE_NAME, SITE_URL, getDict, isLocale, sectionPath } from "@/lib/i18n";
 import { exploreHref, getCollections, getTopLists } from "@/lib/explore";
@@ -112,6 +113,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <h2>{toolsDict(locale).title}</h2>
         </div>
         <ToolCards locale={locale} />
+      </section>
+
+      <section className="section wrap">
+        <PathBanner locale={locale} />
       </section>
 
       <section className="section wrap">
