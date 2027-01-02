@@ -13,7 +13,7 @@ export function useReader(locale: Locale, kitchen: Kitchen | null, wanted: boole
     let gone = false;
     const load = () =>
       import("@/lib/kitchen/words")
-        .then(({ getReader }) => getReader(locale, kitchen.items))
+        .then(({ getReader }) => getReader(locale, kitchen))
         .then((r) => !gone && setReader(() => r))
         .catch(() => setTimeout(() => !gone && load(), 4000));
     load();

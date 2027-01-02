@@ -27,13 +27,19 @@ export function Swipe(props: ComponentPropsWithoutRef<"ul">) {
     return () => watch.disconnect();
   }, []);
 
+  // Whole things, and none is skipped. Not with scroll snapping: that holds on to what it showed when something new comes
+  // in before it.
+  const go = (way: -1 | 1) => {
+    const el = row.current!;
+    const { left, right } = el.getBoundingClientRect();
+    const things = [...el.children].map((li) => li.getBoundingClientRect());
+    const from = things[0].left;
+    const next = way > 0 ? things.find((r) => r.right > right + 1) : things.find((r) => r.left > left - el.clientWidth);
+    if (next) el.scrollTo({ left: next.left - from, behavior: "smooth" });
+  };
+
   const arrow = (way: -1 | 1, on: boolean) => (
-    <button
-      type="button"
-      tabIndex={-1}
-      disabled={!on}
-      onClick={() => row.current!.scrollBy({ left: way * row.current!.clientWidth * 0.8, behavior: "smooth" })}
-    >
+    <button type="button" tabIndex={-1} disabled={!on} onClick={() => go(way)}>
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
         <path d={way < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
