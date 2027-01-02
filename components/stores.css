@@ -1,0 +1,171 @@
+.stores {
+  padding-bottom: 56px;
+}
+
+.stores-find,
+.stores-find form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.stores-find form {
+  flex: 1 1 300px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  max-width: 460px;
+}
+
+@media (max-width: 560px) {
+  .stores-find form {
+    flex-basis: 100%;
+  }
+}
+
+.stores-find input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 11px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.stores-find input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.stores-find .btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.stores-or,
+.stores-private,
+.stores-about {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stores-private {
+  margin: 10px 2px 0;
+}
+
+.stores-about {
+  margin-top: 36px;
+  max-width: 68ch;
+}
+
+.stores-note {
+  margin: 18px 2px 0;
+  font-weight: 600;
+}
+
+.stores-note.error {
+  color: var(--brand);
+}
+
+.stores-choices {
+  margin-top: 22px;
+}
+
+.stores-choices p {
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.stores-found {
+  margin-top: 34px;
+}
+
+.stores-found.busy {
+  opacity: 0.5;
+}
+
+.stores-list {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.store {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.store-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.store-head h3 {
+  margin: 0;
+}
+
+.store-distance {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.store-tag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.store-address {
+  margin: 6px 0 14px;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.store-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.store > .linklike {
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+.store-more {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.store-more li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px dashed var(--sand-deep);
+}
+
+.store-more span {
+  white-space: nowrap;
+  color: var(--muted);
+}

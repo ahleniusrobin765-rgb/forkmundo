@@ -3930,6 +3930,28 @@ html.has-dialog {
   color: var(--brand);
 }
 
+.shop-stores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 32px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--sand);
+}
+
+.shop-stores p {
+  flex: 1 1 240px;
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.shop-stores strong {
+  display: block;
+}
+
 .shop-basket {
   background: var(--sand);
   border-radius: 22px;

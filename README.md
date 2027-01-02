@@ -155,6 +155,17 @@ provider (e.g. Resend) under Authentication → Emails → SMTP settings.
   is run, counting falls back to memory per server instance. Also set a monthly spend limit in the Anthropic Console.
 - Without `ANTHROPIC_API_KEY` the AI button is hidden and house recipes still show their hand-written drinks.
 
+## Shops near you
+
+- `/en/shops-near-me` (noindex, linked from the shopping list and the footer). The browser gets the position, loads the square degrees around
+  it from `public/stores/c/` and measures the distances itself, so the position never reaches the server. Towns and postcodes come from
+  `public/stores/p/`. Logic in `lib/stores.ts`.
+- `content/store-chains.json` holds the chains per country: how to recognise them, the page with their offers, and whether they are a
+  discount store. Offers pages change now and then: change the address there, nothing needs to be rebuilt.
+- The shops come from Overture Maps (open data, new release every month). To refresh them: `pip install pyarrow`, then
+  `python3 scripts/stores/fetch.py /tmp/places <release>` and `python3 scripts/stores/build.py /tmp/places`. Once or twice a year is enough.
+- There are no prices. Chains' prices may only be shown with an agreement or a paid source.
+
 ## Adding a house recipe
 
 1. Copy an existing file in `content/recipes/` and rename it to `<id>.json` (the `id` field must match).

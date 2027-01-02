@@ -18,8 +18,16 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 31,
   },
   async headers() {
-    if (process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true") return [];
-    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+    // The lists of shops change only when scripts/stores/build.py has run.
+    const stores = {
+      source: "/stores/:path*",
+      headers: [
+        { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        { key: "X-Robots-Tag", value: "noindex" },
+      ],
+    };
+    if (process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true") return [stores];
+    return [stores, { source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
   },
 };
 
