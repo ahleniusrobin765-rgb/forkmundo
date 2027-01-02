@@ -44,7 +44,13 @@ Four pages that work on all recipes and need no account. Each has one fixed, ind
 what a visitor picks is kept in their own browser, and links they send carry the dishes after `#`, which no server sees.
 
 - **What can I cook?** (`/en/what-can-i-cook`): tick what is in the fridge and the countries whose dishes fit light up on a map. At most
-  three things may be missing, and never the meat, fish or other main thing.
+  three things may be missing, and never the meat, fish or other main thing. Two magnets on the fridge door fill it faster:
+  - **Microphone**: `lib/listen.ts` uses the browser's own speech recognition, and `lib/kitchen/words.ts` finds the foods in what was
+    said or typed. What people call things in each language is in `lib/kitchen/words/`. Where a browser cannot listen, the note opens the
+    keyboard, which has a microphone of its own on phones.
+  - **Camera**: `POST /api/fridge-photo` sends the photo to the AI (`lib/fridge-ai.ts`, needs `ANTHROPIC_API_KEY`) and streams back each
+    food with its place in the photo. Nothing is saved. The limits are in `lib/fridge-photo.ts`: 10 photos a day for a visitor, 40 for
+    a member and 200 for everybody together. Without `SUPABASE_SERVICE_ROLE_KEY` they are only counted in memory.
 - **Weekly meal plan** (`/en/weekly-meal-plan`): five dinners from five countries, chosen so that they share ingredients, and one shopping list.
 - **Dinner match** (`/en/dinner-match`): two people swipe on the same twelve dishes, each in their own language. What both want is dinner.
 - **Dinner party menus** (`/en/dinner-party-menus`): three courses from one city with one timeline. They are written by hand in

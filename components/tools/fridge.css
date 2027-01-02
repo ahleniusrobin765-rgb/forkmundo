@@ -736,24 +736,9 @@
     margin-bottom: 10px;
   }
 
-  /* The map stays in view while the fridge is filled. */
   .kitchen-map {
-    position: sticky;
-    top: 64px;
-    z-index: 5;
     margin: 0;
     padding: 4px 4px 6px;
-    background: var(--wall);
-  }
-
-  /* What scrolls under it fades out. */
-  .kitchen-map::after {
-    content: "";
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 14px;
-    background: linear-gradient(var(--wall), rgb(217 36 20 / 0%));
-    pointer-events: none;
   }
 
   .kitchen-count {
@@ -816,6 +801,26 @@
 
   .dish-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The map stays in view while the fridge is filled. On a phone held sideways it would hide the fridge. */
+@media (max-width: 1060px) and (orientation: portrait) {
+  .kitchen-map {
+    position: sticky;
+    top: 64px;
+    z-index: 5;
+    background: var(--wall);
+  }
+
+  /* What scrolls under it fades out. */
+  .kitchen-map::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 14px;
+    background: linear-gradient(var(--wall), rgb(217 36 20 / 0%));
+    pointer-events: none;
   }
 }
 

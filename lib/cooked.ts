@@ -108,8 +108,8 @@ export async function saveCooked(entry: NewEntry, jpeg: Uint8Array<ArrayBuffer> 
   let photo = jpeg === "keep" ? ((old?.photo as string | null | undefined) ?? null) : null;
   if (jpeg && jpeg !== "keep") {
     photo = `${randomUUID()}.jpg`;
-    // Only next/image asks for the original, and keeps what it gets, so the copy at Supabase's edge can be short-lived.
-    const { error } = await db.storage.from(BUCKET).upload(photo, jpeg, { contentType: "image/jpeg", cacheControl: "60", upsert: false });
+    // Only next/image asks for the original, and it keeps what it gets. No other copy is left when a photo is taken back.
+    const { error } = await db.storage.from(BUCKET).upload(photo, jpeg, { contentType: "image/jpeg", cacheControl: "0", upsert: false });
     if (error) throw new Error(error.message);
   }
   const { recipeId, locale, name, stars, minutes, comment } = entry;
