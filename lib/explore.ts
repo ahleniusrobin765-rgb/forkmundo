@@ -32,7 +32,7 @@ export type ExploreTarget =
 /* ---------- Rules ---------- */
 
 const dinners: Recipe["category"][] = ["pasta", "chicken", "meat", "fish", "vegetarian"];
-const isDinner = (r: Recipe) => dinners.includes(r.category);
+export const isDinner = (r: Recipe) => dinners.includes(r.category);
 const isMeatFree = (r: Recipe) => Boolean(r.diets?.includes("vegetarian") || r.diets?.includes("vegan"));
 const ingredientCount = (r: Recipe) => r.ingredients.filter((i) => !("group" in i)).length;
 
@@ -97,6 +97,8 @@ const collectionRules: Record<CollectionId, (r: Recipe) => boolean> = {
   vegan: (r) => Boolean(r.diets?.includes("vegan")),
   glutenFree: (r) => Boolean(r.diets?.includes("glutenFree")),
 };
+
+export const isChristmas = (r: Recipe) => collectionRules.christmas(r);
 
 const collectionIds: CollectionId[] = ["quick", "streetFood", "curries", "soups", "noodles", "rice", "sharing", "vegan", "glutenFree"];
 
