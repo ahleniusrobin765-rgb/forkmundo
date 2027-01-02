@@ -34,14 +34,14 @@ export type WordList = {
   gone: string;
 };
 
-/** A food in the text, and where it stands. `food` is its number in the food list, -1 when it has no drawing. */
+/** A food in the text, and where it stands. `food` is its number in the food list, -1 when it is not in it. */
 export type Heard = {
   from: number;
   to: number;
   /** "ticked": it goes on the shelves. "counted": every kitchen has it. */
   kind: "ticked" | "counted";
   food: number;
-  /** Register id, for a thing without a drawing. */
+  /** Register id, for what is not in the food list. */
   id: string;
   /** "No milk". */
   no: boolean;
@@ -233,13 +233,13 @@ class Phrases {
 /** A reader for one language, with the names the recipes use today. */
 export async function getReader(locale: Locale, { items, unused }: Pick<Kitchen, "items" | "unused">): Promise<Reader> {
   const { list } = await LISTS[locale]();
-  const undrawn = new Set([...items.filter((i) => i.id && i.food < 0 && !i.staple), ...unused].map((i) => i.id));
+  const offShelf = new Set([...items.filter((i) => i.id && i.food < 0 && !i.staple), ...unused].map((i) => i.id));
   const meaningOf = (id: string): Meaning | null => {
     if (id === "+") return COUNTED;
     if (id === "-") return OTHER;
     const food = foodIndex.get(id);
     if (food !== undefined) return { kind: "ticked", food, id: "" };
-    return undrawn.has(id) ? { kind: "ticked", food: -1, id } : OTHER;
+    return offShelf.has(id) ? { kind: "ticked", food: -1, id } : OTHER;
   };
 
   const book = new Book(locale);

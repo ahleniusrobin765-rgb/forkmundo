@@ -17,12 +17,12 @@ tofu           | bean curd, beancurd
 eggs           | egg white, egg yolk, boiled egg
 milk           | whole milk, skimmed milk, skim milk
 cream          | double cream, single cream, whipping cream, whipped cream, heavy cream, cooking cream, half and half
-yoghurt        | yogurt, yoghurt, yoghourt, greek yogurt, natural yogurt, skyr, labneh
+yoghurt        | yogurt, yoghurt, yoghourt, greek yogurt, natural yogurt, skyr, labneh, kefir
 sourcream      | soured cream, creme fraiche, clotted cream, smetana
 cheese         | edam, monterey jack, pepper jack, swiss cheese, manchego, comte, red leicester, raclette, colby, havarti, jarlsberg, burrata, brie, camembert, grated cheese, sliced cheese, cheese slice, string cheese, cheddar cheese
 parmesan       | parmesan cheese, parmigiano, parmigiano reggiano, pecorino romano, grana padano
 feta           | feta cheese, greek cheese
-onion          | red onion, white onion, brown onion, yellow onion, banana shallot
+onion          | red onion, white onion, brown onion, yellow onion, shallot, banana shallot
 garlic         | garlic clove, clove of garlic, garlic bulb, bulb of garlic, head of garlic, minced garlic, garlick
 tomato         | cherry tomato, plum tomato, grape tomato, beef tomato, beefsteak tomato, vine tomato, baby tomato, roma tomato, salad tomato
 potato         | spud, baby potato, new potato, baking potato, jacket potato
@@ -83,7 +83,7 @@ cream-cheese   | soft cheese, philadelphia
 quark          | farmers cheese
 fresh-cheese   | queso fresco, queso blanco
 leeks          | leak
-shallots       | shallot
+goat-cheese    | goat cheese, chevre
 rosemary       | sprig of rosemary
 sweet-potatoes | sweet potato, yam
 beetroot       | beet, cooked beetroot, =beats
@@ -94,7 +94,7 @@ turnips        | kohlrabi
 cassava        | yuca
 poblano        | poblano, poblano pepper, poblano chilli
 squash         | butternut, butternut squash, pumpkin, acorn squash, spaghetti squash
-kale           | curly kale, cavolo nero, collard green
+kale           | curly kale, cavolo nero, collard green, spring green
 pak-choi       | bok choy, bok choi, pak choy, pak choi, choy sum
 cauliflower    | cauliflower rice
 bean-sprouts   | bean sprout, beansprout
@@ -103,6 +103,8 @@ broad-beans    | broad bean, fava bean
 fennel         | fennel bulb
 rocket         | arugula, watercress, rocket salad
 edamame        | edamame bean, soy bean, soya bean, soybean
+peaches        | nectarine, apricot
+melon          | watermelon, cantaloupe, honeydew
 berries        | mixed berries, frozen berries, blackberry, cranberry
 jam            | strawberry jam, raspberry jam, apricot jam, plum jam, blackcurrant jam, marmalade
 muffins        | english muffin
@@ -149,7 +151,7 @@ pine-nuts      | pine nut, pine kernel
 raisins        | sultana, currant
 dates          | =dates, medjool date
 crispy-onions  | crispy onion, fried onion
-chocolate      | chocolate bar, dark chocolate
+chocolate      | chocolate, chocolate bar, bar of chocolate, dark chocolate, milk chocolate, cooking chocolate
 jam            | jam
 beer           | lager, stout, bottle of beer, can of beer
 rum            | rum
@@ -162,9 +164,9 @@ fresh-herbs    | =herbs, fresh herb
 + | stock, stock cube, chicken stock, beef stock, vegetable stock, fish stock, chicken broth, beef broth, vegetable broth, bone broth, broth, bouillon, mustard, dijon mustard, ketchup, tomato ketchup, mayo, mayonnaise, honey, syrup, golden syrup, tomato paste, tomato puree, vanilla, vanilla extract, vanilla essence, vanilla bean, spice
 + | dried herb, dried thyme, dried basil, dried oregano, dried parsley, dried dill, dried mint, dried coriander, dried cilantro, ground coriander, coriander seed, coriander powder, ground ginger, ginger powder, garlic powder, garlic granules, garlic salt, onion powder, chilli powder, chili powder, chilli flakes, chili flakes, red pepper flakes, dried chilli, dried chili, dried chillies, dried chilies, crushed chillies, cayenne, cayenne pepper, paprika, smoked paprika, cumin, turmeric, cinnamon, cinnamon stick, oregano, bay leaf, bay leaves, curry powder, cardamom, clove, garam masala, nutmeg, allspice, mustard seed, fennel seed, celery salt, celery seed
 - | oat milk, oatmilk, almond milk, soy milk, soya milk, rice milk, cashew milk, hazelnut milk, hemp milk, milk powder, powdered milk, almond butter, cashew butter, garlic butter, apple butter, ice cream, cottage cheese, mac and cheese, corned beef, butter chicken, coconut, coconut oil, corn oil, corn syrup, corn flakes, popcorn, pop corn, coffee bean, baked bean, jelly bean, green tea, game
-- | cream of tartar, cream of mushroom soup, cream of chicken soup, cream of tomato soup, cream of celery soup, sausage roll, spring roll, egg roll, kitchen roll, toilet roll, roll of foil, crab stick, orange squash, lemon squash, ginger beer, ginger ale, egg mayo, egg mayonnaise, mashed potato, rice cake, potato chips, fish and chips, garlic bread, banana bread, mint sauce, green thumb, mushroom ketchup
+- | cream of tartar, cream of mushroom soup, cream of chicken soup, cream of tomato soup, cream of celery soup, sausage roll, spring roll, egg roll, kitchen roll, toilet roll, roll of foil, crab stick, orange squash, lemon squash, ginger beer, ginger ale, egg mayo, egg mayonnaise, mashed potato, rice cake, potato chips, fish and chips, garlic bread, banana bread, mint sauce, green thumb, mushroom ketchup, chocolate milk, hot chocolate, chocolate spread, chocolate cake, chocolate biscuit, chocolate cookie, chocolate chip cookie, chocolate ice cream, chocolate egg
 
-+              | dried yeast, lard, caraway seeds, fenugreek
++              | dried yeast, lard, ghee, caraway seeds, fenugreek
 chicken        | chicken thighs, chicken breast, whole chicken, chicken wings
 mince          | chicken mince
 turkey         | turkey

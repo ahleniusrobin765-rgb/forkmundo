@@ -129,7 +129,7 @@ export function FridgeDoor({
     }
     return shortest;
   }, [kitchen]);
-  /** Null for a thing without a drawing when the recipes are not here yet. */
+  /** Null for what is not on the shelves when the recipes are not here yet. */
   const findOf = useCallback(
     (id: string): Find | null => {
       const food = foodIndex.get(id);

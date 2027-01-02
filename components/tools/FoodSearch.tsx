@@ -21,7 +21,7 @@ const plain = (s: string) =>
     .replace(/[\u0300-\u036f]/g, "");
 
 /**
- * Type a food to tick it, also the ones that have no drawing on the shelves. A whole list works too ("chicken, eggs
+ * Type a food to tick it, also what is not on the shelves. A whole list works too ("chicken, eggs
  * and two onions"), which is what the microphone on a phone's keyboard writes.
  */
 export function FoodSearch({

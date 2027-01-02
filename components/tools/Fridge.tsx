@@ -271,7 +271,7 @@ function ToBuy({ dish, locale, labelled = false }: { dish: DishView; locale: Loc
       <span className={labelled ? undefined : "visually-hidden"}>{t.buy}</span>
       {dish.missing.map((m, i) => (
         <span key={m.name}>
-          {m.food >= 0 ? <FoodPic id={foods[m.food].id} /> : null}
+          {m.pic ? <FoodPic id={m.pic} /> : null}
           {m.name}
           {i < dish.missing.length - 1 ? <span className="visually-hidden">, </span> : null}
         </span>

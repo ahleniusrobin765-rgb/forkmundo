@@ -2,7 +2,7 @@
 import { AI_MODEL, AiError, anthropic } from "./ai";
 import type { Spotted } from "./fridge-photo";
 import { foods } from "./kitchen/foods";
-import { items, undrawn } from "./kitchen/register";
+import { items, offShelf } from "./kitchen/register";
 
 /** The foods on the shelves, each with everything it stands for. */
 const shelf = foods.map((f) => {
@@ -11,7 +11,7 @@ const shelf = foods.map((f) => {
 });
 
 /** The rest of the register, without what every kitchen has. Their ids say what they are. */
-const others = undrawn.map((i) => i.id);
+const others = offShelf.map((i) => i.id);
 
 const known = new Set([...foods.map((f) => f.id), ...others]);
 

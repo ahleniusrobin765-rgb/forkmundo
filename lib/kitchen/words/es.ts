@@ -17,9 +17,9 @@ tofu           | tofu ahumado
 eggs           | huevo, huevo duro, huevo cocido, clara de huevo, yema de huevo, blanquillo, docena de huevos
 milk           | leche, leche entera, leche desnatada, leche semidesnatada, leche descremada, leche fresca
 cream          | nata, nata líquida, nata para cocinar, nata para montar, nata montada, crema, crema de leche, crema para batir
-yoghurt        | yogur, yogurt, yogur natural, yogur griego, yogures
+yoghurt        | yogur, yogurt, yogur natural, yogur griego, yogures, kéfir
 sourcream      | nata agria, crema agria, crema ácida, creme fraiche
-cheese         | queso, queso rallado, queso en lonchas, loncha de queso, queso manchego, manchego, queso curado, queso semicurado, queso tierno, queso gouda, queso cheddar, queso edam, edam, queso emmental, queso mozzarella, queso oaxaca, queso chihuahua, queso gruyere, mozarela, brie, camembert, havarti, queso de barra
+cheese         | queso, queso rallado, queso en lonchas, loncha de queso, queso manchego, manchego, queso curado, queso semicurado, queso tierno, queso gouda, queso cheddar, queso edam, edam, queso emmental, queso mozzarella, queso oaxaca, queso chihuahua, queso gruyere, mozarela, brie, camembert, havarti, queso de barra, burrata
 parmesan       | parmesano, queso parmesano, parmigiano, grana padano, queso pecorino
 feta           | queso feta
 onion          | cebolla, cebolla roja, cebolla morada, cebolla blanca, cebolla dulce, chalota, chalote, escalonia
@@ -92,7 +92,7 @@ roe            | huevas, caviar
 tempeh         | tempeh
 halloumi       | halloumi, queso halloumi
 paneer         | paneer, queso paneer
-ricotta        | requesón, queso ricotta
+ricotta        | requesón, queso ricotta, ricota
 mascarpone     | mascarpone, queso mascarpone
 cream-cheese   | queso crema, queso de untar, queso para untar, queso philadelphia, philadelphia
 fresh-cheese   | queso fresco, queso blanco, queso de Burgos, queso panela
@@ -101,7 +101,6 @@ blue-cheese    | queso azul, roquefort, gorgonzola, cabrales
 quark          | queso quark, queso batido
 buttermilk     | suero de mantequilla, suero de leche, buttermilk
 leeks          | puerro, poro
-shallots       | chalota
 rosemary       | romero
 chives         | cebollino
 sage           | salvia
@@ -146,7 +145,7 @@ plums          | ciruela
 peaches        | melocotón, melocotones, durazno, nectarina, albaricoque
 cherries       | cereza
 grapes         | uva
-melon          | melón
+melon          | melón, sandía
 figs           | higo
 kiwi           | kiwi
 passion-fruit  | maracuyá, fruta de la pasión
@@ -218,7 +217,7 @@ chia-seeds     | semillas de chía, chía
 raisins        | pasa, uva pasa
 prunes         | ciruela pasa
 dates          | dátil, dátiles
-dried-apricots | orejón, orejones, albaricoque seco
+dried-apricots | orejón, orejones, orejones de albaricoque, albaricoque seco
 crispy-onions  | cebolla frita, cebolla frita crujiente, cebolla crujiente
 chocolate      | chocolate, chocolate negro, tableta de chocolate
 cocoa          | cacao, cacao en polvo
@@ -241,7 +240,7 @@ tamarind       | tamarindo, pasta de tamarindo
 - | leche de avena, leche de almendra, leche de soja, leche de soya, leche de arroz, leche de avellana, leche en polvo, bebida de avena, bebida de soja, bebida de almendra, crema de cacao, crema de champiñones, crema de calabaza, crema de verduras, crema de afeitar, crema de manos, crema catalana, aceite de coco, aceite de maíz, coco, jarabe de maíz, palomitas, palomitas de maíz, queso cottage, sin lactosa, sin gluten, sin azúcar, sin sal, sin hueso, sin piel, sin espinas
 - | tortilla de patatas, tortilla de papas, tortilla española, tortilla francesa, patatas fritas, papas fritas, patatas bravas, puré de patatas, puré de papas, ensaladilla, ensaladilla rusa, ensalada de pasta, ensalada de patata, ensalada rusa, ensalada de frutas, pan de ajo, té verde, varitas de pescado, palitos de cangrejo, palitos de pescado, rollito de primavera, papel de cocina, tortitas de arroz, tortita de maíz, caza, carne
 
-+              | levadura química, levadura seca, manteca de cerdo, orégano seco, garam masala, alcaravea, fenogreco
++              | levadura química, levadura seca, manteca, manteca de cerdo, orégano seco, garam masala, alcaravea, fenogreco
 chicken        | alitas de pollo
 mince          | carne picada de pollo, carne picada de cordero
 beef           | ternera para guisar, ternera blanca

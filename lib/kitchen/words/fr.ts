@@ -8,7 +8,7 @@ mince          | viande hachée, steak haché, bœuf haché, porc haché, veau h
 beef           | bœuf, steak, steak de bœuf, viande de bœuf, entrecôte, bavette, rosbif, faux filet, rumsteck, onglet, pavé de bœuf, filet de bœuf, rôti de bœuf, bœuf bourguignon, paleron, veau, escalope de veau, côte de bœuf, basse côte
 pork           | porc, filet mignon, filet mignon de porc, côte de porc, côtelette de porc, rôti de porc, échine de porc, travers de porc, escalope de porc, sauté de porc, palette de porc, poitrine de porc, viande de porc, du port
 bacon          | lardon, lard, bacon, pancetta, poitrine fumée, allumettes de lardons, tranche de bacon, lard fumé, poitrine de porc fumée
-sausage        | saucisse, merguez, chipolata, chorizo, saucisse de Strasbourg, saucisse de Francfort, saucisse de Toulouse, saucisse de porc, saucisse de poulet, saucisse de volaille, knack, saucisse fumée, saucisse de Morteau, saucisse de Montbéliard, diot, andouillette
+sausage        | saucisse, merguez, chipolata, chorizo, saucisse de Strasbourg, saucisse de Francfort, saucisse de Toulouse, saucisse de porc, saucisse de poulet, saucisse de volaille, knack, knacki, saucisse fumée, saucisse de Morteau, saucisse de Montbéliard, diot, andouillette
 lamb           | agneau, gigot, gigot d'agneau, côtelette d'agneau, épaule d'agneau, souris d'agneau, viande d'agneau, mouton
 fish           | poisson, poisson blanc, filet de poisson, cabillaud, dos de cabillaud, filet de cabillaud, colin, lieu noir, lieu jaune, merlu, merlan, dorade, daurade, bar, loup de mer, sole, lotte, églefin, tilapia, panga, limande, turbot, raie, rascasse
 salmon         | saumon, pavé de saumon, filet de saumon, darne de saumon, saumon frais
@@ -17,7 +17,7 @@ tofu           | tofu fumé, tofu soyeux, tofu ferme
 eggs           | œuf, œuf dur, blanc d'œuf, jaune d'œuf, douzaine d'œufs, boîte d'œufs, œuf frais
 milk           | lait, lait entier, lait demi écrémé, lait écrémé, brique de lait, bouteille de lait, lait frais
 cream          | crème, crème liquide, crème entière, crème fleurette, crème légère, crème chantilly, crème de cuisson
-yoghurt        | yaourt, yogourt, yoghourt, yaourt nature, yaourt grec, yaourt à la grecque, skyr
+yoghurt        | yaourt, yogourt, yoghourt, yaourt nature, yaourt grec, yaourt à la grecque, skyr, kéfir
 sourcream      | crème fraîche, crème épaisse, crème aigre, crème sure, crème fraîche épaisse
 cheese         | fromage, fromage râpé, gruyère râpé, emmental râpé, comté, cantal, edam, mimolette, raclette, fromage à raclette, reblochon, tomme, beaufort, mozza, boule de mozza, camembert, brie, morbier, saint nectaire, fromage en tranches, tranche de fromage, burrata, râpé, abondance
 parmesan       | parmesan, parmesan râpé, grana padano, parmigiano, pecorino
@@ -101,7 +101,6 @@ blue-cheese    | bleu d'Auvergne, fromage bleu, roquefort, gorgonzola, fourme d'
 quark          | fromage blanc, petit suisse
 buttermilk     | lait fermenté, lait ribot, babeurre
 leeks          | poireau
-shallots       | échalote
 rosemary       | romarin
 chives         | ciboulette
 sage           | sauge
@@ -145,11 +144,11 @@ plums          | prune, mirabelle, quetsche
 peaches        | pêche, nectarine, abricot, brugnon
 cherries       | cerise
 grapes         | raisin, raisin blanc, raisin noir, raisin frais
-melon          | melon
+melon          | melon, pastèque
 figs           | figue
 kiwi           | kiwi
 passion-fruit  | fruit de la passion
-berries        | fruits rouges, mûre, airelle
+berries        | fruits rouges, mûre, airelle, groseille, cassis
 blueberries    | myrtille
 strawberries   | fraise
 raspberries    | framboise

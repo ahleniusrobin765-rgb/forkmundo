@@ -5,7 +5,7 @@ import { keyOf, type Find } from "@/lib/fridge";
 import type { PhotoError } from "@/lib/fridge-photo";
 import type { FridgeDoorDict } from "@/lib/i18n-fridge-door";
 import type { Locale } from "@/lib/i18n";
-import { foods as drawn } from "@/lib/kitchen/foods";
+import { pictureOf } from "@/lib/kitchen/places";
 import { placeLabels } from "@/lib/label-spots";
 import { FoodPic } from "./FoodPic";
 import type { Shot } from "./usePhotos";
@@ -25,7 +25,7 @@ function widthOf(name: string, font: string): number {
 /** What is worth another try with the same photo. */
 const PASSING: PhotoError[] = ["failed", "busy", "network"];
 
-/** A photo with a magnet. Each food in it has a sticker with its drawing, which ticks it on and off. */
+/** A photo with a magnet. Each food in it has a sticker with its drawing or its name, which ticks it on and off. */
 export function FridgePhoto({
   shot,
   foods,
@@ -61,13 +61,17 @@ export function FridgePhoto({
   const busy = state === "opening" || state === "reading";
   // Smaller on a small photo, but never so small that a finger misses them.
   const round = Math.round(Math.max(30, Math.min(44, Math.sqrt(width * height) / 8.8)));
-  const stickers = foods.map((f) => ({
-    food: f,
-    x: f.x * width,
-    y: f.y * height,
-    width: f.food >= 0 ? round : Math.min(width * 0.6, Math.ceil(widthOf(f.name, font)) + 24),
-    height: f.food >= 0 ? round : 28,
-  }));
+  const stickers = foods.map((food) => {
+    const pic = pictureOf(food);
+    return {
+      food,
+      pic,
+      x: food.x * width,
+      y: food.y * height,
+      width: pic ? round : Math.min(width * 0.6, Math.ceil(widthOf(food.name, font)) + 24),
+      height: pic ? round : 28,
+    };
+  });
   const places = placeLabels(stickers, width, height);
 
   return (
@@ -118,14 +122,14 @@ export function FridgePhoto({
               <button
                 key={keyOf(s.food)}
                 type="button"
-                className={`photo-sticker${s.food.food < 0 ? " word" : ""}`}
+                className={`photo-sticker${s.pic ? "" : " word"}`}
                 style={{ left: places[i].x, top: places[i].y, width: s.width, height: s.height }}
                 aria-pressed={s.food.on}
                 aria-label={s.food.name}
                 title={s.food.name}
                 onClick={() => onToggle(s.food)}
               >
-                {s.food.food >= 0 ? <FoodPic id={drawn[s.food.food].id} /> : <span>{s.food.name}</span>}
+                {s.pic ? <FoodPic id={s.pic} /> : <span>{s.food.name}</span>}
               </button>
             ))}
           </>
