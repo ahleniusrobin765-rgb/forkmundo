@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categories, getDict, languageNames, locales, sectionPath, type Locale, type SectionKey } from "@/lib/i18n";
 import { categoryHref, exploreDict } from "@/lib/i18n-explore";
+import { toolLinks, toolsDict } from "@/lib/tools";
 import { LogoMark } from "./Logo";
 import { SearchForm } from "./SearchForm";
 import { ShopNavLink, Toaster } from "./ShopBits";
@@ -62,7 +63,7 @@ export function Shell({
             </Link>
             <ShopNavLink locale={locale} href={sectionPath(locale, "shopping")} current={current === "shopping"} />
             <details className="lang">
-              <summary aria-label={t.footer.language}>{locale}</summary>
+              <summary aria-label={`${t.footer.language}: ${locale}`}>{locale}</summary>
               <ul>
                 {locales.map((l) => (
                   <li key={l}>
@@ -91,6 +92,13 @@ export function Shell({
             {categories.map((c) => (
               <Link key={c} href={categoryHref(locale, c)} prefetch={false}>
                 {exploreDict(locale).categories[c].title}
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label={toolsDict(locale).title}>
+            {toolLinks(locale).map((l) => (
+              <Link key={l.key} href={l.href} prefetch={false}>
+                {l.name}
               </Link>
             ))}
           </nav>

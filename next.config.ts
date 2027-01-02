@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   images: {
     // Only our own uploads, so nobody else can use the site to resize their photos.
     remotePatterns: supabaseUrl
-      ? [{ protocol: "https", hostname: new URL(supabaseUrl).hostname, pathname: "/storage/v1/object/public/**" }]
+      ? [new URL("/storage/v1/object/public/**", supabaseUrl)]
       : [],
     // Every size of a photo downloads the original (about 500 kB) from Supabase once, and that traffic is limited.
     // So keep the sizes few. Do not drop 1600: it is the address in <img src>, which search engines have indexed.

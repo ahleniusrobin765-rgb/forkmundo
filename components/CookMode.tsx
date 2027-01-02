@@ -11,6 +11,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { reportActivity } from "@/lib/activity-kinds";
 import { COOK_LIMITS, clock, findTimers, stepQuestionKind, type CookChatResponse } from "@/lib/cook";
+import { SHOW_EVENT } from "@/lib/cooked-mine";
 import { cookDict } from "@/lib/i18n-cook";
 import { browserSupabase } from "@/lib/supabase";
 import { CloseIcon, Sparkle } from "./KitchenIcons";
@@ -120,7 +121,7 @@ export function CookMode({
   /** Step texts as shown on the page. */
   steps: string[];
 }) {
-  const { recipeId, locale, current, aiEnabled, showMine, stamp } = useRecipeVersion();
+  const { recipeId, locale, current, aiEnabled, cookedOn, showMine, stamp } = useRecipeVersion();
   const t = cookDict(locale);
   const total = steps.length;
 
@@ -130,6 +131,9 @@ export function CookMode({
   const [finished, setFinished] = useState(false);
   const [peek, setPeek] = useState(false);
   const loaded = useRef(false);
+  /** When the cooking started (ms since epoch), and how many minutes it had taken when the last step was done. */
+  const [began, setBegan] = useState<number | null>(null);
+  const [took, setTook] = useState<number | null>(null);
 
   useEffect(() => {
     try {
@@ -137,6 +141,7 @@ export function CookMode({
       if (saved?.stamp === stamp && Array.isArray(saved.done)) {
         setStep(Math.min(Math.max(0, Number(saved.step) || 0), total - 1));
         setDone(new Set(saved.done.filter((n: unknown) => typeof n === "number" && n < total)));
+        if (saved.done.length && Number.isFinite(saved.began)) setBegan(saved.began);
       }
     } catch {
       /* ignore */
@@ -147,17 +152,19 @@ export function CookMode({
   useEffect(() => {
     if (!loaded.current) return;
     try {
-      window.localStorage.setItem(progressKey(recipeId, locale), JSON.stringify({ stamp, step, done: [...done], at: Date.now() }));
+      window.localStorage.setItem(progressKey(recipeId, locale), JSON.stringify({ stamp, step, done: [...done], began, at: Date.now() }));
     } catch {
       /* ignore */
     }
-  }, [recipeId, locale, stamp, step, done]);
+  }, [recipeId, locale, stamp, step, done, began]);
 
   const scroller = useRef<HTMLDivElement>(null);
   const chatBox = useRef<HTMLElement>(null);
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
   useEffect(() => {
-    if (open) reportActivity(recipeId, "cook");
+    if (!open) return;
+    reportActivity(recipeId, "cook");
+    setBegan((at) => at ?? Date.now());
   }, [open, recipeId]);
 
   useEffect(() => {
@@ -189,8 +196,12 @@ export function CookMode({
     const next = new Set(done).add(step);
     setDone(next);
     const after = [...Array(total).keys()].find((i) => i > step && !next.has(i)) ?? [...Array(total).keys()].find((i) => !next.has(i));
-    if (after === undefined) setFinished(true);
-    else setStep(after);
+    if (after === undefined) {
+      // A few minutes is someone looking through the steps, and half a day is someone who came back to them later.
+      const minutes = began ? Math.round((Date.now() - began) / 60_000) : 0;
+      setTook(minutes >= 5 && minutes < 720 ? minutes : null);
+      setFinished(true);
+    } else setStep(after);
   };
 
   const back = () => {
@@ -205,6 +216,13 @@ export function CookMode({
     setDone(new Set());
     setStep(0);
     setFinished(false);
+    setBegan(Date.now());
+  };
+
+  /** The form lies on the recipe page (components/cooked), under this panel. */
+  const showIt = () => {
+    onClose();
+    window.dispatchEvent(new CustomEvent(SHOW_EVENT, { detail: { minutes: took } }));
   };
 
   // ------------------------------------------------------------ screen on
@@ -573,10 +591,16 @@ export function CookMode({
                   <h3>{t.finished}</h3>
                   <p>{t.finishedNote}</p>
                   <div className="cook-finished-actions">
+                    {/* The stars are for the recipe as it is written, not for the visitor's own version of it. */}
+                    {cookedOn && !showMine ? (
+                      <button type="button" className="btn cook-show" onClick={showIt}>
+                        {t.showIt}
+                      </button>
+                    ) : null}
                     <button type="button" className="btn ghost small" onClick={restart}>
                       {t.restart}
                     </button>
-                    <button type="button" className="btn small" onClick={onClose}>
+                    <button type="button" className={`btn small${cookedOn && !showMine ? " ghost" : ""}`} onClick={onClose}>
                       {t.close}
                     </button>
                   </div>

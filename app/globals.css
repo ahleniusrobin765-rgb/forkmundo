@@ -148,6 +148,7 @@ main:focus {
 }
 
 .logo svg {
+  flex: none;
   width: 32px;
   height: 32px;
 }
@@ -248,6 +249,36 @@ main:focus {
   }
   .logo span {
     display: none;
+  }
+}
+
+/* Small phones and long words: "Entdecken" must not squeeze the logo. */
+@media (max-width: 384px) {
+  .site-header .wrap {
+    gap: 4px;
+  }
+  .nav {
+    gap: 0;
+  }
+  .nav a {
+    padding: 8px 4px;
+  }
+  .nav .basket-link {
+    width: 30px;
+  }
+  .lang summary {
+    padding: 7px 8px;
+  }
+}
+
+/* The smallest phones, and pages zoomed in to 400 %. */
+@media (max-width: 340px) {
+  .nav a {
+    padding: 8px 3px;
+    font-size: 0.82rem;
+  }
+  .lang summary {
+    padding: 7px 6px;
   }
 }
 
@@ -440,7 +471,7 @@ main:focus {
 
 @media (max-width: 860px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero-art {
     display: none;
@@ -541,6 +572,15 @@ main:focus {
 @media (max-width: 760px) {
   .cat-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 340px) {
+  .cat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .section-head a:not(.btn) {
+    white-space: normal;
   }
 }
 
@@ -1178,11 +1218,16 @@ main:focus {
 }
 
 .empty {
+  margin: 1em 0;
   padding: 40px;
   border: 2px dashed var(--line);
   border-radius: var(--radius);
   text-align: center;
   color: var(--muted);
+}
+
+.empty .btn {
+  margin-top: 8px;
 }
 
 /* ---------- Print ---------- */
@@ -1582,8 +1627,8 @@ main:focus {
 }
 
 .studio .ok {
-  color: var(--brand);
-  background: var(--brand-soft);
+  color: #2d5a34;
+  background: #e5f1e1;
   border-radius: var(--radius-sm);
   padding: 10px 14px;
 }
@@ -4458,8 +4503,15 @@ html.has-dialog {
 
 .cook-finished-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
+}
+
+.cook-show {
+  flex-basis: 100%;
+  justify-content: center;
+  margin-bottom: 4px;
 }
 
 /* Under the last step, as tall as the sheet: scrolling down to it opens it. */

@@ -10,6 +10,10 @@ import { SearchForm } from "@/components/SearchForm";
 import { SearchPage } from "@/components/SearchPage";
 import { ShoppingList } from "@/components/ShoppingList";
 import { Shell } from "@/components/Shell";
+import { EveningsPage } from "@/components/tools/EveningsPage";
+import { FridgePage } from "@/components/tools/FridgePage";
+import { MatchPage } from "@/components/tools/MatchPage";
+import { WeekPage } from "@/components/tools/WeekPage";
 import {
   SITE_NAME,
   categories,
@@ -23,11 +27,16 @@ import {
   type SectionKey,
 } from "@/lib/i18n";
 import { categoryHref, exploreDict } from "@/lib/i18n-explore";
+import { eveningsDict } from "@/lib/i18n-evenings";
+import { fridgeDict } from "@/lib/i18n-fridge";
+import { matchDict } from "@/lib/i18n-match";
+import { weekDict } from "@/lib/i18n-week";
 import { fitTitle, sectionSeo } from "@/lib/seo";
 import { blogAlternates, getPosts, postHref, postSummary } from "@/lib/posts";
 import { getCooks, getSummaries } from "@/lib/recipes";
 import { CookAvatar } from "@/components/CookProfileBits";
 import { absolute, cardData, pageMetadata, recipeHrefFor, sectionAlternates } from "@/lib/routes";
+import { isTool, toolsDict } from "@/lib/tools";
 
 /** Unknown sections get notFound() below, which shows the site's own 404 page. */
 export const dynamicParams = true;
@@ -68,9 +77,16 @@ function texts(locale: Locale, key: SectionKey) {
       return { title: t.blog.title, description: t.blog.intro };
     case "explore":
       return { title: exploreDict(locale).title, description: exploreDict(locale).intro };
+    case "week":
+      return weekDict(locale).seo;
+    case "match":
+      return matchDict(locale).seo;
+    case "evenings":
+      return eveningsDict(locale).seo;
+    case "fridge":
+      return fridgeDict(locale).seo;
   }
 }
-
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, section } = await params;
@@ -88,6 +104,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     alternates: sectionAlternates(r.key),
     ...titles,
     description,
+    card: isTool(r.key) ? r.key : undefined,
     indexable: r.key !== "saved" && r.key !== "shopping" && r.key !== "cooks" && r.key !== "search",
   });
 }
@@ -102,6 +119,10 @@ export default async function SectionPage({ params }: { params: Params }) {
   const alternates = sectionAlternates(key);
 
   if (key === "explore") return <ExplorePage locale={locale} />;
+  if (key === "fridge") return <FridgePage locale={locale} />;
+  if (key === "week") return <WeekPage locale={locale} />;
+  if (key === "match") return <MatchPage locale={locale} />;
+  if (key === "evenings") return <EveningsPage locale={locale} />;
 
   if (key === "recipes") {
     const summaries = await getSummaries(locale);
@@ -236,7 +257,7 @@ export default async function SectionPage({ params }: { params: Params }) {
             <h1>{title}</h1>
             <p>{description}</p>
           </header>
-          <ShoppingList locale={locale} aiEnabled={Boolean(process.env.ANTHROPIC_API_KEY)} />
+          <ShoppingList locale={locale} aiEnabled={Boolean(process.env.ANTHROPIC_API_KEY)} plan={{ href: sectionPath(locale, "week"), name: toolsDict(locale).tools.week.name }} />
         </div>
       </Shell>
     );

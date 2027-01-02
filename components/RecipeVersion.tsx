@@ -37,6 +37,8 @@ type VersionContext = {
   versionKey: string;
   t: KitchenDict;
   aiEnabled: boolean;
+  /** True when visitors can show what they have cooked (components/cooked). */
+  cookedOn: boolean;
   hiddenPresets: AdaptPreset[];
   original: RecipeVersion;
   mine: MyVersion | null;
@@ -83,6 +85,7 @@ export function RecipeVersionProvider({
   original,
   hiddenPresets,
   aiEnabled,
+  cookedOn,
   children,
 }: {
   recipeId: string;
@@ -91,6 +94,7 @@ export function RecipeVersionProvider({
   original: RecipeVersion;
   hiddenPresets: AdaptPreset[];
   aiEnabled: boolean;
+  cookedOn: boolean;
   children: React.ReactNode;
 }) {
   const t = kitchenDict(locale);
@@ -138,6 +142,7 @@ export function RecipeVersionProvider({
       versionKey,
       t,
       aiEnabled,
+      cookedOn,
       hiddenPresets,
       original,
       mine,
@@ -149,7 +154,7 @@ export function RecipeVersionProvider({
       discardMine,
       openChanger: (focus = "start") => setChanger((c) => ({ open: true, focus, n: c.n + 1 })),
     };
-  }, [recipeId, locale, versionKey, t, aiEnabled, hiddenPresets, original, mine, showMine, saveMine, discardMine]);
+  }, [recipeId, locale, versionKey, t, aiEnabled, cookedOn, hiddenPresets, original, mine, showMine, saveMine, discardMine]);
 
   return (
     <Ctx.Provider value={value}>

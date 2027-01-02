@@ -22,7 +22,7 @@ Separate project from Tuggi: no shared code, content, images, analytics or links
 
 `/` redirects to the visitor's browser language (default English). Localized pages are never redirected.
 Every page has canonical + hreflang (en, es, fr, de, x-default → en) in `<head>` and in `/sitemap.xml`.
-Recipe pages carry schema.org `Recipe` and `BreadcrumbList` JSON-LD.
+Recipe pages carry schema.org `Recipe` and `BreadcrumbList` JSON-LD, with stars once three visitors have voted.
 
 ## Explore page
 
@@ -37,6 +37,33 @@ the blog. Everything is worked out from the recipes (`lib/explore.ts`), so a new
   and saved (5) through `POST /api/activity`, once per visitor and day. Until ten recipes have been counted, the lists stay hidden.
 
 Texts and page addresses are in `lib/i18n-explore.ts`. Changing a slug breaks existing links to that page.
+
+## Deciding what to cook
+
+Four pages that work on all recipes and need no account. Each has one fixed, indexable address per language (`sections` in `lib/i18n.ts`);
+what a visitor picks is kept in their own browser, and links they send carry the dishes after `#`, which no server sees.
+
+- **What can I cook?** (`/en/what-can-i-cook`): tick what is in the fridge and the countries whose dishes fit light up on a map. At most
+  three things may be missing, and never the meat, fish or other main thing.
+- **Weekly meal plan** (`/en/weekly-meal-plan`): five dinners from five countries, chosen so that they share ingredients, and one shopping list.
+- **Dinner match** (`/en/dinner-match`): two people swipe on the same twelve dishes, each in their own language. What both want is dinner.
+- **Dinner party menus** (`/en/dinner-party-menus`): three courses from one city with one timeline. They are written by hand in
+  `lib/evenings.ts`, and `npm run validate` checks that nobody has to do two things at once.
+
+The first three read every ingredient line with `lib/kitchen/register.ts`, which knows what each English ingredient name is. A new recipe is
+sorted by itself; an ingredient it has never seen keeps the recipe's own words until a rule is added there. The browser gets the
+result from `GET /api/kitchen/<locale>`. The drawings in `assets/` are made by `scripts/draw-*.mjs`, and link previews by `lib/share-cards.tsx`.
+
+## From real kitchens (every visitor)
+
+On a recipe page a visitor can show what they have cooked: a photo, stars, how long it really took (cook mode measures it) and a tip. It
+needs `supabase/migrations/0009_cooked.sql` and `SUPABASE_SERVICE_ROLE_KEY`; without them the recipe pages look as if it was not there.
+
+- Nothing shows before an editor has approved it in the studio ("From real kitchens", under the recipes that wait).
+- The average and the real time need three entries. They and the tips are also in the recipe's JSON-LD, and only real, approved votes count.
+- Photos are made small and square in the browser, and the server removes everything in the file that is not the picture (`lib/jpeg.ts`).
+- A random key in the visitor's browser lets them change or take back their own. The database has only a one-way code of it, and taking it
+  back deletes the photo and the copies Vercel has made of it.
 
 ## Run locally
 
@@ -54,7 +81,7 @@ npm run build      # production build (also type-checks)
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL (Settings → API). Turns on accounts, profiles and the studio |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon/public key (Settings → API). Safe in the browser; row level security protects the data |
 | `ANTHROPIC_API_KEY` | Server only, never `NEXT_PUBLIC_`. Turns on "Edit with AI" and "Translate with AI" in the studio, "Change with AI" on recipe pages and AI drink pairings |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server only, never `NEXT_PUBLIC_`. Supabase service role key (Settings → API). Lets the server save AI drink pairings so later visitors get them at once |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server only, never `NEXT_PUBLIC_`. Supabase service role key (Settings → API). Lets the server save AI drink pairings so later visitors get them at once, and what visitors have cooked ("From real kitchens") |
 | `AI_QUOTA_SALT` | Optional secret mixed into the daily hash of a visitor's network address for the AI limits. Any random string |
 | `NEXT_PUBLIC_SITE_URL` | Absolute site URL for canonical/hreflang/sitemap. Default `https://forkmundo.com` |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | Set to `true` only on the production domain. Without it every page is `noindex` and robots.txt blocks crawlers |
@@ -93,7 +120,7 @@ Spanish, French and German show once complete ("Translate with AI" writes them).
 ### Set up Supabase (once)
 
 1. supabase.com → New project (region: Frankfurt / eu-central-1).
-2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos), `0003_profile_media_links.sql` (profile picture, banner and links), `0004_blog_posts.sql` (blog posts) `0005_ai_quota.sql` (daily AI limits for visitors), `0006_drink_pairings.sql` (saved drink pairings) `0007_recipe_activity.sql` (counts for the popular lists) and `0008_recipe_review.sql` (approval of members' recipes).
+2. SQL Editor → paste `supabase/migrations/0001_profiles_and_recipes.sql` → Run. Then do the same with `0002_recipe_images.sql` (public bucket for recipe photos), `0003_profile_media_links.sql` (profile picture, banner and links), `0004_blog_posts.sql` (blog posts) `0005_ai_quota.sql` (daily AI limits for visitors), `0006_drink_pairings.sql` (saved drink pairings) `0007_recipe_activity.sql` (counts for the popular lists), `0008_recipe_review.sql` (approval of members' recipes) and `0009_cooked.sql` (photos and stars from people who have cooked a recipe).
 3. Authentication → URL Configuration: Site URL `https://forkmundo.com` (or the Vercel URL while testing), and add
    `https://forkmundo.vercel.app/**` and `http://localhost:3000/**` to Redirect URLs.
 4. Settings → API: copy the Project URL and the anon public key into Vercel as `NEXT_PUBLIC_SUPABASE_URL` and

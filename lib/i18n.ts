@@ -25,6 +25,11 @@ export const sections = {
   search: { en: "search", es: "buscar", fr: "recherche", de: "suche" },
   blog: { en: "blog", es: "blog", fr: "blog", de: "blog" },
   explore: { en: "explore", es: "explorar", fr: "explorer", de: "entdecken" },
+  /** The four tools (see lib/tools.ts). */
+  fridge: { en: "what-can-i-cook", es: "que-cocino-hoy", fr: "que-cuisiner-ce-soir", de: "was-koche-ich-heute" },
+  week: { en: "weekly-meal-plan", es: "menu-semanal", fr: "menu-de-la-semaine", de: "wochenplan" },
+  match: { en: "dinner-match", es: "match-de-cena", fr: "match-du-diner", de: "dinner-match" },
+  evenings: { en: "dinner-party-menus", es: "cenas-con-amigos", fr: "menus-pour-recevoir", de: "3-gaenge-menues" },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type SectionKey = keyof typeof sections;
@@ -263,9 +268,10 @@ const dicts: Record<Locale, Dict> = {
       title: "Privacy",
       body: [
         "Forkmundo does not use advertising or tracking cookies and you do not need an account.",
-        "Saved recipes, your shopping list and your unit preference are stored only in your own browser (local storage). To sort the shopping list into store sections, or when you change it with AI, the item names (never who you are) are sent to our AI provider, Anthropic.",
+        "Saved recipes, your shopping list, your unit preference and what you choose in the fridge, the week plan, the dinner match and the dinner party menus are stored only in your own browser (local storage). To sort the shopping list into store sections, or when you change it with AI, the item names (never who you are) are sent to our AI provider, Anthropic.",
         "We may use privacy-friendly, cookie-free visitor statistics that count page views without identifying you. For our “most popular” lists we also count how often each recipe is opened, cooked and saved. To count each visitor only once a day we use a one-way code made from the network address; it changes every day, is deleted after a few days and is never linked to the counts.",
         "Forkmundo accounts are optional. If you create one to write recipes, we store your email address, your profile and your recipes in our database (Supabase, EU). Your login is kept in your browser’s local storage, not in a cookie.",
+        "If you show us what you have cooked, we store your first name, stars, cooking time, tip and photo in our database (Supabase, EU) and show them on the page of the recipe once we have looked at them. The photo is saved without where and when it was taken. A random code in your browser lets you change it or take it back on the same page, and then it is deleted. We store only a one-way version of that code. To prevent abuse we count how much is sent per network address, in the same way as the AI requests below.",
         "When you use “Change with AI” on a recipe, the recipe and what you asked for are sent to our AI provider, Anthropic, to write your version. Your version is saved only in your own browser. To prevent abuse we count AI requests: per network address if you are not logged in (3 a day), stored only as a one-way code that changes every day and is deleted after a few days, or per account if you are logged in (5 a day).",
       ],
     },
@@ -388,9 +394,10 @@ const dicts: Record<Locale, Dict> = {
       title: "Privacidad",
       body: [
         "Forkmundo no utiliza cookies publicitarias ni de seguimiento y no necesitas una cuenta.",
-        "Las recetas guardadas y tu lista de la compra se almacenan solo en tu navegador (almacenamiento local). Para ordenar la lista por secciones, o cuando la cambias con IA, los nombres de los productos (nunca quién eres) se envían a nuestro proveedor de IA, Anthropic.",
+        "Las recetas guardadas, tu lista de la compra y lo que eliges en la nevera, el menú semanal, el match de cena y las cenas con amigos se almacenan solo en tu navegador (almacenamiento local). Para ordenar la lista por secciones, o cuando la cambias con IA, los nombres de los productos (nunca quién eres) se envían a nuestro proveedor de IA, Anthropic.",
         "Podemos usar estadísticas de visitas sin cookies que cuentan páginas vistas sin identificarte. Para nuestras listas de recetas populares también contamos cuántas veces se abre, se cocina y se guarda cada receta. Para contar a cada visitante una sola vez al día usamos un código irreversible creado a partir de la dirección de red, que cambia cada día, se borra a los pocos días y nunca se vincula a los recuentos.",
         "Las cuentas de Forkmundo son opcionales. Si creas una para escribir recetas, guardamos tu correo, tu perfil y tus recetas en nuestra base de datos (Supabase, UE). Tu sesión se guarda en el almacenamiento local de tu navegador, no en una cookie.",
+        "Si nos enseñas lo que has cocinado, guardamos tu nombre, tus estrellas, el tiempo, tu consejo y tu foto en nuestra base de datos (Supabase, UE) y los mostramos en la página de la receta después de revisarlos. La foto se guarda sin el lugar ni la fecha en que se hizo. Un código aleatorio en tu navegador te permite cambiarlo o retirarlo en la misma página, y entonces se borra. De ese código solo guardamos una versión irreversible. Para evitar abusos contamos cuánto se envía por dirección de red, igual que con las peticiones a la IA de más abajo.",
         "Cuando usas «Cambiar con IA» en una receta, la receta y lo que pides se envían a nuestro proveedor de IA, Anthropic, para escribir tu versión. Tu versión se guarda solo en tu navegador. Para evitar abusos contamos las peticiones a la IA: por dirección de red si no has iniciado sesión (3 al día), guardada solo como un código irreversible que cambia cada día y se borra a los pocos días, o por cuenta si has iniciado sesión (5 al día).",
       ],
     },
@@ -513,9 +520,10 @@ const dicts: Record<Locale, Dict> = {
       title: "Confidentialité",
       body: [
         "Forkmundo n’utilise pas de cookies publicitaires ni de traçage, et aucun compte n’est nécessaire.",
-        "Vos recettes favorites et votre liste de courses sont enregistrées uniquement dans votre navigateur (stockage local). Pour trier la liste par rayon, ou quand vous la modifiez avec l’IA, les noms des articles (jamais votre identité) sont envoyés à notre fournisseur d’IA, Anthropic.",
+        "Vos recettes favorites, votre liste de courses et ce que vous choisissez dans le frigo, le menu de la semaine, le match du dîner et les menus pour recevoir sont enregistrés uniquement dans votre navigateur (stockage local). Pour trier la liste par rayon, ou quand vous la modifiez avec l’IA, les noms des articles (jamais votre identité) sont envoyés à notre fournisseur d’IA, Anthropic.",
         "Nous pouvons utiliser des statistiques de visite sans cookies, qui comptent les pages vues sans vous identifier. Pour nos listes de recettes populaires, nous comptons aussi combien de fois chaque recette est ouverte, cuisinée et enregistrée. Pour ne compter chaque visiteur qu’une fois par jour, nous utilisons un code irréversible créé à partir de l’adresse réseau ; il change chaque jour, est supprimé au bout de quelques jours et n’est jamais associé aux totaux.",
         "Les comptes Forkmundo sont facultatifs. Si vous en créez un pour écrire des recettes, nous enregistrons votre adresse e-mail, votre profil et vos recettes dans notre base de données (Supabase, UE). Votre connexion est conservée dans le stockage local de votre navigateur, pas dans un cookie.",
+        "Si vous nous montrez ce que vous avez cuisiné, nous enregistrons votre prénom, vos étoiles, le temps, votre conseil et votre photo dans notre base de données (Supabase, UE) et les affichons sur la page de la recette après les avoir regardés. La photo est enregistrée sans le lieu ni la date de la prise de vue. Un code aléatoire dans votre navigateur vous permet de tout modifier ou retirer sur la même page, et tout est alors supprimé. Nous ne gardons de ce code qu’une version irréversible. Pour éviter les abus, nous comptons les envois par adresse réseau, comme pour les demandes à l’IA ci-dessous.",
         "Lorsque vous utilisez « Modifier avec l’IA » sur une recette, la recette et votre demande sont envoyées à notre fournisseur d’IA, Anthropic, pour rédiger votre version. Votre version est enregistrée uniquement dans votre navigateur. Pour éviter les abus, nous comptons les demandes à l’IA : par adresse réseau si vous n’êtes pas connecté (3 par jour), conservée seulement sous forme de code irréversible qui change chaque jour et est supprimé au bout de quelques jours, ou par compte si vous êtes connecté (5 par jour).",
       ],
     },
@@ -643,9 +651,10 @@ const dicts: Record<Locale, Dict> = {
       title: "Datenschutz",
       body: [
         "Forkmundo verwendet keine Werbe- oder Tracking-Cookies, und du brauchst kein Konto.",
-        "Gemerkte Rezepte und deine Einkaufsliste werden nur in deinem eigenen Browser (lokaler Speicher) gespeichert. Zum Sortieren der Liste nach Abteilungen oder wenn du sie mit KI anpasst, werden die Artikelnamen (nie, wer du bist) an unseren KI-Anbieter Anthropic gesendet.",
+        "Gemerkte Rezepte, deine Einkaufsliste und was du im Kühlschrank, im Wochenplan, im Dinner-Match und bei den 3-Gänge-Menüs auswählst, werden nur in deinem eigenen Browser (lokaler Speicher) gespeichert. Zum Sortieren der Liste nach Abteilungen oder wenn du sie mit KI anpasst, werden die Artikelnamen (nie, wer du bist) an unseren KI-Anbieter Anthropic gesendet.",
         "Wir nutzen eventuell datenschutzfreundliche Besucherstatistiken ohne Cookies, die Seitenaufrufe zählen, ohne dich zu identifizieren. Für unsere Beliebtheitslisten zählen wir außerdem, wie oft jedes Rezept geöffnet, gekocht und gemerkt wird. Damit jeder Besuch nur einmal am Tag zählt, nutzen wir einen nicht umkehrbaren Code aus der Netzwerkadresse; er ändert sich täglich, wird nach wenigen Tagen gelöscht und nie mit den Zahlen verknüpft.",
         "Ein Forkmundo-Konto ist freiwillig. Wenn du eines anlegst, um Rezepte zu schreiben, speichern wir deine E-Mail-Adresse, dein Profil und deine Rezepte in unserer Datenbank (Supabase, EU). Deine Anmeldung wird im lokalen Speicher deines Browsers abgelegt, nicht in einem Cookie.",
+        "Wenn du uns zeigst, was du gekocht hast, speichern wir deinen Vornamen, deine Sterne, die Zeit, deinen Tipp und dein Foto in unserer Datenbank (Supabase, EU) und zeigen sie auf der Seite des Rezepts, nachdem wir sie angesehen haben. Das Foto wird ohne Ort und Zeitpunkt der Aufnahme gespeichert. Mit einem zufälligen Code in deinem Browser kannst du alles auf derselben Seite ändern oder zurücknehmen, dann wird es gelöscht. Von diesem Code speichern wir nur eine nicht umkehrbare Form. Um Missbrauch zu verhindern, zählen wir, wie viel pro Netzwerkadresse geschickt wird, genau wie bei den KI-Anfragen weiter unten.",
         "Wenn du bei einem Rezept „Mit KI anpassen“ nutzt, werden das Rezept und dein Wunsch an unseren KI-Anbieter Anthropic gesendet, um deine Version zu schreiben. Deine Version wird nur in deinem Browser gespeichert. Um Missbrauch zu verhindern, zählen wir KI-Anfragen: ohne Anmeldung pro Netzwerkadresse (3 pro Tag), gespeichert nur als nicht umkehrbarer Code, der sich täglich ändert und nach wenigen Tagen gelöscht wird, mit Anmeldung pro Konto (5 pro Tag).",
       ],
     },

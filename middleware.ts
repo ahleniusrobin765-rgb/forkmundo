@@ -1,5 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, isLocale, locales, type Locale } from "@/lib/i18n";
+import { defaultLocale, isLocale, locales, sections, type Locale, type SectionKey } from "@/lib/i18n";
+
+/** Short addresses for links people send each other, so that each opens the page in their own language. */
+const SHORT: Record<string, SectionKey> = { "/match": "match", "/week": "week" };
 
 function preferredLocale(req: NextRequest): Locale {
   const header = req.headers.get("accept-language") || "";
@@ -25,7 +28,10 @@ export function middleware(req: NextRequest) {
   const first = req.nextUrl.pathname.split("/")[1] || "";
   if (isLocale(first)) return NextResponse.next();
   const url = req.nextUrl.clone();
-  url.pathname = `/${preferredLocale(req)}${req.nextUrl.pathname === "/" ? "" : req.nextUrl.pathname}`;
+  const locale = preferredLocale(req);
+  const path = req.nextUrl.pathname;
+  const short = SHORT[path];
+  url.pathname = `/${locale}${short ? `/${sections[short][locale]}` : path === "/" ? "" : path}`;
   const res = NextResponse.redirect(url, 307);
   res.headers.set("Vary", "Accept-Language");
   return res;

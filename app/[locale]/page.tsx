@@ -9,12 +9,14 @@ import { RecipeArt } from "@/components/RecipeArt";
 import { RecipeCard } from "@/components/RecipeCard";
 import { SearchForm } from "@/components/SearchForm";
 import { Shell } from "@/components/Shell";
+import { ToolCards } from "@/components/tools/ToolCards";
 import { SITE_NAME, SITE_URL, getDict, isLocale, sectionPath } from "@/lib/i18n";
 import { exploreHref, getCollections, getTopLists } from "@/lib/explore";
 import { exploreDict } from "@/lib/i18n-explore";
 import { getPosts, postHref, postSummary } from "@/lib/posts";
 import { getSummaries } from "@/lib/recipes";
 import { cardData, homeAlternates, organizationLd, pageMetadata, recipeHrefFor } from "@/lib/routes";
+import { toolsDict } from "@/lib/tools";
 
 /** Studio recipes can appear at any time, so pages are rebuilt at most every 5 minutes. */
 export const revalidate = 300;
@@ -103,6 +105,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="section wrap">
+        <div className="section-head">
+          <h2>{toolsDict(locale).title}</h2>
+        </div>
+        <ToolCards locale={locale} />
       </section>
 
       <section className="section wrap">

@@ -199,13 +199,18 @@ export function rememberAisles(locale: Locale, found: Record<string, Aisle>) {
 
 /* ---------- Working out the list ---------- */
 
+/** Words that only describe what comes after the comma: "boneless, skinless chicken thighs". */
+const DESCRIBING =
+  /^(?:(?:boneless|skinless|bone[- ]in|skin[- ]on|thick|thin|large|small|ripe|firm|dried|fresh|raw|dicke|dünne|breite|große|kleine|reife|feste|frische|getrocknete|geschälte)(?:\s+|$))+$/i;
+
 /** "Onion, finely chopped (optional)" → "Onion". */
 export function baseName(name: string): string {
-  const cut = name
+  const parts = name
     .replace(/\([^)]*\)/g, " ")
-    .split(/[,;:]| – | - /)[0]
-    .replace(/\s+/g, " ")
-    .trim();
+    .split(/([,;:]| – | - )/)
+    .map((p) => p.replace(/\s+/g, " "));
+  let cut = parts[0].trim();
+  for (let i = 1; i + 1 < parts.length && DESCRIBING.test(cut.split(", ").at(-1)!); i += 2) cut = `${cut}, ${parts[i + 1].trim()}`;
   const n = cut || name.trim();
   return n.charAt(0).toLocaleUpperCase() + n.slice(1);
 }

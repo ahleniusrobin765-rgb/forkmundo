@@ -1,0 +1,33 @@
+/* Photos from visitors, waiting for the editor. The photos themselves are in cooked/cooked.css. */
+.cooked-queue {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 34px 26px;
+  margin: 26px 0 0;
+  padding: 0 4px;
+  list-style: none;
+}
+
+.cooked-queue .snap {
+  width: 100%;
+  max-width: 260px;
+}
+
+.cooked-queue li:nth-child(even) .snap {
+  --tilt: 1deg;
+}
+
+.cooked-queue .meta {
+  margin: 16px 0 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cooked-shown {
+  margin-top: 24px;
+}
+
+.cooked-shown summary {
+  cursor: pointer;
+  font-weight: 600;
+}

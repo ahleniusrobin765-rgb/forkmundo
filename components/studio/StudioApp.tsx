@@ -1,6 +1,7 @@
 "use client";
 
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CookAvatar, CookBanner, LinkIcon } from "@/components/CookProfileBits";
@@ -11,6 +12,9 @@ import { uploadImage } from "./ImageField";
 import { ReviewSection } from "./ReviewSection";
 import { readyPostLanguages, type StudioPostRow } from "@/lib/post-draft";
 import { refreshSite, useSession, type Profile } from "./useSession";
+
+/** Only editors see it, so nobody else has to load it. */
+const CookedReview = dynamic(() => import("./CookedReview").then((m) => m.CookedReview), { ssr: false });
 
 export function StudioApp({ locale }: { locale: Locale }) {
   const { db, session, ready } = useSession();
@@ -171,6 +175,7 @@ function Dashboard({ db, session, locale }: { db: SupabaseClient; session: Sessi
     <div className="studio-grid">
       <section>
         {profile?.role === "editor" ? <ReviewSection db={db} session={session} /> : null}
+        {profile?.role === "editor" ? <CookedReview session={session} /> : null}
         <div className="section-head">
           <h2>My recipes</h2>
           <Link className="btn small" href={`/${locale}/studio/edit`}>

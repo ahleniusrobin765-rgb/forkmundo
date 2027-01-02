@@ -26,6 +26,8 @@ export type CookDict = {
   finished: string;
   finishedNote: string;
   restart: string;
+  /** Opens the form for a photo, stars and the time it took. */
+  showIt: string;
   questions: Record<StepQuestionKind, string> & { skip: (n: number) => string; photo: (n: number) => string };
   askStep: (n: number) => string;
   askPlaceholder: string;
@@ -65,6 +67,7 @@ const en: CookDict = {
   finished: "All done. Enjoy your meal!",
   finishedNote: "You finished every step.",
   restart: "Start over",
+  showIt: "Show how it turned out",
   questions: {
     pieces: "How big should the pieces be?",
     done: "How do I know when it’s done?",
@@ -119,6 +122,7 @@ const es: CookDict = {
   finished: "¡Listo! ¡Que aproveche!",
   finishedNote: "Has terminado todos los pasos.",
   restart: "Empezar de nuevo",
+  showIt: "Enseña cómo te quedó",
   questions: {
     pieces: "¿De qué tamaño corto los trozos?",
     done: "¿Cómo sé cuándo está listo?",
@@ -173,6 +177,7 @@ const fr: CookDict = {
   finished: "C’est prêt. Bon appétit !",
   finishedNote: "Vous avez terminé toutes les étapes.",
   restart: "Recommencer",
+  showIt: "Montrez le résultat",
   questions: {
     pieces: "Quelle taille pour les morceaux ?",
     done: "Comment savoir quand c’est prêt ?",
@@ -227,6 +232,7 @@ const de: CookDict = {
   finished: "Geschafft. Guten Appetit!",
   finishedNote: "Du hast alle Schritte erledigt.",
   restart: "Von vorn",
+  showIt: "Zeig, wie es geworden ist",
   questions: {
     pieces: "Wie groß sollen die Stücke sein?",
     done: "Woran erkenne ich, dass es fertig ist?",

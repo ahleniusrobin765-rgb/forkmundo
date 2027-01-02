@@ -1,0 +1,905 @@
+/* Five plane tickets and a receipt on a pale sea, like an old airline poster. */
+.week {
+  --sea: #cbe3dd;
+  --land: #faf2e0;
+  --route: #1b2620;
+  --day-1: #d92414;
+  --day-2: #f0a92e;
+  --day-3: #3d7d4c;
+  --day-4: #1f6c8c;
+  --day-5: #84355f;
+  /* Dark enough to read as small letters on white. */
+  --code-1: #b91c0f;
+  --code-2: #8f5c05;
+  --code-3: #2f6b3d;
+  --code-4: #1a5d78;
+  --code-5: #742c53;
+  --on-day-1: #fff;
+  --on-day-2: #2a1a02;
+  --on-day-3: #fff;
+  --on-day-4: #fff;
+  --on-day-5: #fff;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  background: var(--sea);
+  padding-bottom: 88px;
+  scroll-margin-top: 64px;
+}
+
+/* ---------- Top ---------- */
+.week-top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  align-items: center;
+  gap: 24px 44px;
+  padding-top: 40px;
+  padding-bottom: 8px;
+}
+
+.week-head h1 {
+  margin: 0 0 14px;
+  font-size: clamp(2.1rem, 4.3vw, 3.35rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.week-head h1 small {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #1d6258;
+}
+
+.week-head p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #2b3f38;
+}
+
+.week-wishes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.week-wishes .chip {
+  min-height: 42px;
+  border-color: transparent;
+  background: #fffdf8;
+}
+
+.week-wishes .chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.week-head .week-none {
+  margin-top: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ---------- Tickets ---------- */
+.week-grid {
+  display: grid;
+  grid-template:
+    "days receipt" auto
+    "home receipt" 1fr / minmax(0, 1fr) 400px;
+  align-items: start;
+  gap: 32px 48px;
+  padding-top: 20px;
+}
+
+.week-days {
+  grid-area: days;
+}
+
+.tickets {
+  display: grid;
+  gap: 16px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.tickets > li {
+  filter: drop-shadow(0 5px 12px rgb(24 66 58 / 17%));
+}
+
+.ticket {
+  --stub: 86px;
+  --notch: 9px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--stub) minmax(0, 1fr) 31%;
+  min-height: 184px;
+  border-radius: 14px;
+  background: #fffdf8;
+  overflow: hidden;
+  /* The two half circles where the stub is torn off. */
+  mask:
+    radial-gradient(circle var(--notch) at var(--stub) 0, #0000 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+}
+
+.ticket-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  background: var(--day);
+  color: var(--on-day);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ticket-stub span:first-child {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ticket-stub strong {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  line-height: 1.05;
+}
+
+.ticket::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: calc(var(--stub) - 1px);
+  border-left: 2px dashed rgb(255 253 248 / 85%);
+}
+
+.ticket-main {
+  grid-column: 2 / 4;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 17px calc(31% + 20px) 54px 24px;
+  color: var(--ink);
+  text-decoration: none;
+  animation: ticket-in 0.45s ease-out both;
+}
+
+.ticket-stub {
+  grid-row: 1;
+}
+
+@keyframes ticket-in {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+}
+
+.ticket-from {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.ticket-from b {
+  font-family: var(--mono);
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--code);
+}
+
+.ticket-main > strong {
+  margin: 5px 0 5px;
+  font-family: var(--serif);
+  font-size: 1.32rem;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.ticket-main:hover > strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.ticket-main > small {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.ticket-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 31%;
+  margin: 0;
+}
+
+.ticket-main {
+  position: relative;
+}
+
+.ticket-photo img,
+.ticket-photo svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ticket-tools {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  justify-self: start;
+  position: relative;
+  display: flex;
+  gap: 4px;
+  padding: 0 0 7px 14px;
+}
+
+.ticket-tools button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ticket-tools button:hover {
+  background: var(--sand);
+}
+
+.ticket-tools button[aria-pressed="true"] {
+  color: var(--code);
+}
+
+.ticket-tools button[aria-pressed="true"] .pin {
+  fill: currentColor;
+}
+
+/* ---------- Receipt ---------- */
+.receipt-hang {
+  grid-area: receipt;
+  filter: drop-shadow(0 8px 18px rgb(24 66 58 / 20%));
+}
+
+.receipt {
+  --tooth: 13px;
+  padding: 34px 26px 36px;
+  background: #fff;
+  color: #1d2421;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  /* Torn off at both ends. */
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+}
+
+.receipt-head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.receipt-head p {
+  margin: 0;
+}
+
+.receipt-head svg + p {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+}
+
+.receipt-head h2 {
+  margin: 12px 0 2px;
+  font-family: var(--mono);
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.receipt-people {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 8px 0;
+  border: dashed #c3c9c5;
+  border-width: 1.5px 0;
+}
+
+.receipt-step {
+  display: flex;
+  align-items: center;
+}
+
+.receipt-step output {
+  min-width: 2.1ch;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.receipt-step button {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid #c3c9c5;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: 700 1.2rem/1 var(--mono);
+  cursor: pointer;
+}
+
+.receipt-step button:first-child {
+  margin-right: 8px;
+}
+
+.receipt-step button:last-child {
+  margin-left: 8px;
+}
+
+.receipt-step button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.bag section,
+section.bag {
+  margin-top: 16px;
+}
+
+.bag h3 {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 3px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #5c6862;
+}
+
+.bag ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bag-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 72px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  animation: line-in 0.5s ease-out both;
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.bag-name {
+  background: linear-gradient(currentColor, currentColor) 0 55% / 0 1.5px no-repeat;
+  transition: background-size 0.25s;
+}
+
+button.bag-line {
+  cursor: pointer;
+}
+
+.bag-line:hover .bag-name {
+  text-decoration: underline;
+  text-decoration-color: #c3c9c5;
+  text-underline-offset: 4px;
+}
+
+.bag-line[aria-pressed="true"] {
+  color: #7a857f;
+}
+
+.bag-line[aria-pressed="true"] .bag-name {
+  background-size: 100% 1.5px;
+  text-decoration: none;
+}
+
+.bag-amount {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bag-days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  justify-items: center;
+  width: 72px;
+}
+
+.bag-days i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e3e7e4;
+  font-style: normal;
+}
+
+.bag-days i.on {
+  background: var(--day);
+}
+
+.bag-line[aria-pressed="true"] .bag-days i.on {
+  opacity: 0.4;
+}
+
+.bag h3 .bag-days i {
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--code);
+}
+
+.receipt-hint {
+  margin: 16px 0 0;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  color: #5c6862;
+}
+
+.receipt-sum {
+  margin: 16px 0 0;
+  padding: 12px 0 10px;
+  border: dashed #c3c9c5;
+  border-width: 1.5px 0;
+}
+
+.receipt-sum > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.receipt-sum dd {
+  margin: 0;
+}
+
+.receipt-sum div:not(.total) dd {
+  text-decoration: line-through;
+}
+
+.receipt-sum .total {
+  font-size: 1.16rem;
+  font-weight: 700;
+}
+
+.receipt-sum .total dd {
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.receipt-go {
+  margin-top: 18px;
+  font-family: var(--sans);
+}
+
+.receipt-go .btn {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.receipt-go > div {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.receipt-go > div button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #c3c9c5;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.barcode {
+  display: block;
+  width: 78%;
+  height: 46px;
+  margin: 26px auto 0;
+  fill: #1d2421;
+}
+
+/* ---------- What to check at home ---------- */
+.home-note {
+  grid-area: home;
+  padding: 22px 24px 24px;
+  border-radius: 4px;
+  background: #fff6d6;
+  box-shadow: 0 5px 14px rgb(24 66 58 / 14%);
+}
+
+.home-note h2 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+}
+
+.home-note p {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+}
+
+.home-note ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-note button {
+  min-height: 42px;
+  padding: 4px 15px;
+  border: 1.5px solid #dfcd96;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home-note button:hover {
+  background: #ffefb9;
+}
+
+.home-note button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- Ready-made weeks ---------- */
+.ready-weeks {
+  padding-top: 64px;
+}
+
+.ready-weeks h2 {
+  margin-bottom: 6px;
+}
+
+.ready-weeks > p {
+  color: var(--ink-soft);
+}
+
+.ready-weeks > ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ready-weeks > ul > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: #e9f3f0;
+}
+
+.ready-photos {
+  display: flex;
+}
+
+.ready-photos img {
+  width: 50px;
+  height: 50px;
+  margin-right: -11px;
+  border: 3px solid #e9f3f0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ready-weeks h3 {
+  margin: 14px 0 0;
+  font-size: 1.2rem;
+}
+
+.ready-weeks li > small {
+  font-size: 0.92rem;
+  color: #4d625b;
+}
+
+.ready-weeks ol {
+  margin: 12px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.ready-weeks ol li {
+  padding: 4px 0;
+  line-height: 1.35;
+}
+
+.ready-weeks ol a {
+  color: var(--ink);
+  text-decoration-color: #a9c6be;
+  text-underline-offset: 3px;
+}
+
+.ready-weeks .btn {
+  margin-top: auto;
+  background: #fffdf8;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1060px) {
+  .week-grid {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    column-gap: 32px;
+  }
+
+  .ticket {
+    --stub: 70px;
+  }
+
+  .ready-weeks > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .week-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .week-grid {
+    grid-template: "days" auto "receipt" auto "home" auto / minmax(0, 1fr);
+  }
+
+  .receipt-hang {
+    width: min(100%, 430px);
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .week {
+    padding-bottom: 56px;
+  }
+
+  .week-top {
+    gap: 14px;
+    padding-top: 26px;
+  }
+
+  .week-head p {
+    font-size: 1.04rem;
+  }
+
+  .week-map {
+    margin: 0 -12px;
+  }
+
+  /* One line of wishes, swiped sideways. */
+  .week-wishes {
+    flex-wrap: nowrap;
+    margin: 18px -20px 0;
+    padding: 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .week-wishes .chip {
+    flex: none;
+  }
+
+  .tickets {
+    gap: 13px;
+  }
+
+  .ticket {
+    --stub: 58px;
+    --notch: 8px;
+    grid-template-columns: var(--stub) minmax(0, 1fr);
+    min-height: 142px;
+  }
+
+  .ticket-stub {
+    font-size: 0.8rem;
+  }
+
+  .ticket-stub strong {
+    font-size: 1.95rem;
+  }
+
+  .ticket-main {
+    grid-column: 2;
+    padding: 12px calc(34% + 12px) 46px 15px;
+  }
+
+  .ticket-photo {
+    width: 34%;
+  }
+
+  .ticket-from {
+    flex-wrap: wrap;
+    gap: 0 7px;
+    font-size: 0.86rem;
+  }
+
+  .ticket-from b {
+    font-size: 1.05rem;
+  }
+
+  .ticket-main > strong {
+    margin: 3px 0;
+    font-size: 1.08rem;
+  }
+
+  .ticket-main > small {
+    font-size: 0.86rem;
+  }
+
+  .ticket-tools {
+    gap: 0;
+    padding: 0 0 2px 6px;
+  }
+
+  .ticket-tools button {
+    padding: 0 8px;
+    font-size: 0.86rem;
+  }
+
+  .receipt {
+    padding: 32px 20px 34px;
+  }
+
+  /* Easier to hit with a thumb. */
+  .bag-line {
+    min-height: 37px;
+  }
+
+  .ready-weeks > ul {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 14px;
+    margin: 20px -20px 0;
+    padding: 0 20px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 20px;
+    scrollbar-width: none;
+  }
+
+  .ready-weeks > ul > li {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-main,
+  .bag-line {
+    animation: none;
+  }
+}
+
+/* ---------- On paper: the tickets and the receipt, for the fridge door ---------- */
+@media print {
+  .week {
+    padding: 0;
+    background: none;
+  }
+
+  .week-top,
+  .home-note,
+  .ready-weeks,
+  .week + .ready-weeks ~ .tool-how {
+    display: none;
+  }
+
+  .week-grid {
+    grid-template: "days receipt" auto / minmax(0, 1fr) 46%;
+    gap: 20px;
+    padding: 0;
+  }
+
+  .tickets {
+    gap: 10px;
+  }
+
+  .tickets > li,
+  .receipt-hang {
+    filter: none;
+    break-inside: avoid;
+  }
+
+  .ticket {
+    --stub: 54px;
+    grid-template-columns: var(--stub) minmax(0, 1fr);
+    min-height: 118px;
+    border: 1px solid #c3c9c5;
+    print-color-adjust: exact;
+  }
+
+  .ticket-main {
+    grid-column: 2;
+    padding: 10px calc(30% + 8px) 10px 12px;
+    animation: none;
+  }
+
+  .ticket-photo {
+    width: 30%;
+  }
+
+  .ticket-main > strong {
+    font-size: 1rem;
+  }
+
+  .receipt {
+    padding: 14px 16px;
+    border: 1px solid #c3c9c5;
+    mask: none;
+    font-size: 0.74rem;
+    print-color-adjust: exact;
+  }
+
+  .bag-line {
+    min-height: 0;
+    padding: 2px 0;
+    animation: none;
+  }
+}
