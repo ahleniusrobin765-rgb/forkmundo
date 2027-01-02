@@ -4,6 +4,7 @@ import { eveningAlternates } from "@/lib/evening-pages";
 import { evenings } from "@/lib/evenings";
 import { getBusinesses } from "@/lib/businesses";
 import { getExploreSitemap } from "@/lib/explore";
+import { GUIDES_UPDATED, chapters, guideAlternates } from "@/lib/path";
 import { blogAlternates, getAllPosts, postAlternates } from "@/lib/posts";
 import { getAllRecipes, getCooks, lastUpdated } from "@/lib/recipes";
 import {
@@ -43,6 +44,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...entries(sectionAlternates("recipes"), newest, 0.9),
     ...entries(sectionAlternates("explore"), newest, 0.9),
     ...tools.flatMap((key) => entries(sectionAlternates(key), newest, 0.9)),
+    ...entries(sectionAlternates("learn"), GUIDES_UPDATED, 0.9),
+    ...chapters.flatMap((c) => entries(guideAlternates(c), GUIDES_UPDATED, 0.8)),
     ...menus.flatMap((alternates) => entries(alternates, undefined, 0.8)),
     ...explore.flatMap((e) => entries(e.alternates, e.updated, 0.7)),
     ...recipes.flatMap((r) => entries(recipeAlternates(r), r.updated ?? r.published, 0.8, r.image)),

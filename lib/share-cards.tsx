@@ -11,12 +11,13 @@ import { eveningsDict } from "./i18n-evenings";
 import { fridgeDict } from "./i18n-fridge";
 import { matchDict } from "./i18n-match";
 import { weekDict } from "./i18n-week";
+import { pathText } from "./path";
 import { tools } from "./tools";
 import { WORLD, pins } from "./world";
 
 export const CARD = { width: 1200, height: 630 };
-/** Every card there is: the four tools and one for each evening, by the country's id. */
-export const cardNames: string[] = [...tools, ...evenings.map((e) => e.id)];
+/** Every card there is: the four tools, the cooking path with its guides, and one for each evening, by the country's id. */
+export const cardNames: string[] = [...tools, "learn", "eggs", "knife", "pasta", ...evenings.map((e) => e.id)];
 
 const CREAM = "#fff6e3";
 const INK = "#1b2620";
@@ -207,9 +208,39 @@ async function matchCard(locale: Locale) {
   );
 }
 
+const LESSON_CARDS = {
+  learn: { foods: ["eggs", "onion", "cheese"], color: "#fbe3a6" },
+  eggs: { foods: ["eggs"], color: "#f9dfa4" },
+  knife: { foods: ["onion"], color: "#cbe3dd" },
+  pasta: { foods: ["pasta"], color: "#f6c9ba" },
+} as const;
+
+/** Food on plates along a road, for the cooking path and its guides. */
+async function learnCard(name: keyof typeof LESSON_CARDS, locale: Locale) {
+  const t = pathText(locale);
+  const { foods, color } = LESSON_CARDS[name];
+  const pics = await foodPics([...foods]);
+  const size = pics.length > 1 ? 210 : 400;
+  return (
+    <div style={{ ...fill, flexDirection: "column", padding: "44px 64px", background: color, color: INK }}>
+      <Brand color={INK} />
+      <div style={{ marginTop: 50, width: 640, fontSize: 84, lineHeight: 1.05, letterSpacing: -1.5 }}>{tidy(name === "learn" ? t.title : t.chapters[name].guide.title)}</div>
+      {pics.map((src, i) => (
+        <div
+          key={src}
+          style={{ display: "flex", alignItems: "center", justifyContent: "center", position: "absolute", left: pics.length > 1 ? [900, 760, 920][i] : 744, top: pics.length > 1 ? 24 + i * 194 : 115, width: size, height: size, borderRadius: size, background: "#fffdf8", border: `${size / 16}px solid #d92414` }}
+        >
+          <img src={src} alt="" width={size * 0.62} height={size * 0.62} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export async function shareCard(name: string, locale: Locale) {
   const evening = evenings.find((e) => e.id === name);
   if (evening) return eveningCard(evening, locale);
+  if (name in LESSON_CARDS) return learnCard(name as keyof typeof LESSON_CARDS, locale);
   if (name === "fridge") return fridgeCard(locale);
   if (name === "week") return weekCard(locale);
   if (name === "match") return matchCard(locale);

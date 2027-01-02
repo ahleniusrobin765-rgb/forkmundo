@@ -12,6 +12,7 @@ import { SearchForm } from "@/components/SearchForm";
 import { SearchPage } from "@/components/SearchPage";
 import { ShoppingList } from "@/components/ShoppingList";
 import { Shell } from "@/components/Shell";
+import { PathPage } from "@/components/path/PathPage";
 import { EveningsPage } from "@/components/tools/EveningsPage";
 import { FridgePage } from "@/components/tools/FridgePage";
 import { MatchPage } from "@/components/tools/MatchPage";
@@ -34,6 +35,7 @@ import { fridgeDict } from "@/lib/i18n-fridge";
 import { matchDict } from "@/lib/i18n-match";
 import { storesDict } from "@/lib/i18n-stores";
 import { weekDict } from "@/lib/i18n-week";
+import { pathText } from "@/lib/path";
 import { fitTitle, sectionSeo } from "@/lib/seo";
 import { blogAlternates, getPosts, postHref, postSummary } from "@/lib/posts";
 import { getCooks, getRecipesByAuthor, getSummaries } from "@/lib/recipes";
@@ -118,6 +120,8 @@ function texts(locale: Locale, key: SectionKey) {
       return matchDict(locale).seo;
     case "evenings":
       return eveningsDict(locale).seo;
+    case "learn":
+      return pathText(locale).seo;
     case "fridge":
       return fridgeDict(locale).seo;
   }
@@ -139,7 +143,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     alternates: sectionAlternates(r.key),
     ...titles,
     description,
-    card: isTool(r.key) ? r.key : undefined,
+    card: isTool(r.key) || r.key === "learn" ? r.key : undefined,
     indexable: r.key !== "saved" && r.key !== "shopping" && r.key !== "stores" && r.key !== "cooks" && r.key !== "search",
   });
 }
@@ -158,6 +162,7 @@ export default async function SectionPage({ params }: { params: Params }) {
   if (key === "fridge") return <FridgePage locale={locale} />;
   if (key === "week") return <WeekPage locale={locale} />;
   if (key === "match") return <MatchPage locale={locale} />;
+  if (key === "learn") return <PathPage locale={locale} />;
   if (key === "evenings") return <EveningsPage locale={locale} />;
 
   if (key === "recipes") {
